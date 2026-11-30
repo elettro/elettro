@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Blue Card: iPhone app concepts</title>
+<meta name="description" content="Design concepts for a Blue Card iPhone app: giving, Team Blue Card, events, speakers, remembrance and volunteering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#E9E6DE;color:#16222F;font:400 16px/1.5 Inter,system-ui,sans-serif}
+a{color:#1B4F8F}
+.wrap{max-width:1900px;margin:0 auto;padding:40px 24px 80px}
+header.top{max-width:760px;margin:0 0 36px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1B4F8F}
+header.top h1{margin:8px 0 0;font:600 clamp(34px,5vw,54px)/1.08 'Source Serif 4',Georgia,serif}
+header.top p{margin:14px 0 0;font-size:17px;color:#3C4C5E}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+nav.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#fff;border:1px solid #C9C4B8;font-weight:600;font-size:14px;text-decoration:none;color:#16222F}
+nav.jump a:hover{border-color:#1B4F8F;color:#1B4F8F}
+.caveat{margin-top:18px;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid #C9C4B8;font-size:14px;color:#3C4C5E}
+section.app{margin-top:64px;scroll-margin-top:16px}
+.app-head{max-width:760px}
+.kick{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1B4F8F}
+.app-head h2{margin:6px 0 0;font:600 clamp(26px,3.4vw,38px)/1.12 'Source Serif 4',Georgia,serif}
+.app-head p{margin:8px 0 0;color:#3C4C5E}
+.row{display:flex;flex-wrap:wrap;gap:40px 32px;margin-top:24px}
+figure.screen{margin:0;scroll-margin-top:16px}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;background:#F6F4EF;border:10px solid #16222F;box-sizing:content-box;box-shadow:0 18px 40px rgba(22,34,47,.22)}
+.phone>div{width:390px!important;height:844px!important}
+figcaption{margin:12px 0 0 6px;font-size:13px;font-weight:600;color:#3C4C5E}
+aside.note{max-width:760px;margin-top:28px;padding:16px 20px;border-radius:14px;background:#DCE6F2;border:1px solid #B9CBE2}
+aside.note h3{margin:0 0 6px;font-size:15px}
+aside.note ul{margin:0;padding-left:20px;font-size:14px;color:#16222F}
+aside.note li+li{margin-top:4px}
+figure.screen:target .phone{outline:4px solid #1B4F8F;outline-offset:6px}
+footer{margin-top:64px;font-size:13px;color:#3C4C5E}
+@media (max-width:480px){.wrap{padding:24px 12px 60px}.phone{zoom:.86}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Design concept · Elettro</div>
+  <h1>The Blue Card: iPhone app concepts</h1>
+  <p>Four app ideas for The Blue Card, drawn as 15 iPhone screens. Buttons and links work: tap a screen to move around, pick amounts, change ticket counts, play a story, switch reminders.</p>
+  <nav class="jump" aria-label="Sections">
+    <a href="#app1">1 · Give and Team</a><a href="#app2">2 · Events and Speakers</a><a href="#app3">3 · Remembrance</a><a href="#app4">4 · Volunteer</a>
+  </nav>
+  <div class="caveat">Placeholders in [brackets] mark names, dates, prices and numbers still to be supplied. Photos are stand-ins. This is a concept, not a released product.</div>
+</header>
+<section class="app" id="app1"><div class="app-head"><div class="kick">App 1</div><h2>Give and Team Blue Card</h2><p>Donate with Apple Pay, run for the team, share the gift. Gifts go through Stripe, so Apple takes no commission.</p></div><div class="row"><figure class="screen" id="s-Main"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:28px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:30px;height:21px;border-radius:4px;background:#1B4F8F"></div>
+      <div style="font-family:'Source Serif 4',Georgia,serif;font-size:21px;font-weight:600">The Blue Card</div>
+    </div>
+    <div style="margin-top:16px;height:176px;border-radius:16px;background:#DCE6F2;display:flex;align-items:flex-end;padding:12px 14px;box-sizing:border-box;color:#3C4C5E;font-size:12px">Photo: survivor with a volunteer</div>
+    <h1 style="margin:18px 0 0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:29px;line-height:1.15">Every gift reaches a Holocaust survivor in need.</h1>
+    <p style="margin:8px 0 0;font-size:14px;line-height:1.45;color:#52606D">Emergency assistance, health support and direct aid.</p>
+
+    <div role="group" aria-label="Gift frequency" style="margin-top:18px;display:flex;padding:3px;border-radius:12px;background:#E8E4DA">
+      <button type="button" data-freq="once" aria-pressed="true" style="flex:1;height:38px;border:0;border-radius:10px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;background:#FFFFFF;color:#16222F">One time</button>
+      <button type="button" data-freq="monthly" aria-pressed="false" style="flex:1;height:38px;border:0;border-radius:10px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;background:transparent;color:#52606D">Monthly</button>
+    </div>
+
+    <div role="group" aria-label="Amount" style="margin-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+      <button type="button" data-amt="25" aria-pressed="false" style="height:50px;border-radius:12px;font:600 17px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #C9C4B8;background:#FFFFFF;color:#16222F">$25</button><button type="button" data-amt="50" aria-pressed="true" style="height:50px;border-radius:12px;font:600 17px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #1B4F8F;background:#1B4F8F;color:#FFFFFF">$50</button><button type="button" data-amt="100" aria-pressed="false" style="height:50px;border-radius:12px;font:600 17px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #C9C4B8;background:#FFFFFF;color:#16222F">$100</button><button type="button" data-amt="250" aria-pressed="false" style="height:50px;border-radius:12px;font:600 17px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #C9C4B8;background:#FFFFFF;color:#16222F">$250</button>
+    </div>
+
+    <label style="margin-top:12px;display:flex;align-items:center;gap:8px;height:50px;border-radius:12px;border:1.5px solid #C9C4B8;background:#fff;padding:0 14px;box-sizing:border-box;font-size:15px;color:#52606D">Other amount
+      <input type="text" inputmode="decimal" placeholder="$" style="flex:1;min-width:0;border:0;outline:0;text-align:right;font:600 17px Inter,system-ui,sans-serif;color:#16222F;background:transparent">
+    </label>
+
+    <a href="#s-ThankYou" style="margin-top:16px;height:56px;border-radius:14px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;text-decoration:none" data-role="give-cta">Donate $50 with Apple Pay</a>
+    <p style="margin:12px 0 0;font-size:12px;line-height:1.45;color:#52606D;text-align:center">Secure payment through Stripe. Receipt by email. The Blue Card is a registered nonprofit, EIN [XX-XXXXXXX].</p>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Main" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Give</a>
+    <a href="#s-Team" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.3 4 2.4 4 5.8"/></svg>Team</a>
+    <a href="#s-Events" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Events</a>
+    <a href="#s-Speakers" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speakers</a>
+  </nav>
+</div></div><figcaption>1 Give</figcaption></figure><figure class="screen" id="s-Team"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:28px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1B4F8F">Team Blue Card</div>
+    <div style="margin-top:14px;display:flex;align-items:center;gap:14px">
+      <div style="width:72px;height:72px;border-radius:50%;background:#DCE6F2;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:#3C4C5E">Photo</div>
+      <div>
+        <h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:25px;line-height:1.15">[Runner name]</h1>
+        <p style="margin:4px 0 0;font-size:14px;line-height:1.4;color:#52606D">Running [Race name] for Holocaust survivors</p>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;background:#fff;border-radius:16px;padding:18px;border:1px solid #DAD6CC">
+      <div style="display:flex;align-items:baseline;gap:6px">
+        <div style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:32px">$[RAISED]</div>
+        <div style="font-size:14px;color:#52606D">raised of $[GOAL]</div>
+      </div>
+      <div role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" style="margin-top:12px;height:10px;border-radius:5px;background:#E4ECF6;overflow:hidden">
+        <div style="width:62%;height:100%;background:#1B4F8F;border-radius:5px"></div>
+      </div>
+      <div style="margin-top:10px;display:flex;justify-content:space-between;font-size:13px;color:#52606D"><span>[N] donors</span><span>[N] days to race day</span></div>
+    </div>
+
+    <div style="margin-top:14px;display:flex;gap:10px">
+      <a href="#s-Main" style="flex:1;height:52px;border-radius:14px;background:#1B4F8F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;text-decoration:none">Donate</a>
+      <a href="#s-ThankYou" style="width:110px;height:52px;box-sizing:border-box;border-radius:14px;border:1.5px solid #1B4F8F;color:#1B4F8F;display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;font-weight:600;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</a>
+    </div>
+
+    <h2 style="margin:22px 0 8px;font-size:14px;font-weight:600">Recent supporters</h2>
+    <div style="background:#fff;border-radius:14px;border:1px solid #DAD6CC">
+      <div style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid #EAE6DC"><div style="width:32px;height:32px;border-radius:50%;background:#E4ECF6"></div><div style="flex:1;font-size:14px">[Donor name]</div><div style="font-size:14px;font-weight:600">$[AMT]</div></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid #EAE6DC"><div style="width:32px;height:32px;border-radius:50%;background:#E4ECF6"></div><div style="flex:1;font-size:14px">Anonymous</div><div style="font-size:14px;font-weight:600">$[AMT]</div></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:11px 14px"><div style="width:32px;height:32px;border-radius:50%;background:#E4ECF6"></div><div style="flex:1;font-size:14px">[Donor name]</div><div style="font-size:14px;font-weight:600">$[AMT]</div></div>
+    </div>
+    <p style="margin:12px 0 0;font-size:12px;line-height:1.45;color:#52606D">You get a push notice when someone gives to your page.</p>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Give</a>
+    <a href="#s-Team" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.3 4 2.4 4 5.8"/></svg>Team</a>
+    <a href="#s-Events" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Events</a>
+    <a href="#s-Speakers" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speakers</a>
+  </nav>
+</div></div><figcaption>2 Team Blue Card runner page</figcaption></figure><figure class="screen" id="s-ThankYou"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:56px 24px 0;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:0">
+    <div style="width:64px;height:64px;border-radius:50%;background:#1B4F8F;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 style="margin:20px 0 0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:34px;line-height:1.1">Thank you.</h1>
+    <p style="margin:10px 0 0;font-size:16px;line-height:1.5;color:#52606D;max-width:300px">Your $[AMOUNT] gift will help a Holocaust survivor in need. A receipt is on its way to your email.</p>
+
+    <div style="margin-top:26px;width:100%;box-sizing:border-box;background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:16px;text-align:left">
+      <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#52606D">Share the card</div>
+      <div style="margin-top:10px;height:120px;border-radius:12px;background:#1B4F8F;color:#fff;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end">
+        <div style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:21px;line-height:1.2">I gave to The Blue Card. Will you join me?</div>
+        <div style="margin-top:6px;font-size:12px;opacity:.85">bluecard.org</div>
+      </div>
+    </div>
+
+    <a href="#s-Team" style="margin-top:16px;width:100%;box-sizing:border-box;height:54px;border-radius:14px;background:#1B4F8F;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share with friends</a>
+    <a href="#s-Main" style="margin-top:10px;width:100%;box-sizing:border-box;height:54px;border-radius:14px;border:1.5px solid #1B4F8F;color:#1B4F8F;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;text-decoration:none">Make it monthly</a>
+    <a href="#s-Team" style="margin-top:12px;font-size:15px;font-weight:600;text-decoration:none;padding:10px">Done</a>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Main" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Give</a>
+    <a href="#s-Team" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.3 4 2.4 4 5.8"/></svg>Team</a>
+    <a href="#s-Events" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Events</a>
+    <a href="#s-Speakers" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speakers</a>
+  </nav>
+</div></div><figcaption>3 Thank you and share</figcaption></figure></div><aside class="note"><h3>Why Apple should approve this</h3><ul><li>Gifts use Apple Pay through Stripe. No in-app purchase, no 30%.</li><li>Nothing digital is sold, so no perks tied to a gift.</li><li>Settings has account deletion and the privacy policy.</li><li>Review notes carry the EIN and 501(c)(3) letter.</li></ul></aside></section><section class="app" id="app2"><div class="app-head"><div class="kick">App 2</div><h2>Events and Speakers Bureau</h2><p>Browse events, buy or RSVP, get a Wallet pass. Request a speaker for a school, panel or media.</p></div><div class="row"><figure class="screen" id="s-Events"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:28px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:32px;line-height:1.1">Events</h1>
+    <p style="margin:6px 0 0;font-size:14px;color:#52606D">Gatherings and races that support Holocaust survivors.</p>
+
+    <div role="group" aria-label="Filter" style="margin-top:16px;display:flex;gap:8px">
+      <button type="button" aria-pressed="true" style="height:38px;padding:0 16px;border-radius:19px;border:1.5px solid #1B4F8F;background:#1B4F8F;color:#fff;font:600 14px Inter,system-ui,sans-serif">All</button>
+      <button type="button" aria-pressed="false" style="height:38px;padding:0 16px;border-radius:19px;border:1.5px solid #C9C4B8;background:#fff;color:#16222F;font:600 14px Inter,system-ui,sans-serif">Races</button>
+      <button type="button" aria-pressed="false" style="height:38px;padding:0 16px;border-radius:19px;border:1.5px solid #C9C4B8;background:#fff;color:#16222F;font:600 14px Inter,system-ui,sans-serif">Gatherings</button>
+    </div>
+
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+      <a href="#s-EventDetail" style="display:flex;gap:14px;background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:14px;text-decoration:none;color:#16222F">
+        <div style="width:56px;flex:none;border-radius:12px;background:#E4ECF6;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1B4F8F"><div style="font-size:11px;font-weight:600;letter-spacing:.06em">[MON]</div><div style="font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-weight:600">[DD]</div></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600;line-height:1.3">[Event name]</div>
+          <div style="margin-top:3px;font-size:13px;color:#52606D">[Venue], [City]</div>
+          <div style="margin-top:8px;display:inline-block;font-size:12px;font-weight:600;color:#1B4F8F;background:#E4ECF6;border-radius:6px;padding:3px 8px">Tickets from $[PRICE]</div>
+        </div>
+      </a>
+      <a href="#s-EventDetail" style="display:flex;gap:14px;background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:14px;text-decoration:none;color:#16222F">
+        <div style="width:56px;flex:none;border-radius:12px;background:#E4ECF6;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1B4F8F"><div style="font-size:11px;font-weight:600;letter-spacing:.06em">[MON]</div><div style="font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-weight:600">[DD]</div></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600;line-height:1.3">[Event name]</div>
+          <div style="margin-top:3px;font-size:13px;color:#52606D">[Venue], [City]</div>
+          <div style="margin-top:8px;display:inline-block;font-size:12px;font-weight:600;color:#2F5D3A;background:#E3EFE4;border-radius:6px;padding:3px 8px">Free, RSVP</div>
+        </div>
+      </a>
+      <a href="#s-EventDetail" style="display:flex;gap:14px;background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:14px;text-decoration:none;color:#16222F">
+        <div style="width:56px;flex:none;border-radius:12px;background:#E4ECF6;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1B4F8F"><div style="font-size:11px;font-weight:600;letter-spacing:.06em">[MON]</div><div style="font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-weight:600">[DD]</div></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600;line-height:1.3">[Race name]: Team Blue Card</div>
+          <div style="margin-top:3px;font-size:13px;color:#52606D">[City]</div>
+          <div style="margin-top:8px;display:inline-block;font-size:12px;font-weight:600;color:#1B4F8F;background:#E4ECF6;border-radius:6px;padding:3px 8px">Join the team or cheer</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Give</a>
+    <a href="#s-Team" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.3 4 2.4 4 5.8"/></svg>Team</a>
+    <a href="#s-Events" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Events</a>
+    <a href="#s-Speakers" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speakers</a>
+  </nav>
+</div></div><figcaption>4 Events</figcaption></figure><figure class="screen" id="s-EventDetail"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:20px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <a href="#s-Events" style="display:inline-flex;align-items:center;gap:4px;height:44px;font-size:15px;font-weight:600;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Events</a>
+    <div style="height:150px;border-radius:16px;background:#DCE6F2;display:flex;align-items:flex-end;padding:12px 14px;box-sizing:border-box;color:#3C4C5E;font-size:12px">Photo: [event]</div>
+    <h1 style="margin:16px 0 0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:27px;line-height:1.15">[Event name]</h1>
+
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+      <div style="display:flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B4F8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>[Day], [Month] [DD] at [TIME]</div>
+      <div style="display:flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B4F8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>[Venue], [Address]</div>
+    </div>
+    <p style="margin:12px 0 0;font-size:14px;line-height:1.5;color:#52606D">[Two or three lines about the event and how it supports Holocaust survivors.]</p>
+
+    <div style="margin-top:16px;background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+      <div style="flex:1">
+        <div style="font-size:15px;font-weight:600">General admission</div>
+        <div style="margin-top:2px;font-size:13px;color:#52606D">$[PRICE] each</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button type="button" data-role="minus" aria-label="Fewer tickets" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #C9C4B8;background:#fff;color:#16222F;font:600 20px Inter,system-ui,sans-serif;cursor:pointer">−</button>
+        <div aria-live="polite" style="width:28px;text-align:center;font-size:18px;font-weight:600" data-role="qty">2</div>
+        <button type="button" data-role="plus" aria-label="More tickets" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #C9C4B8;background:#fff;color:#16222F;font:600 20px Inter,system-ui,sans-serif;cursor:pointer">+</button>
+      </div>
+    </div>
+
+    <a href="#s-ThankYou" style="margin-top:14px;height:56px;border-radius:14px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;text-decoration:none" data-role="ticket-cta">Buy 2 tickets with Apple Pay</a>
+    <p style="margin:10px 0 0;font-size:12px;line-height:1.45;color:#52606D;text-align:center">Your ticket arrives as an Apple Wallet pass with a QR code for the door.</p>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Give</a>
+    <a href="#s-Team" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.3 4 2.4 4 5.8"/></svg>Team</a>
+    <a href="#s-Events" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Events</a>
+    <a href="#s-Speakers" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speakers</a>
+  </nav>
+</div></div><figcaption>5 Event and RSVP</figcaption></figure><figure class="screen" id="s-Speakers"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:28px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:32px;line-height:1.1">Speakers Bureau</h1>
+    <p style="margin:6px 0 0;font-size:14px;line-height:1.45;color:#52606D">Survivors and advocates available for schools, panels, events and media.</p>
+
+    <label style="margin-top:16px;display:flex;align-items:center;gap:10px;height:48px;border-radius:12px;border:1.5px solid #C9C4B8;background:#fff;padding:0 14px;box-sizing:border-box;color:#52606D">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search speakers</span>
+      <input type="text" placeholder="Search speakers or topics" style="flex:1;min-width:0;border:0;outline:0;font:400 15px Inter,system-ui,sans-serif;color:#16222F;background:transparent">
+    </label>
+
+    <div role="group" aria-label="Audience" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" aria-pressed="true" style="height:38px;padding:0 14px;border-radius:19px;border:1.5px solid #1B4F8F;background:#1B4F8F;color:#fff;font:600 14px Inter,system-ui,sans-serif">All</button>
+      <button type="button" aria-pressed="false" style="height:38px;padding:0 14px;border-radius:19px;border:1.5px solid #C9C4B8;background:#fff;color:#16222F;font:600 14px Inter,system-ui,sans-serif">Schools</button>
+      <button type="button" aria-pressed="false" style="height:38px;padding:0 14px;border-radius:19px;border:1.5px solid #C9C4B8;background:#fff;color:#16222F;font:600 14px Inter,system-ui,sans-serif">Panels</button>
+      <button type="button" aria-pressed="false" style="height:38px;padding:0 14px;border-radius:19px;border:1.5px solid #C9C4B8;background:#fff;color:#16222F;font:600 14px Inter,system-ui,sans-serif">Media</button>
+    </div>
+
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+      <a href="#s-Request" style="display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:12px;text-decoration:none;color:#16222F">
+        <div style="width:64px;height:64px;border-radius:12px;background:#DCE6F2;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:#3C4C5E">Photo</div>
+        <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">[Speaker name]</div><div style="margin-top:2px;font-size:13px;color:#52606D">[Born / from / one line]</div><div style="margin-top:6px;font-size:12px;font-weight:600;color:#1B4F8F">Schools · Panels</div></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#s-Request" style="display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:12px;text-decoration:none;color:#16222F">
+        <div style="width:64px;height:64px;border-radius:12px;background:#DCE6F2;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:#3C4C5E">Photo</div>
+        <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">[Speaker name]</div><div style="margin-top:2px;font-size:13px;color:#52606D">[Born / from / one line]</div><div style="margin-top:6px;font-size:12px;font-weight:600;color:#1B4F8F">Media · Events</div></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#s-Request" style="display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:12px;text-decoration:none;color:#16222F">
+        <div style="width:64px;height:64px;border-radius:12px;background:#DCE6F2;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:#3C4C5E">Photo</div>
+        <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">[Speaker name]</div><div style="margin-top:2px;font-size:13px;color:#52606D">[Born / from / one line]</div><div style="margin-top:6px;font-size:12px;font-weight:600;color:#1B4F8F">Schools · Events</div></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <a href="#s-Request" style="margin-top:14px;height:52px;border-radius:14px;background:#1B4F8F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;text-decoration:none">Request a speaker</a>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Give</a>
+    <a href="#s-Team" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.3 4 2.4 4 5.8"/></svg>Team</a>
+    <a href="#s-Events" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Events</a>
+    <a href="#s-Speakers" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speakers</a>
+  </nav>
+</div></div><figcaption>6 Speakers Bureau</figcaption></figure><figure class="screen" id="s-Request"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:20px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <a href="#s-Speakers" style="display:inline-flex;align-items:center;gap:4px;height:44px;font-size:15px;font-weight:600;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Speakers</a>
+    <h1 style="margin:4px 0 0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:29px;line-height:1.15">Request a speaker</h1>
+    <p style="margin:6px 0 0;font-size:14px;line-height:1.45;color:#52606D">Asking for [Speaker name]. Tell us about your group and we will follow up.</p>
+
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">Your name
+        <input type="text" autocomplete="name" style="height:46px;box-sizing:border-box;border-radius:12px;border:1.5px solid #C9C4B8;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#16222F">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">Email
+        <input type="email" autocomplete="email" style="height:46px;box-sizing:border-box;border-radius:12px;border:1.5px solid #C9C4B8;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#16222F">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">School or organization
+        <input type="text" style="height:46px;box-sizing:border-box;border-radius:12px;border:1.5px solid #C9C4B8;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#16222F">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">Preferred date
+        <input type="text" placeholder="[Month DD, YYYY]" style="height:46px;box-sizing:border-box;border-radius:12px;border:1.5px solid #C9C4B8;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#16222F">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">Message
+        <textarea rows="3" style="height:84px;box-sizing:border-box;border-radius:12px;border:1.5px solid #C9C4B8;background:#fff;padding:12px 14px;font:400 16px Inter,system-ui,sans-serif;color:#16222F;resize:none"></textarea>
+      </label>
+    </div>
+
+    <a href="#s-Speakers" style="margin-top:14px;height:54px;border-radius:14px;background:#1B4F8F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;text-decoration:none">Send request</a>
+    <p style="margin:10px 0 0;font-size:12px;line-height:1.45;color:#52606D;text-align:center">We reply within [N] business days. Your details go to The Blue Card only.</p>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Give</a>
+    <a href="#s-Team" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.3 4 2.4 4 5.8"/></svg>Team</a>
+    <a href="#s-Events" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Events</a>
+    <a href="#s-Speakers" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speakers</a>
+  </nav>
+</div></div><figcaption>7 Request a speaker</figcaption></figure></div><aside class="note"><h3>Why Apple should approve this</h3><ul><li>Tickets are for in-person events and arrive as Apple Wallet passes.</li><li>Free events are a plain RSVP.</li></ul></aside></section><section class="app" id="app3"><div class="app-head"><div class="kick">App 3</div><h2>Remembrance and Stories</h2><p>A free daily story, quiet reminders on remembrance days, and lock-screen and home-screen widgets.</p></div><div class="row"><figure class="screen" id="s-Today"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:28px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <div style="font-size:13px;color:#52606D">[Day], [Month] [DD]</div>
+    <h1 style="margin:4px 0 0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:34px;line-height:1.1">Today</h1>
+
+    <a href="#s-Story" style="margin-top:18px;display:block;background:#fff;border:1px solid #DAD6CC;border-radius:18px;overflow:hidden;text-decoration:none;color:#16222F">
+      <div style="height:190px;background:#DCE6F2;display:flex;align-items:flex-end;padding:12px 14px;box-sizing:border-box;color:#3C4C5E;font-size:12px">Photo: [speaker]</div>
+      <div style="padding:16px 18px 18px">
+        <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1B4F8F">Story of the day</div>
+        <div style="margin-top:6px;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:23px;line-height:1.2">[Story title]</div>
+        <div style="margin-top:4px;font-size:14px;color:#52606D">[Speaker name] · [N] min listen</div>
+        <div style="margin-top:14px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:22px;background:#1B4F8F;color:#fff;font-size:15px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Listen</div>
+      </div>
+    </a>
+
+    <a href="#s-Remember" style="margin-top:12px;display:flex;align-items:center;gap:14px;background:#E4ECF6;border-radius:16px;padding:14px 16px;text-decoration:none;color:#16222F">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1B4F8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8z"/><path d="M8 21h8"/></svg>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1B4F8F">Coming up</div><div style="margin-top:2px;font-size:15px;font-weight:600;line-height:1.3">International Holocaust Remembrance Day, January 27</div></div>
+    </a>
+
+    <a href="#s-Main" style="margin-top:14px;align-self:center;padding:10px;font-size:14px;font-weight:600;text-decoration:none">Support survivors</a>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Today" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>Today</a>
+    <a href="#s-Story" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/></svg>Stories</a>
+    <a href="#s-Remember" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8z"/><path d="M8 21h8"/></svg>Remember</a>
+  </nav>
+</div></div><figcaption>8 Today</figcaption></figure><figure class="screen" id="s-Story"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:20px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <a href="#s-Today" style="display:inline-flex;align-items:center;gap:4px;height:44px;font-size:15px;font-weight:600;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Today</a>
+    <div style="height:200px;border-radius:18px;background:#DCE6F2;display:flex;align-items:flex-end;padding:12px 14px;box-sizing:border-box;color:#3C4C5E;font-size:12px">Portrait or video: [speaker]</div>
+    <h1 style="margin:16px 0 0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:26px;line-height:1.15">[Story title]</h1>
+    <p style="margin:4px 0 0;font-size:14px;color:#52606D">[Speaker name] · recorded [YEAR]</p>
+
+    <div style="margin-top:18px">
+      <div role="progressbar" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" style="height:6px;border-radius:3px;background:#DAD6CC;overflow:hidden"><div style="width:30%;height:100%;background:#1B4F8F"></div></div>
+      <div style="margin-top:6px;display:flex;justify-content:space-between;font-size:12px;color:#52606D"><span>[0:00]</span><span>[N:NN]</span></div>
+    </div>
+
+    <div style="margin-top:6px;display:flex;align-items:center;justify-content:center;gap:22px">
+      <button type="button" aria-label="Back 15 seconds" style="width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:#16222F;font:600 13px Inter,system-ui,sans-serif;cursor:pointer">−15</button>
+      <button type="button" data-role="playtoggle" aria-label="Play" style="width:68px;height:68px;border-radius:50%;border:0;background:#1B4F8F;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center">
+        <span data-role="pauseicon" style="display:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg></span><span data-role="playicon"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+      </button>
+      <button type="button" aria-label="Forward 15 seconds" style="width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:#16222F;font:600 13px Inter,system-ui,sans-serif;cursor:pointer">+15</button>
+    </div>
+
+    <div style="margin-top:12px;background:#fff;border:1px solid #DAD6CC;border-radius:14px;padding:14px 16px">
+      <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#52606D">Transcript</div>
+      <p style="margin:6px 0 0;font-size:14px;line-height:1.55;color:#16222F">[Transcript text of the story appears here and follows the audio.]</p>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:10px">
+      <a href="#s-ThankYou" style="flex:1;height:48px;border-radius:12px;border:1.5px solid #1B4F8F;color:#1B4F8F;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;text-decoration:none">Share</a>
+      <a href="#s-Main" style="flex:1;height:48px;border-radius:12px;background:#1B4F8F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;text-decoration:none">Support survivors</a>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Today" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>Today</a>
+    <a href="#s-Story" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/></svg>Stories</a>
+    <a href="#s-Remember" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8z"/><path d="M8 21h8"/></svg>Remember</a>
+  </nav>
+</div></div><figcaption>9 Story player</figcaption></figure><figure class="screen" id="s-Remember"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:28px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:32px;line-height:1.1">Remember</h1>
+    <p style="margin:6px 0 0;font-size:14px;line-height:1.45;color:#52606D">Get a quiet reminder on the days that matter. Reminders stay on your phone.</p>
+
+    <div style="margin-top:18px;background:#fff;border:1px solid #DAD6CC;border-radius:16px">
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #EAE6DC"><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600;line-height:1.3">International Holocaust Remembrance Day</div><div style="margin-top:2px;font-size:13px;color:#52606D">January 27</div></div><button type="button" role="switch" data-role="switch" aria-checked="true" aria-label="Remind me: International Holocaust Remembrance Day" style="position:relative;width:52px;height:32px;flex:none;border-radius:16px;border:0;cursor:pointer;background:#1B4F8F"><span style="position:absolute;top:3px;left:23px;width:26px;height:26px;border-radius:50%;background:#fff"></span></button></div><div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #EAE6DC"><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600;line-height:1.3">Kristallnacht anniversary</div><div style="margin-top:2px;font-size:13px;color:#52606D">November 9</div></div><button type="button" role="switch" data-role="switch" aria-checked="true" aria-label="Remind me: Kristallnacht anniversary" style="position:relative;width:52px;height:32px;flex:none;border-radius:16px;border:0;cursor:pointer;background:#1B4F8F"><span style="position:absolute;top:3px;left:23px;width:26px;height:26px;border-radius:50%;background:#fff"></span></button></div><div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #EAE6DC"><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600;line-height:1.3">Yom HaShoah</div><div style="margin-top:2px;font-size:13px;color:#52606D">[DATE, set each year]</div></div><button type="button" role="switch" data-role="switch" aria-checked="false" aria-label="Remind me: Yom HaShoah" style="position:relative;width:52px;height:32px;flex:none;border-radius:16px;border:0;cursor:pointer;background:#B9B3A5"><span style="position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff"></span></button></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 16px">
+        <div style="flex:1"><div style="font-size:15px;font-weight:600;color:#1B4F8F">Add a name to remember</div><div style="margin-top:2px;font-size:13px;color:#52606D">A yahrzeit or birthday, kept on this phone</div></div>
+        <button type="button" aria-label="Add a name" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #1B4F8F;background:#fff;color:#1B4F8F;font:600 22px Inter,system-ui,sans-serif;cursor:pointer">+</button>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;background:#E4ECF6;border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.5;color:#16222F">Each reminder arrives with a short story or a quiet line. You can open it to listen, or just let it pass.</div>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Today" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>Today</a>
+    <a href="#s-Story" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/></svg>Stories</a>
+    <a href="#s-Remember" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8z"/><path d="M8 21h8"/></svg>Remember</a>
+  </nav>
+</div></div><figcaption>10 Remember reminders</figcaption></figure><figure class="screen" id="s-Widget"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;padding:48px 20px 0;background:#C9D6E8;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2B3B4E">Notice on the lock screen</div>
+  <div style="background:#F6F4EF;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
+    <div style="width:38px;height:38px;border-radius:9px;background:#1B4F8F;flex:none;display:flex;align-items:center;justify-content:center"><div style="width:22px;height:15px;border-radius:3px;border:2px solid #fff;box-sizing:border-box"></div></div>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:600">The Blue Card</span><span style="color:#52606D">now</span></div>
+      <div style="margin-top:2px;font-size:14px;line-height:1.4">Today we remember [Name], [years]. Tap to hear a short story.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2B3B4E">Home-screen widgets</div>
+  <div style="display:flex;gap:14px">
+    <div style="width:158px;height:158px;box-sizing:border-box;border-radius:24px;background:#F6F4EF;padding:16px;display:flex;flex-direction:column;justify-content:space-between">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B4F8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 4 5 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8z"/><path d="M8 21h8"/></svg>
+      <div><div style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:34px;line-height:1">[N]</div><div style="margin-top:4px;font-size:12px;line-height:1.3;color:#52606D">days to Remembrance Day, January 27</div></div>
+    </div>
+    <div style="width:158px;height:158px;box-sizing:border-box;border-radius:24px;background:#1B4F8F;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85">Story of the day</div>
+      <div style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:18px;line-height:1.2">[Story title]</div>
+    </div>
+  </div>
+  <div style="width:330px;height:158px;box-sizing:border-box;border-radius:24px;background:#F6F4EF;padding:18px;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:19px;line-height:1.3">“[One short line from a survivor's story.]”</div>
+    <div style="font-size:12px;color:#52606D">[Speaker name] · The Blue Card</div>
+  </div>
+</div></div><figcaption>11 Notice and widgets</figcaption></figure></div><aside class="note"><h3>What makes it a real app</h3><ul><li>Native audio with lock-screen controls and background play.</li><li>Local notifications for remembrance days, no account needed.</li><li>Home-screen and lock-screen widgets.</li><li>Free to use, nothing sold inside it.</li><li>Open question: every story needs the speaker&#x27;s written permission, including audio and video.</li></ul></aside></section><section class="app" id="app4"><div class="app-head"><div class="kick">App 4</div><h2>Volunteer and Community</h2><p>Sign up for ways to help, see your shifts, and review safeguarding and privacy.</p></div><div class="row"><figure class="screen" id="s-VolHome"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:28px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:32px;line-height:1.1">Volunteer</h1>
+    <p style="margin:6px 0 0;font-size:14px;line-height:1.45;color:#52606D">Give some of your time to the survivors and community The Blue Card serves.</p>
+
+    <a href="#s-VolShifts" style="margin-top:16px;display:flex;align-items:center;gap:12px;background:#E4ECF6;border-radius:14px;padding:12px 14px;text-decoration:none;color:#16222F">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B4F8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+      <div style="flex:1;font-size:14px;line-height:1.35"><span style="font-weight:600">Your next shift:</span> [Day], [Month] [DD] · [Opportunity]</div>
+    </a>
+
+    <h2 style="margin:20px 0 8px;font-size:14px;font-weight:600">Ways to help</h2>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <a href="#s-VolDetail" style="display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:14px;text-decoration:none;color:#16222F">
+        <div style="width:48px;height:48px;border-radius:12px;background:#E4ECF6;flex:none;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B4F8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+        <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">Friendly phone call</div><div style="margin-top:2px;font-size:13px;color:#52606D">[Time commitment] · from home</div></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#s-VolDetail" style="display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:14px;text-decoration:none;color:#16222F">
+        <div style="width:48px;height:48px;border-radius:12px;background:#E4ECF6;flex:none;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B4F8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></div>
+        <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">Visit</div><div style="margin-top:2px;font-size:13px;color:#52606D">[Time commitment] · [City / area]</div></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#s-VolDetail" style="display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:14px;text-decoration:none;color:#16222F">
+        <div style="width:48px;height:48px;border-radius:12px;background:#E4ECF6;flex:none;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B4F8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.4.3 4 2.4 4 5.8"/></svg></div>
+        <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">Help at an event</div><div style="margin-top:2px;font-size:13px;color:#52606D">[Event name] · [Date]</div></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <p style="margin:14px 0 0;font-size:12px;line-height:1.45;color:#52606D">A Blue Card coordinator matches volunteers with survivors. The app never shows survivor names or details.</p>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-VolHome" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Help</a>
+    <a href="#s-VolShifts" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>My shifts</a>
+    <a href="#s-VolSafety" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10"/></svg>Safety</a>
+  </nav>
+</div></div><figcaption>12 Ways to help</figcaption></figure><figure class="screen" id="s-VolDetail"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:20px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <a href="#s-VolHome" style="display:inline-flex;align-items:center;gap:4px;height:44px;font-size:15px;font-weight:600;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Ways to help</a>
+    <h1 style="margin:4px 0 0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:29px;line-height:1.15">Friendly phone call</h1>
+    <p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:#52606D">[Two lines on what the call is for and who it helps.]</p>
+
+    <div style="margin-top:16px;background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:14px 16px">
+      <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#52606D">What you do</div>
+      <ul style="margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.55">
+        <li>[Step one]</li>
+        <li>[Step two]</li>
+        <li>[How often and how long]</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:12px;display:flex;gap:10px;background:#E4ECF6;border-radius:14px;padding:12px 14px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B4F8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/></svg>
+      <div style="font-size:13px;line-height:1.5">Your coordinator shares who you will be speaking with. Their details never appear in this app.</div>
+    </div>
+
+    <h2 style="margin:18px 0 8px;font-size:14px;font-weight:600">Pick a first time</h2>
+    <div role="group" aria-label="First time" style="display:flex;flex-direction:column;gap:8px">
+      <button type="button" data-role="slot" aria-pressed="true" style="height:48px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #1B4F8F;background:#1B4F8F;color:#FFFFFF"><span>[Day], [Month] [DD] · [TIME]</span><span style="font-size:13px;opacity:.85">Open</span></button><button type="button" data-role="slot" aria-pressed="false" style="height:48px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #C9C4B8;background:#FFFFFF;color:#16222F"><span>[Day], [Month] [DD] · [TIME]</span><span style="font-size:13px;opacity:.85">Open</span></button><button type="button" data-role="slot" aria-pressed="false" style="height:48px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #C9C4B8;background:#FFFFFF;color:#16222F"><span>[Day], [Month] [DD] · [TIME]</span><span style="font-size:13px;opacity:.85">[N] spots left</span></button>
+    </div>
+
+    <a href="#s-VolShifts" style="margin-top:14px;height:54px;border-radius:14px;background:#1B4F8F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;text-decoration:none">Sign up</a>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-VolHome" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Help</a>
+    <a href="#s-VolShifts" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>My shifts</a>
+    <a href="#s-VolSafety" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10"/></svg>Safety</a>
+  </nav>
+</div></div><figcaption>13 Opportunity and sign up</figcaption></figure><figure class="screen" id="s-VolShifts"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:28px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:32px;line-height:1.1">My shifts</h1>
+    <p style="margin:6px 0 0;font-size:14px;color:#52606D">Thank you for showing up.</p>
+
+    <h2 style="margin:18px 0 8px;font-size:14px;font-weight:600">Upcoming</h2>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:14px 16px">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:52px;flex:none;border-radius:12px;background:#E4ECF6;padding:6px 0;text-align:center;color:#1B4F8F"><div style="font-size:11px;font-weight:600;letter-spacing:.06em">[MON]</div><div style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;font-weight:600">[DD]</div></div>
+          <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">Friendly phone call</div><div style="margin-top:2px;font-size:13px;color:#52606D">[TIME] · Coordinator: [Name]</div></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button type="button" style="flex:1;height:44px;border-radius:12px;border:1.5px solid #1B4F8F;background:#fff;color:#1B4F8F;font:600 14px Inter,system-ui,sans-serif;cursor:pointer">Add to calendar</button>
+          <button type="button" style="flex:1;height:44px;border-radius:12px;border:1.5px solid #C9C4B8;background:#fff;color:#16222F;font:600 14px Inter,system-ui,sans-serif;cursor:pointer">Cancel</button>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:14px 16px">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:52px;flex:none;border-radius:12px;background:#E4ECF6;padding:6px 0;text-align:center;color:#1B4F8F"><div style="font-size:11px;font-weight:600;letter-spacing:.06em">[MON]</div><div style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;font-weight:600">[DD]</div></div>
+          <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">Help at [Event name]</div><div style="margin-top:2px;font-size:13px;color:#52606D">[TIME] · [Venue]</div></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button type="button" style="flex:1;height:44px;border-radius:12px;border:1.5px solid #1B4F8F;background:#fff;color:#1B4F8F;font:600 14px Inter,system-ui,sans-serif;cursor:pointer">Add to calendar</button>
+          <button type="button" style="flex:1;height:44px;border-radius:12px;border:1.5px solid #C9C4B8;background:#fff;color:#16222F;font:600 14px Inter,system-ui,sans-serif;cursor:pointer">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #DAD6CC;border-radius:14px;padding:12px 16px">
+      <div style="flex:1;font-size:14px;line-height:1.4"><span style="font-weight:600">Remind me</span> the day before and an hour before</div>
+      <span style="position:relative;display:inline-block;width:52px;height:32px;flex:none;border-radius:16px;background:#1B4F8F"><span style="position:absolute;top:3px;left:23px;width:26px;height:26px;border-radius:50%;background:#fff"></span></span>
+    </div>
+
+    <h2 style="margin:18px 0 8px;font-size:14px;font-weight:600">Time given</h2>
+    <div style="background:#fff;border:1px solid #DAD6CC;border-radius:14px;padding:14px 16px;display:flex;align-items:baseline;gap:8px"><span style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:30px">[N]</span><span style="font-size:14px;color:#52606D">hours volunteered with The Blue Card</span></div>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-VolHome" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Help</a>
+    <a href="#s-VolShifts" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>My shifts</a>
+    <a href="#s-VolSafety" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10"/></svg>Safety</a>
+  </nav>
+</div></div><figcaption>14 My shifts</figcaption></figure><figure class="screen" id="s-VolSafety"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F6F4EF;color:#16222F;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:28px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:32px;line-height:1.1">Safety</h1>
+    <p style="margin:6px 0 0;font-size:14px;line-height:1.45;color:#52606D">How we protect survivors and you.</p>
+
+    <h2 style="margin:18px 0 8px;font-size:14px;font-weight:600">Before you start</h2>
+    <div style="background:#fff;border:1px solid #DAD6CC;border-radius:16px">
+      <div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #EAE6DC">
+        <div style="width:26px;height:26px;border-radius:50%;background:#1B4F8F;flex:none;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <div style="flex:1;font-size:15px">Volunteer application</div><div style="font-size:13px;color:#52606D">Done</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #EAE6DC">
+        <div style="width:26px;height:26px;border-radius:50%;background:#1B4F8F;flex:none;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <div style="flex:1;font-size:15px">[Training: working with survivors]</div><div style="font-size:13px;color:#52606D">Done</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:13px 16px">
+        <div style="width:26px;height:26px;border-radius:50%;border:2px solid #B9B3A5;box-sizing:border-box;flex:none"></div>
+        <div style="flex:1;font-size:15px">[Background check, if required]</div><div style="font-size:13px;font-weight:600;color:#1B4F8F">Start</div>
+      </div>
+    </div>
+
+    <h2 style="margin:18px 0 8px;font-size:14px;font-weight:600">What the app does with your data</h2>
+    <div style="background:#fff;border:1px solid #DAD6CC;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.55">
+      <div style="display:flex;gap:10px"><span style="color:#1B4F8F;font-weight:600">·</span><span>Survivor names, addresses and health details are never shown in the app.</span></div>
+      <div style="margin-top:6px;display:flex;gap:10px"><span style="color:#1B4F8F;font-weight:600">·</span><span>Your coordinator, not the app, tells you who you are helping.</span></div>
+      <div style="margin-top:6px;display:flex;gap:10px"><span style="color:#1B4F8F;font-weight:600">·</span><span>Your own details go to The Blue Card only.</span></div>
+    </div>
+
+    <label style="margin-top:14px;display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.45">
+      <input type="checkbox" style="width:22px;height:22px;flex:none;margin:0;accent-color:#1B4F8F">
+      <span>I have read and agree to the volunteer code of conduct.</span>
+    </label>
+
+    <div style="margin-top:16px;display:flex;justify-content:space-between;font-size:14px;font-weight:600">
+      <a href="#s-VolSafety" style="color:#1B4F8F;text-decoration:none;padding:10px 0">Privacy policy</a>
+      <a href="#s-VolSafety" style="color:#9B2C2C;text-decoration:none;padding:10px 0">Delete my account</a>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #DAD6CC;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-VolHome" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Help</a>
+    <a href="#s-VolShifts" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:500 11px Inter,system-ui,sans-serif;color:#52606D;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>My shifts</a>
+    <a href="#s-VolSafety" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font:600 11px Inter,system-ui,sans-serif;color:#1B4F8F;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10"/></svg>Safety</a>
+  </nav>
+</div></div><figcaption>15 Safeguarding and privacy</figcaption></figure></div><aside class="note"><h3>What to confirm first</h3><ul><li>This mock assumes Blue Card coordinators match volunteers to survivors offline.</li><li>The app never shows survivor names, addresses or health details.</li><li>Volunteers need an account, so account deletion is required.</li><li>The vetting and training rules must come from Blue Card.</li><li>Open question: which activities does Blue Card actually run with volunteers today?</li></ul></aside></section>
+<footer>Concept designs prepared by Elettro for The Blue Card. Not an official release.</footer>
+</div>
+<script>
+(function(){
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  /* Give */
+  var give=$('#s-Main');
+  if(give){
+    var amt=50, monthly=false;
+    var chips=$$('[data-amt]',give), freq=$$('[data-freq]',give), cta=$('[data-role=give-cta]',give);
+    function paintGive(){
+      chips.forEach(function(b){var on=+b.dataset.amt===amt;b.setAttribute('aria-pressed',on);b.style.background=on?'#1B4F8F':'#FFFFFF';b.style.color=on?'#FFFFFF':'#16222F';b.style.borderColor=on?'#1B4F8F':'#C9C4B8';});
+      freq.forEach(function(b){var on=(b.dataset.freq==='monthly')===monthly;b.setAttribute('aria-pressed',on);b.style.background=on?'#FFFFFF':'transparent';b.style.color=on?'#16222F':'#52606D';});
+      cta.textContent='Donate $'+amt+(monthly?' / month':'')+' with Apple Pay';
+    }
+    chips.forEach(function(b){b.addEventListener('click',function(){amt=+b.dataset.amt;paintGive()})});
+    freq.forEach(function(b){b.addEventListener('click',function(){monthly=b.dataset.freq==='monthly';paintGive()})});
+    paintGive();
+  }
+  /* Tickets */
+  var ev=$('#s-EventDetail');
+  if(ev){
+    var q=2, qe=$('[data-role=qty]',ev), tc=$('[data-role=ticket-cta]',ev);
+    function paintQ(){qe.textContent=q;tc.textContent='Buy '+q+(q===1?' ticket':' tickets')+' with Apple Pay'}
+    $('[data-role=minus]',ev).addEventListener('click',function(){q=Math.max(1,q-1);paintQ()});
+    $('[data-role=plus]',ev).addEventListener('click',function(){q=Math.min(10,q+1);paintQ()});
+    qe.setAttribute('aria-live','polite');
+  }
+  /* Story player */
+  var st=$('#s-Story');
+  if(st){
+    var playing=false, btn=$('[data-role=playtoggle]',st), pi=$('[data-role=playicon]',st), pa=$('[data-role=pauseicon]',st);
+    btn.addEventListener('click',function(){playing=!playing;pi.style.display=playing?'none':'';pa.style.display=playing?'':'none';btn.setAttribute('aria-label',playing?'Pause':'Play')});
+  }
+  /* Reminders */
+  $$('[data-role=switch]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-checked')!=='true';
+      b.setAttribute('aria-checked',on);
+      b.style.background=on?'#1B4F8F':'#B9B3A5';
+      b.firstElementChild.style.left=on?'23px':'3px';
+    });
+  });
+  /* Volunteer time slots */
+  var slots=$$('[data-role=slot]');
+  slots.forEach(function(b){
+    b.addEventListener('click',function(){
+      slots.forEach(function(o){var on=o===b;o.setAttribute('aria-pressed',on);o.style.background=on?'#1B4F8F':'#FFFFFF';o.style.color=on?'#FFFFFF':'#16222F';o.style.borderColor=on?'#1B4F8F':'#C9C4B8';});
+    });
+  });
+})();
+</script>
+</body>
+</html>
