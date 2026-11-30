@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Silverback Music: iPhone app concept</title>
+<meta name="description" content="Design concept for a Silverback Music iPhone app: concert tickets, merch, subscription streaming and an AR camera.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B0C0E;color:#F2F3F5;font:400 16px/1.5 Inter,system-ui,sans-serif}
+a{color:#E8B13A}
+.wrap{max-width:2100px;margin:0 auto;padding:40px 24px 80px}
+header.top{max-width:760px;margin:0 0 36px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E8B13A}
+header.top h1{margin:8px 0 0;font:700 clamp(40px,6vw,68px)/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+header.top p{margin:14px 0 0;font-size:17px;color:#C7CBD1}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+nav.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#15181C;border:1px solid #2E333B;font-weight:600;font-size:14px;text-decoration:none;color:#F2F3F5}
+nav.jump a:hover{border-color:#E8B13A;color:#E8B13A}
+.caveat{margin-top:18px;padding:12px 16px;border-radius:12px;background:#15181C;border:1px solid #2E333B;font-size:14px;color:#C7CBD1}
+section.app{margin-top:64px;scroll-margin-top:16px}
+.app-head{max-width:760px}
+.kick{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E8B13A}
+.app-head h2{margin:6px 0 0;font:700 clamp(30px,4vw,46px)/1.05 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+.app-head p{margin:8px 0 0;color:#C7CBD1}
+.row{display:flex;flex-wrap:wrap;gap:40px 32px;margin-top:24px}
+figure.screen{margin:0;scroll-margin-top:16px}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;background:#0F1114;border:10px solid #2A2E35;box-sizing:content-box;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.phone>div{width:390px!important;height:844px!important}
+figcaption{margin:12px 0 0 6px;font-size:13px;font-weight:600;color:#A3AAB5}
+aside.note{max-width:760px;margin-top:28px;padding:16px 20px;border-radius:14px;background:#15181C;border:1px solid #2E333B}
+aside.note h3{margin:0 0 6px;font-size:15px;color:#E8B13A}
+aside.note ul{margin:0;padding-left:20px;font-size:14px;color:#C7CBD1}
+aside.note li+li{margin-top:4px}
+figure.screen:target .phone{outline:4px solid #E8B13A;outline-offset:6px}
+footer{margin-top:64px;font-size:13px;color:#A3AAB5}
+@media (max-width:480px){.wrap{padding:24px 12px 60px}.phone{zoom:.86}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Design concept · Elettro · <a href="/jon/">Back to the Jon hub</a></div>
+  <h1>Silverback Music: iPhone app concept</h1>
+  <p>Twelve iPhone screens built around concert tickets, merch, subscription-unlocked artist radio and an AR camera for markers. Leads with Stephen Marley and Slightly Stoopid. Buttons work: tap a screen to move around, change ticket counts, pick sizes, switch plans, play a track.</p>
+  <nav class="jump" aria-label="Sections">
+    <a href="#shows">1 · Shows and tickets</a><a href="#merch">2 · Artists and merch</a><a href="#listen">3 · Listen and AR</a>
+  </nav>
+  <div class="caveat">Placeholders in [brackets] mark dates, venues, prices and names still to be supplied. Images are generic filler art, not real photos. This is a concept, not a released product.</div>
+</header>
+<section class="app" id="shows"><div class="app-head"><div class="kick">Part 1</div><h2>Shows and tickets</h2><p>Browse the tour, pick tickets, pay with Apple Pay, keep the pass in Apple Wallet. Leads with Stephen Marley and Slightly Stoopid.</p></div><div class="row"><figure class="screen" id="s-Main"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#0F1114;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:24px 0 0;display:flex;flex-direction:column;min-height:0">
+    <div style="padding:0 20px;display:flex;align-items:center;justify-content:space-between">
+      <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:28px;letter-spacing:.16em;color:#C7CBD1">SILVERBACK</div>
+      <button type="button" aria-label="Notifications" style="width:44px;height:44px;border-radius:22px;border:1px solid #2E333B;background:#1A1D22;color:#F2F3F5;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg></button>
+    </div>
+
+    <div style="margin-top:14px;padding-left:20px;display:flex;gap:12px;overflow:hidden">
+      <a href="#s-Artist" style="flex:none;width:300px;height:360px;border-radius:20px;background:linear-gradient(to top,rgba(15,17,20,.9) 8%,rgba(15,17,20,0) 65%),url(img/hero1.jpg) center/cover;border:1px solid #2E333B;position:relative;overflow:hidden;text-decoration:none;color:#F2F3F5;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;box-sizing:border-box">
+        <div style="position:absolute;left:16px;top:16px;font-size:12px;color:#A3AAB5"></div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E8B13A">Featured</div>
+        <div style="margin-top:4px;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:38px;line-height:1;text-transform:uppercase">Stephen “Ragga” Marley</div>
+        <div style="margin-top:8px;font-size:14px;color:#C7CBD1">Next: [Date] · [City]</div>
+        <div style="margin-top:14px;display:flex;gap:8px">
+          <span style="flex:1;height:44px;border-radius:12px;background:#E8B13A;color:#0F1114;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">Tickets</span>
+          <span style="flex:1;height:44px;border-radius:12px;border:1.5px solid #C7CBD1;color:#F2F3F5;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">Merch</span>
+        </div>
+      </a>
+      <a href="#s-Shows" style="flex:none;width:300px;height:360px;border-radius:20px;background:linear-gradient(to top,rgba(15,17,20,.9) 8%,rgba(15,17,20,0) 65%),url(img/hero2.jpg) center/cover;border:1px solid #2E333B;position:relative;overflow:hidden;text-decoration:none;color:#F2F3F5;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;box-sizing:border-box">
+        <div style="position:absolute;left:16px;top:16px;font-size:12px;color:#A3AAB5"></div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E8B13A">Featured</div>
+        <div style="margin-top:4px;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:38px;line-height:1;text-transform:uppercase">Slightly Stoopid</div>
+        <div style="margin-top:8px;font-size:14px;color:#C7CBD1">Next: [Date] · [City]</div>
+      </a>
+    </div>
+
+    <div style="padding:0 20px">
+      <div style="margin-top:16px;display:flex;align-items:baseline;justify-content:space-between"><h2 style="margin:0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:22px;letter-spacing:.06em;text-transform:uppercase">Next up</h2><a href="#s-Shows" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;text-decoration:none">All shows</a></div>
+      <a href="#s-ShowDetail" style="display:flex;align-items:center;gap:14px;background:#1A1D22;border:1px solid #2E333B;border-radius:14px;padding:12px 14px;text-decoration:none;color:#F2F3F5">
+        <div style="width:52px;flex:none;text-align:center;color:#E8B13A"><div style="font-size:11px;font-weight:700;letter-spacing:.08em">JAN</div><div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:26px;font-weight:700;line-height:1">9-13</div></div>
+        <div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:700">Closer To The Sun 2027</div><div style="margin-top:1px;font-size:13px;color:#A3AAB5">Hard Rock Hotel, Riviera Maya</div></div>
+      </a>
+    </div>
+
+    <a href="#s-ARScan" style="margin:10px 20px 0;display:flex;align-items:center;gap:14px;background:#E8B13A;color:#0F1114;border-radius:14px;padding:12px 16px;text-decoration:none">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>
+      <div style="flex:1"><div style="font-size:15px;font-weight:700">Scan a poster or ticket</div><div style="font-size:13px">Unlock video, drops and presales.</div></div>
+    </a>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #2E333B;background:#15181C;display:flex;padding-bottom:20px">
+    <a href="#s-Main" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #E8B13A;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#E8B13A;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+    <a href="#s-Shows" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Shows</a>
+    <a href="#s-Merch" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Merch</a>
+    <a href="#s-Listen" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+    <a href="#s-ARScan" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>AR</a>
+  </nav>
+</div></div><figcaption>1 Home</figcaption></figure><figure class="screen" id="s-Shows"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#0F1114;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:24px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <h1 style="margin:0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:38px;letter-spacing:.04em;text-transform:uppercase">Shows</h1>
+      <button type="button" style="height:44px;padding:0 14px;border-radius:22px;border:1px solid #2E333B;background:#1A1D22;color:#F2F3F5;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>[City]</button>
+    </div>
+
+    <div role="group" aria-label="Filter" style="margin-top:12px;display:flex;gap:8px;overflow:hidden">
+      <button type="button" aria-pressed="true" style="flex:none;height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #E8B13A;background:#E8B13A;color:#0F1114;font:700 14px Inter,system-ui,sans-serif">All</button>
+      <button type="button" aria-pressed="false" style="flex:none;height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #2E333B;background:#1A1D22;color:#F2F3F5;font:600 14px Inter,system-ui,sans-serif">Stephen Marley</button>
+      <button type="button" aria-pressed="false" style="flex:none;height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #2E333B;background:#1A1D22;color:#F2F3F5;font:600 14px Inter,system-ui,sans-serif">Slightly Stoopid</button>
+      <button type="button" aria-pressed="false" style="flex:none;height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #2E333B;background:#1A1D22;color:#F2F3F5;font:600 14px Inter,system-ui,sans-serif">Festivals</button>
+    </div>
+
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+      <a href="#s-ShowDetail" style="display:flex;align-items:center;gap:14px;background:#1A1D22;border:1px solid #2E333B;border-radius:16px;padding:14px;text-decoration:none;color:#F2F3F5">
+        <div style="width:54px;flex:none;text-align:center;color:#E8B13A"><div style="font-size:11px;font-weight:700;letter-spacing:.08em">JAN</div><div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:26px;font-weight:700;line-height:1">9-13</div></div>
+        <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:700">Closer To The Sun 2027</div><div style="margin-top:2px;font-size:13px;color:#A3AAB5">Hard Rock Hotel, Riviera Maya</div></div>
+        <div style="font-size:12px;font-weight:700;color:#C7CBD1;border:1px solid #3A4049;border-radius:8px;padding:4px 8px">Festival</div>
+      </a>
+      <a href="#s-ShowDetail" style="display:flex;align-items:center;gap:14px;background:#1A1D22;border:1px solid #2E333B;border-radius:16px;padding:14px;text-decoration:none;color:#F2F3F5">
+        <div style="width:54px;flex:none;text-align:center;color:#E8B13A"><div style="font-size:11px;font-weight:700;letter-spacing:.08em">[MON]</div><div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:26px;font-weight:700;line-height:1">[DD]</div></div>
+        <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:700">Stephen “Ragga” Marley</div><div style="margin-top:2px;font-size:13px;color:#A3AAB5">[Venue], [City]</div></div>
+        <div style="font-size:12px;font-weight:700;color:#0F1114;background:#E8B13A;border-radius:8px;padding:4px 8px">On sale</div>
+      </a>
+      <a href="#s-ShowDetail" style="display:flex;align-items:center;gap:14px;background:#1A1D22;border:1px solid #2E333B;border-radius:16px;padding:14px;text-decoration:none;color:#F2F3F5">
+        <div style="width:54px;flex:none;text-align:center;color:#E8B13A"><div style="font-size:11px;font-weight:700;letter-spacing:.08em">[MON]</div><div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:26px;font-weight:700;line-height:1">[DD]</div></div>
+        <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:700">Slightly Stoopid</div><div style="margin-top:2px;font-size:13px;color:#A3AAB5">[Venue], [City]</div></div>
+        <div style="font-size:12px;font-weight:700;color:#0F1114;background:#E8B13A;border-radius:8px;padding:4px 8px">On sale</div>
+      </a>
+      <a href="#s-ShowDetail" style="display:flex;align-items:center;gap:14px;background:#1A1D22;border:1px solid #2E333B;border-radius:16px;padding:14px;text-decoration:none;color:#F2F3F5">
+        <div style="width:54px;flex:none;text-align:center;color:#E8B13A"><div style="font-size:11px;font-weight:700;letter-spacing:.08em">[MON]</div><div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:26px;font-weight:700;line-height:1">[DD]</div></div>
+        <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:700">Slightly Stoopid</div><div style="margin-top:2px;font-size:13px;color:#A3AAB5">[Venue], [City]</div></div>
+        <div style="font-size:12px;font-weight:700;color:#F2F3F5;border:1px solid #F2F3F5;border-radius:8px;padding:4px 8px">Few left</div>
+      </a>
+      <a href="#s-ShowDetail" style="display:flex;align-items:center;gap:14px;background:#1A1D22;border:1px solid #2E333B;border-radius:16px;padding:14px;text-decoration:none;color:#F2F3F5">
+        <div style="width:54px;flex:none;text-align:center;color:#E8B13A"><div style="font-size:11px;font-weight:700;letter-spacing:.08em">[MON]</div><div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:26px;font-weight:700;line-height:1">[DD]</div></div>
+        <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:700">Stephen “Ragga” Marley</div><div style="margin-top:2px;font-size:13px;color:#A3AAB5">[Venue], [City]</div></div>
+        <div style="font-size:12px;font-weight:700;color:#A3AAB5;border:1px solid #3A4049;border-radius:8px;padding:4px 8px">Sold out</div>
+      </a>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #2E333B;background:#15181C;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+    <a href="#s-Shows" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #E8B13A;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#E8B13A;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Shows</a>
+    <a href="#s-Merch" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Merch</a>
+    <a href="#s-Listen" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+    <a href="#s-ARScan" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>AR</a>
+  </nav>
+</div></div><figcaption>2 Shows</figcaption></figure><figure class="screen" id="s-ShowDetail"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#0F1114;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:16px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <a href="#s-Shows" style="display:inline-flex;align-items:center;gap:4px;height:44px;font-size:15px;font-weight:600;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Shows</a>
+    <div style="height:150px;border-radius:18px;background:linear-gradient(to top,rgba(15,17,20,.9) 8%,rgba(15,17,20,0) 65%),url(img/stage.jpg) center/cover;border:1px solid #2E333B;display:flex;align-items:flex-end;padding:12px 14px;box-sizing:border-box;color:#A3AAB5;font-size:12px"></div>
+    <h1 style="margin:12px 0 0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:36px;line-height:1;text-transform:uppercase">Stephen “Ragga” Marley</h1>
+    <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#C7CBD1">
+      <div style="display:flex;align-items:center;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8B13A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>[Day], [Month] [DD] · Doors [TIME]</div>
+      <div style="display:flex;align-items:center;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8B13A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>[Venue], [City]</div>
+    </div>
+
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;gap:10px;background:#1A1D22;border:1px solid #2E333B;border-radius:14px;padding:10px 14px">
+        <div style="flex:1"><div style="font-size:15px;font-weight:700">General admission</div><div style="font-size:13px;color:#A3AAB5">$[PRICE] + fees</div></div>
+        <button type="button" data-role="gaMinus" aria-label="Fewer general admission tickets" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #3A4049;background:#15181C;color:#F2F3F5;font:600 20px Inter,system-ui,sans-serif;cursor:pointer">−</button>
+        <div aria-live="polite" style="width:24px;text-align:center;font-size:18px;font-weight:700" data-role="ga">2</div>
+        <button type="button" data-role="gaPlus" aria-label="More general admission tickets" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #3A4049;background:#15181C;color:#F2F3F5;font:600 20px Inter,system-ui,sans-serif;cursor:pointer">+</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;background:#1A1D22;border:1px solid #2E333B;border-radius:14px;padding:10px 14px">
+        <div style="flex:1"><div style="font-size:15px;font-weight:700">VIP</div><div style="font-size:13px;color:#A3AAB5">$[PRICE] + fees · [perk]</div></div>
+        <button type="button" data-role="vipMinus" aria-label="Fewer VIP tickets" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #3A4049;background:#15181C;color:#F2F3F5;font:600 20px Inter,system-ui,sans-serif;cursor:pointer">−</button>
+        <div aria-live="polite" style="width:24px;text-align:center;font-size:18px;font-weight:700" data-role="vip">0</div>
+        <button type="button" data-role="vipPlus" aria-label="More VIP tickets" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #3A4049;background:#15181C;color:#F2F3F5;font:600 20px Inter,system-ui,sans-serif;cursor:pointer">+</button>
+      </div>
+    </div>
+
+    <a href="#s-Wallet" style="margin-top:14px;height:56px;border-radius:14px;background:#F2F3F5;color:#000;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;text-decoration:none" data-role="cta">Buy 2 tickets with Apple Pay</a>
+    <p style="margin:10px 0 0;font-size:12px;line-height:1.45;color:#A3AAB5;text-align:center">Tickets arrive as an Apple Wallet pass. Sold by [Silverback / promoter].</p>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #2E333B;background:#15181C;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+    <a href="#s-Shows" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #E8B13A;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#E8B13A;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Shows</a>
+    <a href="#s-Merch" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Merch</a>
+    <a href="#s-Listen" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+    <a href="#s-ARScan" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>AR</a>
+  </nav>
+</div></div><figcaption>3 Show and tickets</figcaption></figure><figure class="screen" id="s-Wallet"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#0F1114;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:24px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <h1 style="margin:0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:38px;letter-spacing:.04em;text-transform:uppercase">My tickets</h1>
+    <p style="margin:2px 0 0;font-size:14px;color:#A3AAB5">Order confirmed. A receipt is on its way to your email.</p>
+
+    <div style="margin-top:14px;background:#F2F3F5;color:#0F1114;border-radius:20px;overflow:hidden">
+      <div style="padding:16px 18px 12px">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4A515B">Admit 2 · General admission</div>
+        <div style="margin-top:2px;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:30px;line-height:1.05;text-transform:uppercase">Stephen “Ragga” Marley</div>
+        <div style="margin-top:4px;font-size:13px;color:#2E333B">[Day], [Month] [DD] · [Venue], [City]</div>
+      </div>
+      <div style="border-top:2px dashed #B6BBC3;padding:16px;display:flex;justify-content:center">
+        <svg width="170" height="170" viewBox="0 0 17 17" role="img" aria-label="Ticket QR code placeholder" shape-rendering="crispEdges"><rect width="17" height="17" fill="#fff"/><g fill="#0F1114"><rect x="0" y="0" width="5" height="5"/><rect x="12" y="0" width="5" height="5"/><rect x="0" y="12" width="5" height="5"/><rect x="1" y="1" width="3" height="3" fill="#fff"/><rect x="13" y="1" width="3" height="3" fill="#fff"/><rect x="1" y="13" width="3" height="3" fill="#fff"/><rect x="2" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="6" y="0" width="1" height="2"/><rect x="8" y="1" width="2" height="1"/><rect x="6" y="3" width="3" height="1"/><rect x="10" y="3" width="1" height="2"/><rect x="0" y="6" width="2" height="1"/><rect x="3" y="7" width="1" height="2"/><rect x="5" y="6" width="2" height="2"/><rect x="8" y="6" width="1" height="3"/><rect x="10" y="7" width="3" height="1"/><rect x="14" y="6" width="3" height="1"/><rect x="0" y="9" width="3" height="1"/><rect x="5" y="10" width="2" height="1"/><rect x="9" y="10" width="1" height="2"/><rect x="11" y="9" width="2" height="2"/><rect x="14" y="9" width="1" height="3"/><rect x="6" y="12" width="2" height="2"/><rect x="9" y="13" width="3" height="1"/><rect x="13" y="13" width="2" height="2"/><rect x="6" y="15" width="3" height="1"/><rect x="11" y="15" width="1" height="2"/><rect x="15" y="16" width="2" height="1"/></g></svg>
+      </div>
+      <div style="padding:0 18px 14px;font-size:12px;color:#4A515B;text-align:center">Order [ORDER NUMBER] · Doors [TIME]</div>
+    </div>
+
+    <button type="button" style="margin-top:12px;height:54px;border-radius:14px;border:0;background:#000;color:#fff;font:700 16px Inter,system-ui,sans-serif;cursor:pointer;border:1px solid #3A4049">Add to Apple Wallet</button>
+    <div style="margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+      <button type="button" style="height:48px;border-radius:12px;border:1.5px solid #3A4049;background:#1A1D22;color:#F2F3F5;font:600 14px Inter,system-ui,sans-serif;cursor:pointer">Send to a friend</button>
+      <button type="button" style="height:48px;border-radius:12px;border:1.5px solid #3A4049;background:#1A1D22;color:#F2F3F5;font:600 14px Inter,system-ui,sans-serif;cursor:pointer">Directions</button>
+    </div>
+
+    <a href="#s-ARScan" style="margin-top:12px;display:flex;align-items:center;gap:12px;background:#1A1D22;border:1px solid #E8B13A;border-radius:14px;padding:12px 14px;text-decoration:none;color:#F2F3F5">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8B13A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>
+      <div style="flex:1;font-size:14px;line-height:1.35"><span style="font-weight:700">Scan your ticket in AR</span> to unlock a show-day surprise.</div>
+    </a>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #2E333B;background:#15181C;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+    <a href="#s-Shows" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #E8B13A;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#E8B13A;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Shows</a>
+    <a href="#s-Merch" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Merch</a>
+    <a href="#s-Listen" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+    <a href="#s-ARScan" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>AR</a>
+  </nav>
+</div></div><figcaption>4 My tickets</figcaption></figure></div><aside class="note"><h3>Where this comes from</h3><ul><li>Silverback Artist Management (Los Angeles, since 1998) has a roster of 15 artists, a label, and a festival arm.</li><li>The current silverbackmusic.net has no ticket shop, merch store, tour-date list or app. Dates live on the artists&#x27; own sites.</li><li>Real items used: Closer To The Sun (Jan 9 to 13, 2027, Hard Rock Hotel, Riviera Maya) and Stephen Marley&#x27;s album Old Soul (2023).</li><li>Everything else, including all other dates, venues and prices, is a [placeholder].</li><li>Tickets to live shows use Apple Pay through Stripe. No in-app purchase, no 30%.</li></ul></aside></section><section class="app" id="merch"><div class="app-head"><div class="kick">Part 2</div><h2>Artists and merch</h2><p>Artist pages with shows and merch side by side. Ship it or pick it up at the show.</p></div><div class="row"><figure class="screen" id="s-Artist"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#0F1114;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:12px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <a href="#s-Main" style="display:inline-flex;align-items:center;gap:4px;height:44px;font-size:15px;font-weight:600;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
+    <div style="height:140px;border-radius:18px;background:linear-gradient(to top,rgba(15,17,20,.9) 8%,rgba(15,17,20,0) 65%),url(img/stage.jpg) center/cover;border:1px solid #2E333B;display:flex;align-items:flex-end;padding:12px 14px;box-sizing:border-box;color:#A3AAB5;font-size:12px"></div>
+    <h1 style="margin:10px 0 0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:34px;line-height:1;text-transform:uppercase">Stephen “Ragga” Marley</h1>
+    <p style="margin:4px 0 0;font-size:13px;line-height:1.4;color:#A3AAB5">9-time GRAMMY Award-winning recording artist. Latest album: Old Soul (2023).</p>
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <button type="button" data-role="follow" aria-pressed="false" style="flex:1;height:48px;border-radius:12px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #E8B13A;background:transparent;color:#E8B13A">Follow</button>
+      <a href="#s-ShowDetail" style="flex:1;height:48px;border-radius:12px;background:#E8B13A;color:#0F1114;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none">Tickets</a>
+    </div>
+
+    <h2 style="margin:12px 0 6px;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase">Next shows</h2>
+    <a href="#s-ShowDetail" style="display:flex;align-items:center;gap:12px;background:#1A1D22;border:1px solid #2E333B;border-radius:12px;padding:8px 12px;min-height:48px;text-decoration:none;color:#F2F3F5"><div style="width:44px;flex:none;color:#E8B13A;text-align:center;font-weight:700;font-size:13px">[MON]<br>[DD]</div><div style="flex:1;font-size:14px;font-weight:600">[Venue], [City]</div><div style="font-size:12px;font-weight:700;color:#0F1114;background:#E8B13A;border-radius:8px;padding:3px 8px">On sale</div></a>
+    <a href="#s-ShowDetail" style="margin-top:6px;display:flex;align-items:center;gap:12px;background:#1A1D22;border:1px solid #2E333B;border-radius:12px;padding:8px 12px;min-height:48px;text-decoration:none;color:#F2F3F5"><div style="width:44px;flex:none;color:#E8B13A;text-align:center;font-weight:700;font-size:13px">[MON]<br>[DD]</div><div style="flex:1;font-size:14px;font-weight:600">[Venue], [City]</div><div style="font-size:12px;font-weight:700;color:#F2F3F5;border:1px solid #F2F3F5;border-radius:8px;padding:3px 8px">Few left</div></a>
+
+    <div style="margin-top:12px;display:flex;align-items:baseline;justify-content:space-between"><h2 style="margin:0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase">Merch</h2><a href="#s-Merch" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;text-decoration:none">See all</a></div>
+    <div style="display:flex;gap:8px">
+      <a href="#s-Product" style="flex:1;text-decoration:none;color:#F2F3F5"><div style="height:62px;border-radius:12px;background:url(img/tee.jpg) center/cover;border:1px solid #2E333B"></div><div style="margin-top:4px;font-size:12px;font-weight:600">[Product]</div></a>
+      <a href="#s-Product" style="flex:1;text-decoration:none;color:#F2F3F5"><div style="height:62px;border-radius:12px;background:url(img/hoodie.jpg) center/cover;border:1px solid #2E333B"></div><div style="margin-top:4px;font-size:12px;font-weight:600">[Product]</div></a>
+      <a href="#s-Product" style="flex:1;text-decoration:none;color:#F2F3F5"><div style="height:62px;border-radius:12px;background:url(img/poster.jpg) center/cover;border:1px solid #2E333B"></div><div style="margin-top:4px;font-size:12px;font-weight:600">[Product]</div></a>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #2E333B;background:#15181C;display:flex;padding-bottom:20px">
+    <a href="#s-Main" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #E8B13A;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#E8B13A;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+    <a href="#s-Shows" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Shows</a>
+    <a href="#s-Merch" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Merch</a>
+    <a href="#s-Listen" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+    <a href="#s-ARScan" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>AR</a>
+  </nav>
+</div></div><figcaption>5 Artist: Stephen Marley</figcaption></figure><figure class="screen" id="s-Merch"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#0F1114;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:24px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <h1 style="margin:0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:38px;letter-spacing:.04em;text-transform:uppercase">Merch</h1>
+      <button type="button" aria-label="Cart, 0 items" style="position:relative;width:44px;height:44px;border-radius:22px;border:1px solid #2E333B;background:#1A1D22;color:#F2F3F5;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></button>
+    </div>
+
+    <div role="group" aria-label="Filter" style="margin-top:12px;display:flex;gap:8px;overflow:hidden">
+      <button type="button" aria-pressed="true" style="flex:none;height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #E8B13A;background:#E8B13A;color:#0F1114;font:700 14px Inter,system-ui,sans-serif">All</button>
+      <button type="button" aria-pressed="false" style="flex:none;height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #2E333B;background:#1A1D22;color:#F2F3F5;font:600 14px Inter,system-ui,sans-serif">Stephen Marley</button>
+      <button type="button" aria-pressed="false" style="flex:none;height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #2E333B;background:#1A1D22;color:#F2F3F5;font:600 14px Inter,system-ui,sans-serif">Slightly Stoopid</button>
+      <button type="button" aria-pressed="false" style="flex:none;height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #2E333B;background:#1A1D22;color:#F2F3F5;font:600 14px Inter,system-ui,sans-serif">Label</button>
+    </div>
+
+    <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <a href="#s-Product" style="text-decoration:none;color:#F2F3F5"><div style="height:176px;border-radius:16px;background:url(img/tee.jpg) center/cover;border:1px solid #2E333B;position:relative"><span style="position:absolute;left:8px;top:8px;font-size:11px;font-weight:700;color:#0F1114;background:#E8B13A;border-radius:6px;padding:3px 7px">Tour exclusive</span></div><div style="margin-top:6px;font-size:14px;font-weight:600">[Product name]</div><div style="font-size:13px;color:#A3AAB5">$[PRICE]</div></a>
+      <a href="#s-Product" style="text-decoration:none;color:#F2F3F5"><div style="height:176px;border-radius:16px;background:url(img/hoodie.jpg) center/cover;border:1px solid #2E333B"></div><div style="margin-top:6px;font-size:14px;font-weight:600">[Product name]</div><div style="font-size:13px;color:#A3AAB5">$[PRICE]</div></a>
+      <a href="#s-Product" style="text-decoration:none;color:#F2F3F5"><div style="height:176px;border-radius:16px;background:url(img/poster.jpg) center/cover;border:1px solid #2E333B;position:relative"><span style="position:absolute;left:8px;top:8px;font-size:11px;font-weight:700;color:#F2F3F5;border:1px solid #F2F3F5;background:#0F1114;border-radius:6px;padding:3px 7px">Pickup at show</span></div><div style="margin-top:6px;font-size:14px;font-weight:600">[Product name]</div><div style="font-size:13px;color:#A3AAB5">$[PRICE]</div></a>
+      <a href="#s-Product" style="text-decoration:none;color:#F2F3F5"><div style="height:176px;border-radius:16px;background:url(img/cap.jpg) center/cover;border:1px solid #2E333B"></div><div style="margin-top:6px;font-size:14px;font-weight:600">[Product name]</div><div style="font-size:13px;color:#A3AAB5">$[PRICE]</div></a>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #2E333B;background:#15181C;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+    <a href="#s-Shows" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Shows</a>
+    <a href="#s-Merch" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #E8B13A;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#E8B13A;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Merch</a>
+    <a href="#s-Listen" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+    <a href="#s-ARScan" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>AR</a>
+  </nav>
+</div></div><figcaption>6 Merch</figcaption></figure><figure class="screen" id="s-Product"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#0F1114;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:12px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <a href="#s-Merch" style="display:inline-flex;align-items:center;gap:4px;height:44px;font-size:15px;font-weight:600;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Merch</a>
+    <div style="height:250px;border-radius:18px;background:url(img/tee.jpg) center/cover;border:1px solid #2E333B;display:flex;align-items:flex-end;padding:12px 14px;box-sizing:border-box;color:#A3AAB5;font-size:12px"></div>
+    <div style="margin-top:12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px"><h1 style="margin:0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:30px;line-height:1.05;text-transform:uppercase">[Product name]</h1><div style="font-size:20px;font-weight:700">$[PRICE]</div></div>
+    <div style="margin-top:2px;font-size:13px;color:#A3AAB5">Stephen “Ragga” Marley · [Tour or album]</div>
+
+    <div style="margin-top:12px;font-size:13px;font-weight:700">Size</div>
+    <div role="group" aria-label="Size" style="margin-top:6px;display:flex;gap:8px">
+      <button type="button" data-role="size" data-i="0" aria-pressed="false" style="flex:1;height:46px;border-radius:12px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #3A4049;background:#1A1D22;color:#F2F3F5">S</button><button type="button" data-role="size" data-i="1" aria-pressed="false" style="flex:1;height:46px;border-radius:12px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #3A4049;background:#1A1D22;color:#F2F3F5">M</button><button type="button" data-role="size" data-i="2" aria-pressed="true" style="flex:1;height:46px;border-radius:12px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #E8B13A;background:#E8B13A;color:#0F1114">L</button><button type="button" data-role="size" data-i="3" aria-pressed="false" style="flex:1;height:46px;border-radius:12px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #3A4049;background:#1A1D22;color:#F2F3F5">XL</button><button type="button" data-role="size" data-i="4" aria-pressed="false" style="flex:1;height:46px;border-radius:12px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #3A4049;background:#1A1D22;color:#F2F3F5">2XL</button>
+    </div>
+
+    <div style="margin-top:12px;font-size:13px;font-weight:700">Get it</div>
+    <div role="group" aria-label="Delivery" style="margin-top:6px;display:flex;flex-direction:column;gap:8px">
+      <button type="button" data-role="ship" aria-pressed="true" style="min-height:52px;border-radius:12px;text-align:left;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #E8B13A;background:#E8B13A;color:#0F1114">Ship to me<br><span style="font-weight:400;font-size:12px">[X] to [Y] business days</span></button>
+      <button type="button" data-role="pickup" aria-pressed="false" style="min-height:52px;border-radius:12px;text-align:left;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #3A4049;background:#1A1D22;color:#F2F3F5">Pick up at a show<br><span style="font-weight:400;font-size:12px">[Venue], [Date]. No shipping.</span></button>
+    </div>
+
+    <a href="#s-Wallet" style="margin-top:14px;height:56px;border-radius:14px;background:#F2F3F5;color:#000;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;text-decoration:none">Buy with Apple Pay</a>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #2E333B;background:#15181C;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+    <a href="#s-Shows" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Shows</a>
+    <a href="#s-Merch" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #E8B13A;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#E8B13A;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Merch</a>
+    <a href="#s-Listen" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+    <a href="#s-ARScan" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>AR</a>
+  </nav>
+</div></div><figcaption>7 Product</figcaption></figure></div><aside class="note"><h3>Merch notes</h3><ul><li>Physical goods also use Apple Pay through Stripe, with no Apple commission.</li><li>&quot;Pick up at a show&quot; cuts shipping cost and ties merch to tour dates.</li><li>Open question: who sells the merch, Silverback, the artists, or the tour merch company? That decides who gets paid.</li></ul></aside></section><section class="app" id="listen"><div class="app-head"><div class="kick">Part 3</div><h2>Listen (subscription) and AR</h2><p>Free artist radio with a locked layer on top, modelled on Stashbox Radio. An AR camera turns posters, tickets and tags into shop links.</p></div><div class="row"><figure class="screen" id="s-Listen"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#0F1114;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:24px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <h1 style="margin:0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:38px;letter-spacing:.04em;text-transform:uppercase">Listen</h1>
+    <p style="margin:2px 0 0;font-size:14px;color:#A3AAB5">Radio from the Silverback artists. Free to start.</p>
+
+    <div style="margin-top:12px;display:flex;gap:10px;overflow:hidden">
+      <a href="#s-Player" style="flex:none;width:150px;height:110px;border-radius:16px;background:linear-gradient(to top,rgba(15,17,20,.9) 8%,rgba(15,17,20,0) 65%),url(img/hero1.jpg) center/cover;border:1px solid #2E333B;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#F2F3F5"><div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E8B13A">Radio</div><div style="font-size:15px;font-weight:700;line-height:1.2">Stephen Marley</div></a>
+      <a href="#s-Player" style="flex:none;width:150px;height:110px;border-radius:16px;background:linear-gradient(to top,rgba(15,17,20,.9) 8%,rgba(15,17,20,0) 65%),url(img/hero2.jpg) center/cover;border:1px solid #2E333B;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#F2F3F5"><div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E8B13A">Radio</div><div style="font-size:15px;font-weight:700;line-height:1.2">Slightly Stoopid</div></a>
+      <a href="#s-Player" style="flex:none;width:150px;height:110px;border-radius:16px;background:linear-gradient(to top,rgba(15,17,20,.9) 8%,rgba(15,17,20,0) 65%),url(img/stage.jpg) center/cover;border:1px solid #2E333B;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#F2F3F5"><div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E8B13A">Radio</div><div style="font-size:15px;font-weight:700;line-height:1.2">All Silverback artists</div></a>
+    </div>
+
+    <a href="#s-Plus" style="margin-top:12px;display:flex;align-items:center;gap:12px;background:#E8B13A;color:#0F1114;border-radius:16px;padding:14px 16px;text-decoration:none">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <div style="flex:1"><div style="font-size:15px;font-weight:700">Unlock Silverback Plus</div><div style="font-size:13px">Live recordings, early listens, ad-free radio.</div></div>
+    </a>
+
+    <h2 style="margin:14px 0 6px;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase">Tracks</h2>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <a href="#s-Player" style="display:flex;align-items:center;gap:12px;background:#1A1D22;border:1px solid #2E333B;border-radius:12px;padding:8px 12px;min-height:56px;text-decoration:none;color:#F2F3F5"><div style="width:40px;height:40px;border-radius:8px;background:url(img/cover.jpg) center/cover;flex:none"></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">[Track title]</div><div style="font-size:12px;color:#A3AAB5">Stephen Marley</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="#E8B13A" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></a>
+      <a href="#s-Player" style="display:flex;align-items:center;gap:12px;background:#1A1D22;border:1px solid #2E333B;border-radius:12px;padding:8px 12px;min-height:56px;text-decoration:none;color:#F2F3F5"><div style="width:40px;height:40px;border-radius:8px;background:url(img/cover.jpg) center/cover;flex:none"></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">[Track title]</div><div style="font-size:12px;color:#A3AAB5">Slightly Stoopid</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="#E8B13A" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></a>
+      <a href="#s-Plus" style="display:flex;align-items:center;gap:12px;background:#15181C;border:1px solid #2E333B;border-radius:12px;padding:8px 12px;min-height:56px;text-decoration:none;color:#C7CBD1"><div style="width:40px;height:40px;border-radius:8px;background:url(img/cover.jpg) center/cover;flex:none"></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">[Live recording]</div><div style="font-size:12px;color:#A3AAB5">Stephen Marley · Plus</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8B13A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Locked, Plus only" role="img"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></a>
+      <a href="#s-Plus" style="display:flex;align-items:center;gap:12px;background:#15181C;border:1px solid #2E333B;border-radius:12px;padding:8px 12px;min-height:56px;text-decoration:none;color:#C7CBD1"><div style="width:40px;height:40px;border-radius:8px;background:url(img/cover.jpg) center/cover;flex:none"></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">[Unreleased track]</div><div style="font-size:12px;color:#A3AAB5">Slightly Stoopid · Plus</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8B13A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Locked, Plus only" role="img"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></a>
+    </div>
+  </div>
+
+  <a href="#s-Player" style="margin:0 12px 8px;height:56px;border-radius:14px;background:#23272E;border:1px solid #3A4049;display:flex;align-items:center;gap:12px;padding:0 12px;text-decoration:none;color:#F2F3F5"><div style="width:36px;height:36px;border-radius:8px;background:url(img/cover.jpg) center/cover;flex:none"></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">[Track title]</div><div style="font-size:12px;color:#A3AAB5">Stephen Marley Radio</div></div><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg></a>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #2E333B;background:#15181C;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+    <a href="#s-Shows" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Shows</a>
+    <a href="#s-Merch" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Merch</a>
+    <a href="#s-Listen" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #E8B13A;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#E8B13A;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+    <a href="#s-ARScan" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>AR</a>
+  </nav>
+</div></div><figcaption>8 Listen</figcaption></figure><figure class="screen" id="s-Plus"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#0F1114;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:12px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <a href="#s-Listen" style="display:inline-flex;align-items:center;gap:4px;height:44px;font-size:15px;font-weight:600;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Listen</a>
+    <div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E8B13A">Membership</div>
+    <h1 style="margin:4px 0 0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:44px;line-height:1;text-transform:uppercase">Silverback Plus</h1>
+    <p style="margin:8px 0 0;font-size:14px;line-height:1.45;color:#C7CBD1">Go deeper with Stephen Marley, Slightly Stoopid and the rest of the Silverback roster.</p>
+
+    <div style="margin-top:14px;background:#1A1D22;border:1px solid #2E333B;border-radius:16px;padding:6px 16px">
+      <div style="display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #2E333B;font-size:14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8B13A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Live recordings from the road</div>
+      <div style="display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #2E333B;font-size:14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8B13A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Early listens and unreleased tracks</div>
+      <div style="display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #2E333B;font-size:14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8B13A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ad-free artist radio</div>
+      <div style="display:flex;align-items:center;gap:12px;min-height:48px;font-size:14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8B13A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>First look at ticket presales</div>
+    </div>
+
+    <div role="group" aria-label="Plan" style="margin-top:14px;display:flex;gap:8px">
+      <button type="button" data-role="monthly" aria-pressed="false" style="flex:1;min-height:72px;border-radius:14px;text-align:left;padding:10px 14px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #3A4049;background:#1A1D22;color:#F2F3F5">Monthly<br><span style="font-weight:500;font-size:13px">$[PRICE] / month</span></button>
+      <button type="button" data-role="yearly" aria-pressed="true" style="flex:1;min-height:72px;border-radius:14px;text-align:left;padding:10px 14px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #E8B13A;background:#E8B13A;color:#0F1114">Yearly<br><span style="font-weight:500;font-size:13px">$[PRICE] / year · Best value</span></button>
+    </div>
+
+    <button type="button" style="margin-top:12px;height:56px;border-radius:14px;border:0;background:#E8B13A;color:#0F1114;font:700 17px Inter,system-ui,sans-serif;cursor:pointer" data-role="plus-cta">Subscribe, $[PRICE] / year</button>
+    <p style="margin:10px 0 0;font-size:11px;line-height:1.5;color:#A3AAB5;text-align:center">Payment is charged to your Apple ID. The plan renews automatically unless you cancel at least 24 hours before the period ends. Manage or cancel in Settings.</p>
+    <div style="margin-top:2px;display:flex;justify-content:center;gap:6px;font-size:13px;font-weight:600">
+      <a href="#s-Plus" style="display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none">Restore purchases</a>
+      <a href="#s-Plus" style="display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none">Terms</a>
+      <a href="#s-Plus" style="display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none">Privacy</a>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #2E333B;background:#15181C;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+    <a href="#s-Shows" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Shows</a>
+    <a href="#s-Merch" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Merch</a>
+    <a href="#s-Listen" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #E8B13A;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#E8B13A;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+    <a href="#s-ARScan" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>AR</a>
+  </nav>
+</div></div><figcaption>9 Silverback Plus</figcaption></figure><figure class="screen" id="s-Player"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#0F1114;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:12px 24px 0;display:flex;flex-direction:column;min-height:0">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <a href="#s-Listen" aria-label="Close player" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      <div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#A3AAB5">Stephen Marley Radio</div>
+      <div style="width:44px"></div>
+    </div>
+
+    <div style="margin-top:10px;height:300px;border-radius:20px;background:url(img/cover.jpg) center/cover;border:1px solid #2E333B;display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;color:#A3AAB5;font-size:12px"></div>
+
+    <div style="margin-top:16px;display:flex;align-items:center;gap:10px">
+      <div style="flex:1;min-width:0"><div style="font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:30px;line-height:1.05;text-transform:uppercase">[Track title]</div><div style="margin-top:2px;font-size:14px;color:#A3AAB5">Stephen “Ragga” Marley</div></div>
+      <button type="button" aria-label="Like" style="width:44px;height:44px;border-radius:22px;border:1.5px solid #3A4049;background:#1A1D22;color:#E8B13A;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+    </div>
+
+    <div style="margin-top:14px">
+      <div role="progressbar" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34" style="height:6px;border-radius:3px;background:#2E333B;overflow:hidden"><div style="width:34%;height:100%;background:#E8B13A"></div></div>
+      <div style="margin-top:6px;display:flex;justify-content:space-between;font-size:12px;color:#A3AAB5"><span>[0:00]</span><span>[N:NN]</span></div>
+    </div>
+
+    <div style="margin-top:4px;display:flex;align-items:center;justify-content:center;gap:24px">
+      <button type="button" aria-label="Previous track" style="width:52px;height:52px;border-radius:50%;border:0;background:transparent;color:#F2F3F5;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" data-role="play" aria-label="Pause" style="width:72px;height:72px;border-radius:50%;border:0;background:#E8B13A;color:#0F1114;cursor:pointer;display:flex;align-items:center;justify-content:center">
+        <span data-role="pauseicon" style="display:inline-flex"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg></span>
+        <span data-role="playicon" style="display:none"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+      </button>
+      <button type="button" aria-label="Next track" style="width:52px;height:52px;border-radius:50%;border:0;background:transparent;color:#F2F3F5;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button>
+    </div>
+
+    <div style="margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+      <a href="#s-Shows" style="height:48px;border-radius:12px;border:1.5px solid #3A4049;background:#1A1D22;color:#F2F3F5;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;text-decoration:none">Tickets for this artist</a>
+      <a href="#s-Merch" style="height:48px;border-radius:12px;border:1.5px solid #3A4049;background:#1A1D22;color:#F2F3F5;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;text-decoration:none">Merch</a>
+    </div>
+    <p style="margin:10px 0 0;font-size:12px;color:#A3AAB5;text-align:center">Plays in the background and from the lock screen.</p>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #2E333B;background:#15181C;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+    <a href="#s-Shows" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Shows</a>
+    <a href="#s-Merch" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Merch</a>
+    <a href="#s-Listen" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #E8B13A;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#E8B13A;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+    <a href="#s-ARScan" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>AR</a>
+  </nav>
+</div></div><figcaption>10 Now playing</figcaption></figure><figure class="screen" id="s-ARScan"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#0F1114;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;position:relative;background:#1A1D22;min-height:0">
+    <div style="position:absolute;left:0;right:0;top:0;padding:24px 20px 0;display:flex;align-items:center;justify-content:space-between">
+      <h1 style="margin:0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:38px;letter-spacing:.04em;text-transform:uppercase">AR scan</h1>
+      <button type="button" aria-label="Torch" style="width:44px;height:44px;border-radius:22px;border:1px solid #3A4049;background:#0F1114;color:#F2F3F5;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></button>
+    </div>
+    <div style="position:absolute;left:0;right:0;top:92px;text-align:center;font-size:12px;color:#A3AAB5">Live camera view</div>
+
+    <a href="#s-ARFound" aria-label="Marker found, open" style="position:absolute;left:55px;top:200px;width:280px;height:280px;text-decoration:none">
+      <div style="position:absolute;left:0;top:0;width:44px;height:44px;border-left:4px solid #E8B13A;border-top:4px solid #E8B13A;border-radius:14px 0 0 0"></div>
+      <div style="position:absolute;right:0;top:0;width:44px;height:44px;border-right:4px solid #E8B13A;border-top:4px solid #E8B13A;border-radius:0 14px 0 0"></div>
+      <div style="position:absolute;left:0;bottom:0;width:44px;height:44px;border-left:4px solid #E8B13A;border-bottom:4px solid #E8B13A;border-radius:0 0 0 14px"></div>
+      <div style="position:absolute;right:0;bottom:0;width:44px;height:44px;border-right:4px solid #E8B13A;border-bottom:4px solid #E8B13A;border-radius:0 0 14px 0"></div>
+      <div style="position:absolute;left:0;right:0;top:50%;height:2px;background:#E8B13A;opacity:.7"></div>
+    </a>
+
+    <div style="position:absolute;left:20px;right:20px;top:510px;text-align:center">
+      <div style="font-size:18px;font-weight:700">Point at a poster, ticket or tag</div>
+      <div style="margin-top:4px;font-size:14px;color:#C7CBD1">Hold steady. The marker unlocks itself.</div>
+    </div>
+
+    <div style="position:absolute;left:20px;right:20px;bottom:16px;display:flex;gap:8px">
+      <a href="#s-ARFound" style="flex:1;height:48px;border-radius:12px;border:1.5px solid #3A4049;background:#0F1114;color:#F2F3F5;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;text-decoration:none">Marker collection</a>
+      <a href="#s-Wallet" style="flex:1;height:48px;border-radius:12px;border:1.5px solid #3A4049;background:#0F1114;color:#F2F3F5;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;text-decoration:none">Scan my ticket</a>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #2E333B;background:#15181C;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+    <a href="#s-Shows" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Shows</a>
+    <a href="#s-Merch" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Merch</a>
+    <a href="#s-Listen" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+    <a href="#s-ARScan" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #E8B13A;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#E8B13A;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>AR</a>
+  </nav>
+</div></div><figcaption>11 AR scan</figcaption></figure><figure class="screen" id="s-ARFound"><div class="phone"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#0F1114;color:#F2F3F5;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:12px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <a href="#s-ARScan" style="display:inline-flex;align-items:center;gap:4px;height:44px;font-size:15px;font-weight:600;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Scan again</a>
+    <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0F1114;background:#E8B13A;border-radius:8px;padding:5px 10px">Marker found</div>
+    <h1 style="margin:8px 0 0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:34px;line-height:1;text-transform:uppercase">Stephen “Ragga” Marley<br>[Tour] poster</h1>
+
+    <div style="margin-top:12px;height:170px;border-radius:18px;background:linear-gradient(to top,rgba(15,17,20,.9) 8%,rgba(15,17,20,0) 65%),url(img/video.jpg) center/cover;border:1px solid #E8B13A;display:flex;align-items:center;justify-content:center;color:#A3AAB5;font-size:13px;text-align:center;padding:0 20px">Video clip plays over the poster</div>
+
+    <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+      <a href="#s-ShowDetail" style="display:flex;align-items:center;gap:12px;background:#1A1D22;border:1px solid #2E333B;border-radius:14px;padding:10px 14px;min-height:56px;text-decoration:none;color:#F2F3F5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8B13A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/></svg><div style="flex:1"><div style="font-size:15px;font-weight:700">Presale tickets</div><div style="font-size:12px;color:#A3AAB5">Open 24 hours early for scanners</div></div></a>
+      <a href="#s-Product" style="display:flex;align-items:center;gap:12px;background:#1A1D22;border:1px solid #2E333B;border-radius:14px;padding:10px 14px;min-height:56px;text-decoration:none;color:#F2F3F5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8B13A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><div style="flex:1"><div style="font-size:15px;font-weight:700">Poster drop merch</div><div style="font-size:12px;color:#A3AAB5">[Product], scan-only</div></div></a>
+      <a href="#s-Player" style="display:flex;align-items:center;gap:12px;background:#1A1D22;border:1px solid #2E333B;border-radius:14px;padding:10px 14px;min-height:56px;text-decoration:none;color:#F2F3F5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8B13A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/></svg><div style="flex:1"><div style="font-size:15px;font-weight:700">Play the single</div><div style="font-size:12px;color:#A3AAB5">[Track title]</div></div></a>
+    </div>
+
+    <div style="margin-top:14px;display:flex;align-items:baseline;justify-content:space-between"><h2 style="margin:0;font-family:'Barlow Condensed',Impact,sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase">Marker collection</h2><span style="font-size:13px;color:#A3AAB5">3 of [N] found</span></div>
+    <div style="margin-top:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+      <div style="height:64px;border-radius:12px;background:url(img/tee.jpg) center/cover;border:1px solid #E8B13A"></div>
+      <div style="height:64px;border-radius:12px;background:url(img/hoodie.jpg) center/cover;border:1px solid #E8B13A"></div>
+      <div style="height:64px;border-radius:12px;background:url(img/poster.jpg) center/cover;border:1px solid #E8B13A"></div>
+      <div style="height:64px;border-radius:12px;background:#15181C;border:1px dashed #3A4049"></div>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="height:84px;box-sizing:border-box;border-top:1px solid #2E333B;background:#15181C;display:flex;padding-bottom:20px">
+    <a href="#s-Main" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+    <a href="#s-Shows" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>Shows</a>
+    <a href="#s-Merch" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Merch</a>
+    <a href="#s-Listen" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#A3AAB5;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+    <a href="#s-ARScan" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #E8B13A;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#E8B13A;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>AR</a>
+  </nav>
+</div></div><figcaption>12 AR marker found</figcaption></figure></div><aside class="note"><h3>Subscription and AR notes</h3><ul><li>Digital music unlocked by a subscription must use Apple&#x27;s in-app purchase (15% for small developers, otherwise 30%, then 15% after a subscriber&#x27;s first year). Check Apple&#x27;s current rules before building.</li><li>Plus benefits are proposals: live recordings, early listens, ad-free radio, presale access.</li><li>Streaming a signed artist&#x27;s catalog needs label and publisher agreements.</li><li>AR markers on posters, tickets and merch tags could run on the Elettro AR platform (ar.elettro.com).</li><li>Colors and logo are placeholders: I could not read the current site&#x27;s styling.</li></ul></aside></section>
+<footer>Concept designs prepared by Elettro for Silverback Music. Not an official release.</footer>
+</div>
+<script>
+(function(){
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function pill(b,on){b.setAttribute('aria-pressed',on);b.style.background=on?'#E8B13A':'#1A1D22';b.style.color=on?'#0F1114':'#F2F3F5';b.style.borderColor=on?'#E8B13A':'#3A4049';}
+  /* Tickets */
+  var sd=$('#s-ShowDetail');
+  if(sd){
+    var ga=2,vip=0,gaE=$('[data-role=ga]',sd),vipE=$('[data-role=vip]',sd),cta=$('[data-role=cta]',sd);
+    function paintT(){gaE.textContent=ga;vipE.textContent=vip;var n=ga+vip;cta.textContent=n===0?'Choose tickets':'Buy '+n+(n===1?' ticket':' tickets')+' with Apple Pay'}
+    $('[data-role=gaMinus]',sd).addEventListener('click',function(){ga=Math.max(0,ga-1);paintT()});
+    $('[data-role=gaPlus]',sd).addEventListener('click',function(){ga=Math.min(8,ga+1);paintT()});
+    $('[data-role=vipMinus]',sd).addEventListener('click',function(){vip=Math.max(0,vip-1);paintT()});
+    $('[data-role=vipPlus]',sd).addEventListener('click',function(){vip=Math.min(8,vip+1);paintT()});
+  }
+  /* Follow */
+  var ar=$('#s-Artist');
+  if(ar){
+    var fb=$('[data-role=follow]',ar),fo=false;
+    fb.addEventListener('click',function(){fo=!fo;fb.setAttribute('aria-pressed',fo);fb.textContent=fo?'Following':'Follow';fb.style.background=fo?'#E8B13A':'transparent';fb.style.color=fo?'#0F1114':'#E8B13A'});
+  }
+  /* Product */
+  var pr=$('#s-Product');
+  if(pr){
+    var sizes=$$('[data-role=size]',pr);
+    sizes.forEach(function(b){b.addEventListener('click',function(){sizes.forEach(function(o){pill(o,o===b)})})});
+    var ship=$('[data-role=ship]',pr),pick=$('[data-role=pickup]',pr);
+    ship.addEventListener('click',function(){pill(ship,true);pill(pick,false)});
+    pick.addEventListener('click',function(){pill(pick,true);pill(ship,false)});
+  }
+  /* Plus */
+  var pl=$('#s-Plus');
+  if(pl){
+    var mo=$('[data-role=monthly]',pl),yr=$('[data-role=yearly]',pl),pc=$('[data-role=plus-cta]',pl);
+    mo.addEventListener('click',function(){pill(mo,true);pill(yr,false);pc.textContent='Subscribe, $[PRICE] / month'});
+    yr.addEventListener('click',function(){pill(yr,true);pill(mo,false);pc.textContent='Subscribe, $[PRICE] / year'});
+  }
+  /* Player */
+  var pp=$('#s-Player');
+  if(pp){
+    var playing=true,pb=$('[data-role=play]',pp),pa=$('[data-role=pauseicon]',pp),pi=$('[data-role=playicon]',pp);
+    pb.addEventListener('click',function(){playing=!playing;pa.style.display=playing?'inline-flex':'none';pi.style.display=playing?'none':'inline-flex';pb.setAttribute('aria-label',playing?'Pause':'Play')});
+  }
+})();
+</script>
+</body>
+</html>
