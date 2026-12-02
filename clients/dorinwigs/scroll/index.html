@@ -133,6 +133,9 @@ html.dw-remote #dremote{display:flex;flex-direction:column;gap:12px;height:100dv
 html.dw-remote #dremote{display:flex;z-index:100;position:fixed;inset:0;background:var(--bg)}html.dw-remote .dr-dock{display:none}.dr-dock{z-index:100}.dr-pill{border:1px solid var(--gold);background:var(--gold);font-size:11px}.dr-chips{grid-template-columns:repeat(3,1fr)}.dr-card{max-width:calc(100vw - 40px)}.dr-top .t{font-family:"Playfair Display",serif}.dr-chips button,.dr-btns button{background:#261d16}
 html.dw-remote body > #site,html.dw-remote body > footer{display:none!important}
 @media (max-width:820px){.dr-dock{display:none}}
+
+/* Pitch navigation */
+.pitch-nav{position:absolute;top:5vh;right:5vw;z-index:4;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.pitch-nav a{padding:10px 15px;border:1px solid var(--line);border-radius:99px;background:rgba(13,10,8,.78);color:var(--ink);font:700 11px Manrope,sans-serif;letter-spacing:.06em}.pitch-nav a:hover,.pitch-nav a:focus-visible{color:var(--gold);border-color:var(--gold)}@media(max-width:600px){.pitch-nav{top:calc(5vh + 65px);left:5vw;right:5vw;justify-content:flex-start}.pitch-nav a{padding:9px 12px}}html.dw-mini .pitch-nav{display:none}
 </style>
 <script>(function(){var q=new URLSearchParams(location.search);window.DW_MODE=q.get("c")?"remote":(q.get("mini")==="1"?"mini":"display");document.documentElement.classList.add("dw-"+window.DW_MODE)})();</script>
 </head><body>
@@ -140,7 +143,7 @@ html.dw-remote body > #site,html.dw-remote body > footer{display:none!important}
 <div id="dremote" aria-label="Dorin Wigs scroll phone remote"><div class="dr-top"><div class="t">DORIN <em>REMOTE</em></div><div class="dr-stat" id="drStat">Connecting</div></div><div class="dr-sec" id="drSec"><b>01</b>Intro</div><div id="drSurf"><div id="drBox"><iframe id="drFrame" title="Live miniature view of the Dorin Wigs scroll site" tabindex="-1"></iframe></div></div><div class="dr-bar"><b id="drBar"></b></div><div class="dr-chips" id="drChips"></div><div class="dr-btns"><button type="button" id="drTopB">↑ Top</button><button type="button" id="drEndB">↓ End</button></div><div id="drErr"></div></div>
 
 <div id="site">
-<section class="hero" id="s1" data-sec="Intro"><div class="bg" id="heroBg"></div><div class="wordmark">Dorin<small>WIGS &amp; HAIR EXTENSIONS</small></div>
+<section class="hero" id="s1" data-sec="Intro"><div class="bg" id="heroBg"></div><div class="wordmark">Dorin<small>WIGS &amp; HAIR EXTENSIONS</small></div><nav class="pitch-nav" aria-label="Pitch navigation"><a href="https://elettro.com/">Elettro.com</a><a href="https://elettro.com/clients/dorinwigs/">Dorin Wigs Presentation</a></nav>
  <div class="c"><div class="eyebrow">Custom wigs · Medical wigs · Extensions</div><h1>Confidence looks <em>good on you.</em></h1><p>Hand-tied human hair, made by hand and fitted around the one person it is for.</p></div><div class="cue">Scroll</div></section>
 
 <section class="cards" id="s2" data-sec="Feel"><div class="lab wordmark">Dorin<small>HOW IT FEELS</small></div>
