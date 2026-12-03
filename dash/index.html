@@ -417,23 +417,6 @@ a.rm-card:hover,a.rm-card:focus-visible{border-color:var(--rc);outline:none}
     <div class="ms-more" id="msMore"></div>
   </section>
 
-  <section class="track" aria-label="Race track">
-    <div class="scale"><span>RACER</span><div class="marks" id="marks"></div><span style="text-align:right">LIVE %</span></div>
-    <div id="lanes"></div>
-  </section>
-
-  <div class="legend" id="legend"></div>
-
-  <h2>Pit <em>boards</em></h2>
-  <div class="pits" id="pits"></div>
-
-  <h2>The <em>dam</em></h2>
-  <section class="dam" aria-label="Apps waiting on approval">
-    <div class="stat"><div class="n" id="damN">0</div><div class="l" id="damL">apps waiting for approval</div><div class="l" id="damD"></div></div>
-    <div id="damScene"></div>
-    <div class="waits" id="damWaits"></div>
-  </section>
-
   <section id="postrace" aria-label="5000 post race">
     <div class="pr-head">
       <div>
@@ -456,16 +439,18 @@ a.rm-card:hover,a.rm-card:focus-visible{border-color:var(--rc);outline:none}
     <p class="pr-note" id="prNote"></p>
   </section>
 
-  <section id="matrix" aria-label="Plug-in matrix">
-    <div class="mx-head">
-      <div class="kicker">Elettro OS · Every brand × every network</div>
-      <h2>The <em>Plug-In</em> <span>Matrix</span></h2>
-      <p class="sub">One profile per network for every brand. A plug seated in its socket means that profile is connected to Elettro OS; a plug that keeps reaching is being wired; a hanging cord is not connected. Tap a status to filter, tap a cell for details.</p>
-    </div>
-    <div class="mx-tiles" id="mxTiles"></div>
-    <div class="mx-scroll"><div class="mx" id="mx"><div style="padding:30px;text-align:center;color:var(--dim);font:500 12px 'JetBrains Mono',monospace">Plugging in the grid…</div></div></div>
-    <div class="mx-detail" id="mxDetail"><div class="big">?</div><div><div class="t">Hover or tap any cell</div><div class="m">brand · network · status</div></div><div></div></div>
-    <div class="mx-key" id="mxKey"></div>
+  <section class="track" aria-label="Race track">
+    <div class="scale"><span>RACER</span><div class="marks" id="marks"></div><span style="text-align:right">LIVE %</span></div>
+    <div id="lanes"></div>
+  </section>
+
+  <div class="legend" id="legend"></div>
+
+  <h2>The <em>dam</em></h2>
+  <section class="dam" aria-label="Apps waiting on approval">
+    <div class="stat"><div class="n" id="damN">0</div><div class="l" id="damL">apps waiting for approval</div><div class="l" id="damD"></div></div>
+    <div id="damScene"></div>
+    <div class="waits" id="damWaits"></div>
   </section>
 
   <section id="arscan" aria-label="AR scan counter">
@@ -500,6 +485,21 @@ a.rm-card:hover,a.rm-card:focus-visible{border-color:var(--rc);outline:none}
     <div class="sys" id="rmSys"></div>
     <div class="rm-grid" id="rmGrid"></div>
     <p class="pr-note" id="rmNote">Connecting to the counter…</p>
+  </section>
+
+  <h2>Pit <em>boards</em></h2>
+  <div class="pits" id="pits"></div>
+
+  <section id="matrix" aria-label="Plug-in matrix">
+    <div class="mx-head">
+      <div class="kicker">Elettro OS · Every brand × every network</div>
+      <h2>The <em>Plug-In</em> <span>Matrix</span></h2>
+      <p class="sub">One profile per network for every brand. A plug seated in its socket means that profile is connected to Elettro OS; a plug that keeps reaching is being wired; a hanging cord is not connected. Tap a status to filter, tap a cell for details.</p>
+    </div>
+    <div class="mx-tiles" id="mxTiles"></div>
+    <div class="mx-scroll"><div class="mx" id="mx"><div style="padding:30px;text-align:center;color:var(--dim);font:500 12px 'JetBrains Mono',monospace">Plugging in the grid…</div></div></div>
+    <div class="mx-detail" id="mxDetail"><div class="big">?</div><div><div class="t">Hover or tap any cell</div><div class="m">brand · network · status</div></div><div></div></div>
+    <div class="mx-key" id="mxKey"></div>
   </section>
 
   <section id="assetsec" aria-label="Ready to post assets">
@@ -1399,7 +1399,7 @@ setInterval(() => { if (Date.now() >= nextAt) pull(); tick(); }, 1000);
   var MODE = window.DASH_MODE, PREFIX = "elettro-dash-", q = new URLSearchParams(location.search), target = q.get("c");
   function $(id) { return document.getElementById(id); }
   function hit(t) { try { fetch("https://abacus.jasoncameron.dev/hit/elettro-com/remote-dash-" + t, { cache: "no-store", keepalive: true }).catch(function () {}); } catch (e) {} }
-  var SECS = [["Grand Prix", ".wrap > header"], ["Milestones", "#milestones"], ["Pit boards", "#pits"], ["Approvals", ".dam"], ["5000 posts", "#postrace"], ["Matrix", "#matrix"], ["AR scans", "#arscan"], ["Remote", "#remotes"], ["Ready", "#assetsec"], ["End", "footer"]];
+  var SECS = [["Grand Prix", ".wrap > header"], ["Milestones", "#milestones"], ["5000 posts", "#postrace"], ["Approvals", ".dam"], ["AR scans", "#arscan"], ["Remote", "#remotes"], ["Pit boards", "#pits"], ["Matrix", "#matrix"], ["Ready", "#assetsec"], ["End", "footer"]];
   function maxS() { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
 
   if (MODE === "display") {
