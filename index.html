@@ -364,18 +364,31 @@
   .ep-go{align-self:stretch;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.ep-card,.ep-vis>img,.ep-go,.ep-btn{transition:none}}
+
+/* MultiCam card: the explainer video in a phone frame */
+.ep-card.ep-mc{cursor:default}
+.ep-mc .ep-btns{margin-top:8px}
+.ep-mc .ep-go{text-decoration:none;margin-top:0}
+.ep-mc .ep-go:hover,.ep-mc .ep-go:focus-visible{gap:16px;outline:none}
+.ep-mc .ep-go.s{background:transparent;color:var(--ep-ink);border:1px solid #ffffff55}
+.ep-mcbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#ff7a6b33,transparent 62%),repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 44px),#060e20}
+.ep-mcphone{position:absolute;left:50%;top:50%;width:min(52%,260px);aspect-ratio:9/16;transform:translate(-50%,-50%) rotate(3deg);border-radius:30px;border:8px solid #10182c;background:#000;overflow:hidden;box-shadow:0 30px 70px #000c,0 0 0 1px #2a3a63;z-index:2}
+.ep-mcphone video{display:block;width:100%;height:100%;object-fit:cover}
+.ep-mcsound{position:absolute;z-index:3;right:10px;bottom:10px;font:700 10px/1 "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#060e20d9;color:#fff;border:1px solid #ffffff55;padding:8px 10px;border-radius:99px;cursor:pointer}
+@media (max-width:900px){.ep-mc .ep-vis{min-height:520px}}
+@media (max-width:560px){.ep-mc .ep-btns{flex-direction:column}}
 </style>
 <section class="ep" id="platform" aria-labelledby="ep-h">
   <div class="ep-wrap">
     <div class="ep-head">
       <div>
         <div class="ep-kick">The Elettro Platform · Built in-house, live today</div>
-        <h2 id="ep-h">Four tools.<br><em>One studio.</em></h2>
+        <h2 id="ep-h">Five tools.<br><em>One studio.</em></h2>
         <nav class="ep-jump" aria-label="Elettro products">
-          <a href="#ep-os">01 Elettro OS</a><a href="#ep-remote">02 Elettro Remote</a><a href="#ep-ar">03 Elettro AR</a><a href="#ep-dash">04 Dashboards</a><a href="#ep-games">Play: Deep Reef</a>
+          <a href="#ep-os">01 Elettro OS</a><a href="#ep-mc">02 MultiCam</a><a href="#ep-remote">03 Elettro Remote</a><a href="#ep-ar">04 Elettro AR</a><a href="#ep-dash">05 Dashboards</a><a href="#ep-games">Play: Deep Reef</a>
         </nav>
       </div>
-      <p>The same tools we use to run our own brands, ready for yours: publishing that runs itself, screens your phone controls, posters that play, and live numbers anyone can watch.</p>
+      <p>The same tools we use to run our own brands, ready for yours: publishing that runs itself, multi-cam videos from every phone in the room, screens your phone controls, posters that play, and live numbers anyone can watch.</p>
     </div>
 
     <section class="ep-prod" id="ep-os" aria-label="Elettro OS">
@@ -413,10 +426,53 @@
       </a>
     </section>
 
-    <section class="ep-prod" id="ep-remote" aria-label="Elettro Remote">
-      <a class="ep-card flip" href="/remote/" style="--c:var(--ep-green)">
+    <section class="ep-prod" id="ep-mc" aria-label="Elettro MultiCam">
+      <div class="ep-card flip ep-mc" style="--c:var(--ep-coral)">
         <div class="ep-copy">
           <div class="ep-num" aria-hidden="true">02</div>
+          <div class="ep-url">elettro.com/multi-cam · new</div>
+          <h3>Elettro MultiCam</h3>
+          <p class="ep-line">Every phone in the room, one multi-cam video. Everyone films, scans one QR code and uploads. We cut the video, the shorts and the posts.</p>
+          <ul>
+            <li>Watch the first one: three devices, one take, cut by Elettro OS</li>
+            <li>Angles synced by sound. No app, no cables, no camera crew</li>
+            <li>For bands, live shows, race teams, artists and events</li>
+          </ul>
+          <div class="ep-btns">
+            <a class="ep-go" href="/multi-cam/test-2-explaining-multi-cam/">Watch the explainer <span aria-hidden="true">→</span></a>
+            <a class="ep-go s" href="/multi-cam/">See MultiCam</a>
+          </div>
+        </div>
+        <div class="ep-vis">
+          <div class="ep-mcbg" aria-hidden="true"></div>
+          <div class="ep-mcphone">
+            <video id="ep-mc-video" src="/multi-cam/test-2-explaining-multi-cam/showcase-v3.mp4" poster="/multi-cam/test-2-explaining-multi-cam/poster.jpg" muted loop playsinline preload="none" aria-label="Elettro MultiCam explainer video: three devices, one take, one edit"></video>
+            <button type="button" class="ep-mcsound" id="ep-mc-sound" aria-pressed="false">Sound on</button>
+          </div>
+          <span class="ep-badge" style="left:22px;top:22px"><i></i>First MultiCam video</span>
+        </div>
+      </div>
+      <script>
+      (function(){
+        var v=document.getElementById('ep-mc-video'),b=document.getElementById('ep-mc-sound');
+        if(!v)return;
+        var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+        if('IntersectionObserver' in window&&!still){
+          new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(v.preload!=='auto'){v.preload='auto';}play();}else if(v.muted){v.pause();}});},{threshold:.35}).observe(v);
+        }
+        b.addEventListener('click',function(){
+          v.muted=!v.muted;b.textContent=v.muted?'Sound on':'Sound off';b.setAttribute('aria-pressed',String(!v.muted));
+          if(!v.muted){v.loop=false;play();}else{v.loop=true;}
+        });
+      })();
+      </script>
+    </section>
+
+    <section class="ep-prod" id="ep-remote" aria-label="Elettro Remote">
+      <a class="ep-card" href="/remote/" style="--c:var(--ep-green)">
+        <div class="ep-copy">
+          <div class="ep-num" aria-hidden="true">03</div>
           <div class="ep-url">elettro.com/remote</div>
           <h3>Elettro Remote</h3>
           <p class="ep-line">Your phone is the remote. Scan the code on any big screen and take control. No app, no account.</p>
@@ -435,9 +491,9 @@
     </section>
 
     <section class="ep-prod" id="ep-ar" aria-label="Elettro AR">
-      <a class="ep-card" href="/ar/" style="--c:var(--ep-gold)">
+      <a class="ep-card flip" href="/ar/" style="--c:var(--ep-gold)">
         <div class="ep-copy">
-          <div class="ep-num" aria-hidden="true">03</div>
+          <div class="ep-num" aria-hidden="true">04</div>
           <div class="ep-url">elettro.com/ar</div>
           <h3>Elettro AR</h3>
           <p class="ep-line">Point. Scan. It plays. Aim any phone at an album cover, a poster, a shirt or a box and it comes alive.</p>
@@ -457,9 +513,9 @@
     </section>
 
     <section class="ep-prod" id="ep-dash" aria-label="Elettro Dashboards">
-      <a class="ep-card flip" href="/dash/" style="--c:var(--ep-violet)">
+      <a class="ep-card" href="/dash/" style="--c:var(--ep-violet)">
         <div class="ep-copy">
-          <div class="ep-num" aria-hidden="true">04</div>
+          <div class="ep-num" aria-hidden="true">05</div>
           <div class="ep-url">elettro.com/dash</div>
           <h3>Elettro Dashboards</h3>
           <p class="ep-line">Live numbers anyone can watch. Every network, post, scan and phone, ticking up as it happens.</p>
