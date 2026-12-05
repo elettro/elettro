@@ -186,7 +186,19 @@ form .btn{justify-self:start}
 footer{padding-block:34px 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer a{color:var(--cyan)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet{transition:none}}
+/* example event */
+.example{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;background:linear-gradient(180deg,#0c1738,#081028);border:1px solid var(--line);border-radius:22px;padding:18px;text-decoration:none;transition:transform .2s,border-color .2s}
+.example:hover{transform:translateY(-4px);border-color:var(--cyan-d)}
+.example .shot{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b1226}
+.example .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.example .play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:var(--sun);color:#111;display:grid;place-items:center;font-size:28px;box-shadow:0 8px 30px #ffd21f55}
+.example .meta{display:flex;flex-direction:column;gap:12px;padding:8px 10px 8px 0}
+.example .tag{font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--pink);text-transform:uppercase}
+.example h3{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.1}
+.example p{margin:0;color:#b9c9ea}
+.example .go{font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+@media(max-width:820px){.example{grid-template-columns:1fr}.example .meta{padding:4px 6px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet,.example{transition:none}}
 </style>
 </head>
 <body>
@@ -199,6 +211,7 @@ footer a{color:var(--cyan)}
     </a>
     <nav aria-label="Page">
       <a href="#how">How it works</a>
+      <a href="#example">Example</a>
       <a href="#scenarios">Scenarios</a>
       <a href="#sheets">One sheets</a>
       <a class="cta" href="#book">Book a session</a>
@@ -216,7 +229,7 @@ footer a{color:var(--cyan)}
       <p class="lede">Everyone films on the phone already in their pocket, scans one QR code and uploads. We turn the pile into the edited multi-cam video, the shorts and the social posts. No app, no syncing, no camera crew.</p>
       <div class="cta-row">
         <a class="btn primary" href="#book">Book a MultiCam session</a>
-        <a class="btn ghost" href="#sheets">See the scenarios</a>
+        <a class="btn ghost" href="test-2-explaining-multi-cam/">▶ See an example event</a>
       </div>
       <ul class="proof">
         <li><b>0</b><span>apps to install</span></li>
@@ -267,6 +280,21 @@ footer a{color:var(--cyan)}
       <div class="card step"><span class="num">3</span><h3>Scan and upload</h3><p>No app, no login. Pick the song or the spot, pick the clip, send. Full-quality files, straight from the camera roll.</p></div>
       <div class="card step"><span class="num">4</span><h3>Make it</h3><p>You describe the look in a sentence and choose the outputs. We cut the multi-cam video, the shorts and the stills, and you approve before anything posts.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="example" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head"><div class="mono kicker">See an example event</div><h2>Three devices. One take. One edit.</h2><p>Our Test 2 shoot: two phones and an iPad, uploaded through one QR code and cut by Elettro OS.</p></div>
+    <a class="example" href="test-2-explaining-multi-cam/">
+      <span class="shot"><img src="test-2-explaining-multi-cam/split-screen-v3-poster.jpg" alt="Test 2 multi-cam split-screen: three camera angles on screen at once" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span></span>
+      <div class="meta">
+        <span class="tag">Example event · Test 2</span>
+        <h3>Explaining Multi-Cam</h3>
+        <p>Watch the finished video: a clean 16:9 split-screen with all three angles on screen at once, lined up by sound.</p>
+        <span class="go">Watch the example →</span>
+      </div>
+    </a>
   </div>
 </section>
 
