@@ -365,17 +365,18 @@
 }
 @media (prefers-reduced-motion:reduce){.ep-card,.ep-vis>img,.ep-go,.ep-btn{transition:none}}
 
-/* MultiCam card: the explainer video in a phone frame */
+/* MultiCam card: the 16:9 Multi-Cam video in a screen frame */
 .ep-card.ep-mc{cursor:default}
 .ep-mc .ep-btns{margin-top:8px}
 .ep-mc .ep-go{text-decoration:none;margin-top:0}
 .ep-mc .ep-go:hover,.ep-mc .ep-go:focus-visible{gap:16px;outline:none}
 .ep-mc .ep-go.s{background:transparent;color:var(--ep-ink);border:1px solid #ffffff55}
 .ep-mcbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#ff7a6b33,transparent 62%),repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 44px),#060e20}
-.ep-mcphone{position:absolute;left:50%;top:50%;width:min(52%,260px);aspect-ratio:9/16;transform:translate(-50%,-50%) rotate(3deg);border-radius:30px;border:8px solid #10182c;background:#000;overflow:hidden;box-shadow:0 30px 70px #000c,0 0 0 1px #2a3a63;z-index:2}
+.ep-mcphone{position:absolute;left:50%;top:50%;width:88%;aspect-ratio:16/9;transform:translate(-50%,-50%);border-radius:18px;border:6px solid #10182c;background:#000;overflow:hidden;box-shadow:0 30px 70px #000c,0 0 0 1px #2a3a63;z-index:2}
 .ep-mcphone video{display:block;width:100%;height:100%;object-fit:cover}
 .ep-mcsound{position:absolute;z-index:3;right:10px;bottom:10px;font:700 10px/1 "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#060e20d9;color:#fff;border:1px solid #ffffff55;padding:8px 10px;border-radius:99px;cursor:pointer}
-@media (max-width:900px){.ep-mc .ep-vis{min-height:520px}}
+@media (max-width:900px){.ep-mc .ep-vis{min-height:340px}}
+@media (max-width:560px){.ep-mc .ep-vis{min-height:260px}.ep-mcphone{width:94%}.ep-mc .ep-badge{display:none}}
 @media (max-width:560px){.ep-mc .ep-btns{flex-direction:column}}
 </style>
 <section class="ep" id="platform" aria-labelledby="ep-h">
@@ -434,22 +435,22 @@
           <h3>Elettro MultiCam</h3>
           <p class="ep-line">Every phone in the room, one multi-cam video. Everyone films, scans one QR code and uploads. We cut the video, the shorts and the posts.</p>
           <ul>
-            <li>Watch the first one: three devices, one take, cut by Elettro OS</li>
+            <li>Watch it at a show: fans film, the band gets the video</li>
             <li>Angles synced by sound. No app, no cables, no camera crew</li>
             <li>For bands, live shows, race teams, artists and events</li>
           </ul>
           <div class="ep-btns">
-            <a class="ep-go" href="/multi-cam/test-2-explaining-multi-cam/">Watch the explainer <span aria-hidden="true">→</span></a>
-            <a class="ep-go s" href="/multi-cam/">See MultiCam</a>
+            <a class="ep-go" href="/multi-cam/">See MultiCam <span aria-hidden="true">→</span></a>
+            <a class="ep-go s" href="/multi-cam/test-2-explaining-multi-cam/">See an example event</a>
           </div>
         </div>
         <div class="ep-vis">
           <div class="ep-mcbg" aria-hidden="true"></div>
           <div class="ep-mcphone">
-            <video id="ep-mc-video" src="/multi-cam/test-2-explaining-multi-cam/showcase-v3.mp4" poster="/multi-cam/test-2-explaining-multi-cam/poster.jpg" muted loop playsinline preload="none" aria-label="Elettro MultiCam explainer video: three devices, one take, one edit"></video>
+            <video id="ep-mc-video" src="/multi-cam/video/stashbox-multi-cam.mp4" poster="/multi-cam/video/stashbox-multi-cam-poster.jpg" muted loop playsinline preload="none" aria-label="Multi-Cam video: film the show, make the video"></video>
             <button type="button" class="ep-mcsound" id="ep-mc-sound" aria-pressed="false">Sound on</button>
           </div>
-          <span class="ep-badge" style="left:22px;top:22px"><i></i>First MultiCam video</span>
+          <span class="ep-badge" style="left:22px;top:22px"><i></i>Film the show. Make the video.</span>
         </div>
       </div>
       <script>
