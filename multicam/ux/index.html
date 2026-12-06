@@ -35,6 +35,8 @@ a{color:var(--cyan)}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
 .counts{display:flex;gap:28px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 26px}
 .counts div{font-size:14px;color:var(--muted)}.counts strong{display:block;font:700 clamp(30px,4vw,42px) "Space Grotesk";line-height:1}
+.toplink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font:800 14px Manrope;text-decoration:none;color:#fff;background:linear-gradient(90deg,var(--pink),var(--orange))}
+.toplink.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 /* flow map */
 .map{margin-top:28px;display:grid;gap:14px}
 .lane{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
@@ -90,7 +92,7 @@ a{color:var(--cyan)}
 </style>
 </head>
 <body>
-<div class="top"><span class="brand">ELETTRO <b>MULTICAM</b></span><span class="foot">Screen preview · 6 Dec 2026</span></div>
+<div class="top"><span class="brand">ELETTRO <b>MULTICAM</b></span><span class="row" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="foot">Screen preview · 6 Dec 2026</span><a class="toplink" href="/multicam/ux/monetize/">See the version with billing →</a></span></div>
 
 <section class="band"><div class="in">
   <div class="hero"><div><h1>Every MultiCam screen, in the order people meet them</h1>
