@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://elettro.com/multicam/ux/">
+<title>MultiCam: every screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, friendly walkthrough for a non-technical owner; the product's own look.
+   IDEA: a director's storyboard wall: every screen pinned up in the order people meet it.
+   PICTURE: the flow map at the top, three lanes of screens joined by arrows, coloured by status.
+   COLOUR and TYPE: MultiCam navy ground, cyan and pink from the brand, green/amber/dashed for status; Space Grotesk + Manrope.
+   LAYOUT: map first, then one band per lane with screen cards; click any picture to see it large. */
+:root{color-scheme:dark;--bg:#0B1226;--panel:#131C36;--line:rgba(255,255,255,.12);--ink:#F2F5FB;--muted:#A7B1C8;--cyan:#5FE3F5;--pink:#FF4D8D;--orange:#FF7A59;--ok:#3DDC97;--warn:#FFC857;--plan:#B9A6FF}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Manrope,sans-serif;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:28px}h3{font-size:19px}
+a{color:var(--cyan)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{font:800 13px Manrope;letter-spacing:.16em}.brand b{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:68ch;font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font:800 12px Manrope;border:1px solid;white-space:nowrap}
+.s-built{color:var(--ok)}.s-part{color:var(--warn)}.s-plan{color:var(--plan);border-style:dashed}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.counts{display:flex;gap:28px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 26px}
+.counts div{font-size:14px;color:var(--muted)}.counts strong{display:block;font:700 clamp(30px,4vw,42px) "Space Grotesk";line-height:1}
+/* flow map */
+.map{margin-top:28px;display:grid;gap:14px}
+.lane{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.lane h3{font-size:15px;color:var(--muted);font-family:Manrope;font-weight:800;margin:0 0 10px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.node{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1.5px solid;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;background:#0E1630;min-height:44px}
+.node:hover{background:#1a2550}
+.node.s-built{border-color:var(--ok)}.node.s-part{border-color:var(--warn)}.node.s-plan{border-color:var(--plan);border-style:dashed;color:var(--plan)}
+.node i{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.node.s-built i{background:var(--ok)}.node.s-part i{background:var(--warn)}.node.s-plan i{background:transparent;border:1.5px dashed var(--plan)}
+.arr{color:var(--muted);font-size:18px}
+.branch{font-size:13px;color:var(--muted);margin:10px 0 6px}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+/* sections */
+.sec{border-top:1px solid var(--line)}
+.sec>.in>p{color:var(--muted);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card.plan{border:1.5px dashed var(--plan);background:#151a3a}
+.card.wide{grid-column:1/-1}
+.shot{display:block;width:100%;border:0;padding:0;background:#070c1b;cursor:zoom-in;height:340px;overflow:hidden;position:relative}
+.shot img{width:100%;height:auto;display:block}
+.shot.short{display:flex;align-items:center}
+.shot.phone{display:flex;gap:10px;justify-content:center;padding:14px;height:380px}
+.shot.phone img{width:auto;height:100%;object-fit:contain;border-radius:14px;border:1px solid var(--line)}
+.shot::after{content:"Click to enlarge";position:absolute;right:10px;bottom:10px;font-size:12px;background:rgba(11,18,38,.85);padding:3px 9px;border-radius:999px;color:var(--muted)}
+.body{padding:16px 18px 18px}
+.body .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.body p{margin:.3em 0;color:var(--muted);font-size:15px}
+.addr{font:600 13px ui-monospace,Menlo,monospace;color:var(--cyan);overflow-wrap:anywhere}
+.later{font-size:14px;margin-top:8px;color:var(--ink)}.later b{color:var(--warn)}
+/* sketches for planned screens */
+.sk{height:340px;padding:18px;display:flex;flex-direction:column;gap:10px;background:repeating-linear-gradient(135deg,#121836 0 14px,#141b3c 14px 28px);position:relative}
+.sk .stamp{position:absolute;top:12px;right:12px;font:800 12px Manrope;color:var(--plan);border:1.5px dashed var(--plan);border-radius:8px;padding:3px 9px}
+.sk .t{font:700 18px "Space Grotesk"}
+.sk .row{display:flex;gap:8px;flex-wrap:wrap}
+.sk .box{flex:1 1 90px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;background:#0E1630;color:var(--muted)}
+.sk .box b{display:block;color:var(--ink);font-size:14px}
+.sk .sel{border-color:var(--cyan)}
+.sk .btn{align-self:flex-start;padding:8px 16px;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--orange));font:800 13px Manrope;color:#fff}
+.sk .ln{height:10px;border-radius:5px;background:rgba(255,255,255,.1)}
+.sk .big{font:700 34px "Space Grotesk";color:var(--ink)}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(5,8,18,.94);display:none;z-index:9;overflow:auto;padding:56px 16px 24px}
+#lb.on{display:block}
+#lb img{display:block;margin:0 auto 16px;max-width:min(1200px,100%);border-radius:10px}
+#lb .x{position:fixed;top:10px;right:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:800 15px Manrope;cursor:pointer}
+#lb .cap{position:fixed;top:18px;left:16px;font-weight:800;max-width:calc(100% - 140px)}
+.foot{color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media(max-width:600px){.shot,.sk{height:260px}.shot.phone{height:320px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><span class="brand">ELETTRO <b>MULTICAM</b></span><span class="foot">Screen preview · 6 Dec 2026</span></div>
+
+<section class="band"><div class="in">
+  <div class="hero"><div><h1>Every MultiCam screen, in the order people meet them</h1>
+  <p class="lede">The pictures of built screens are real: taken from the same code that runs at dev.multicam.elettro.com, run on a test copy with sample data (a concert called “Saturday show at Stashbox”). Planned screens are rough sketches, drawn with a dashed border, so you can see the whole product at once.</p>
+  <div class="legend">
+    <span><span class="pill s-built">Built</span> working in DEV today</span>
+    <span><span class="pill s-part">Partly built</span> on screen, but part of it is still to come</span>
+    <span><span class="pill s-plan">Planned</span> not built yet</span>
+  </div>
+  </div><div class="counts" id="counts"></div></div>
+
+  <div class="map" id="map">
+    <div class="lane"><h3>1. The customer, on a computer</h3>
+      <div class="chain" data-chain="landing signin home newevent event"></div>
+      <div class="branch">From the event page:</div>
+      <div class="chain" data-chain="approve cue songs makevideo ownclaude videos close"></div>
+      <div class="branch">From My events:</div>
+      <div class="chain" data-chain="team apikeys invite"></div>
+    </div>
+    <div class="lane"><h3>2. Phones at the event (crew and fans scan the QR code; no app, no account)</h3>
+      <div class="chain" data-chain="pcode pjoin pfan pupload pcue pclosed"></div>
+      <p class="note">Their clips land on the event page: crew clips are used straight away, fan clips wait in “Approve fan clips”.</p>
+    </div>
+    <div class="lane"><h3>3. Extras and what comes next</h3>
+      <div class="chain" data-chain="tactics style"></div>
+      <div class="chain" style="margin-top:8px" data-chain="director review revise share notify"></div>
+      <div class="chain" style="margin-top:8px" data-chain="credits ops inapp"></div>
+    </div>
+  </div>
+</div></section>
+
+<div id="sections"></div>
+
+<section class="band sec"><div class="in foot">
+  <p>How the pictures were made: the MultiCam web pages and API were started on a test computer with its built-in test mode (sign-in is replaced by a test name, so emails show as alice@example.com), and a script clicked through every screen. Video players show a blank sample clip. The sign-in page is AWS’s own hosted page, so it is described rather than pictured. Nothing in the product was changed.</p>
+</div></section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Screen, large"><span class="cap" id="lbcap"></span><button class="x" id="lbx">Close</button><div id="lbimg"></div></div>
+
+<script>
+{
+const S = {
+  landing:{lane:1,t:'Front page',s:'built',a:'/',img:['landing'],d:'“Every phone in the room. One multi-cam video.” Buttons to create a free account, sign in, or enter a join code.'},
+  signin:{lane:1,t:'Sign up and sign in',s:'built',a:'AWS hosted page',sketch:'signin',d:'AWS shows its own sign-up and sign-in page (email and password, email code to confirm), then sends people back to My events. No password ever touches our pages.'},
+  home:{lane:1,t:'My events',s:'built',a:'/app/',img:['home-events'],d:'The home page after signing in: start a new event, see your events with their clip count and Open/Closed, plus the Team and API keys cards.'},
+  newevent:{lane:1,t:'New event, from a template',s:'built',a:'/app/ (New event card)',img:['new-event-form','new-event-filled'],d:'Pick a template: Podcast, Band studio recording, Concert (public fans), Wedding, Sand Art, Other video shoot. It fills in camera positions and whether fans can send clips. Give it a title and create.',later:'Further template work is paused until you ask.'},
+  event:{lane:1,t:'Event page: QR codes',s:'built',a:'/app/#/e/…',img:['event-codes'],d:'Two QR codes with short codes: one for your crew cameras (used straight away) and one for fans (wait for your approval).'},
+  approve:{lane:1,short:1,t:'Approve fan clips',s:'built',a:'Event page',img:['approve'],d:'Every clip with who sent it, where they filmed from and its size. Fan clips show Approve / Skip; a “1 waiting” badge tells you there is something to check. This is the web version of the “Host: approve fan clips” screen (#16).'},
+  cue:{lane:1,short:1,t:'Live cue',s:'built',a:'Event page',img:['cue'],d:'“Everyone start recording” and “Everyone stop” buttons. Every joined phone shows a big message (a web page cannot press record for them).'},
+  songs:{lane:1,short:1,t:'Songs and takes',s:'part',a:'Event page',img:['songs'],d:'Clips are sorted into songs or takes by their sound, with nobody tagging anything. Shows each song’s length and which cameras caught it.',later:'<b>Still to prove:</b> this has only run on test clips, not yet on a real band session in AWS.'},
+  makevideo:{lane:1,t:'Make New Video',s:'part',a:'Event page (Videos card)',img:['make-video-form','make-video-filled'],d:'What is the video of (everything, or one song). Name. Shape: Match the phones, Wide 16:9, Vertical 9:16, Square 1:1. Length: Whole song or event, 15s, 30s, 45s, 1 min, 1 min 15, up to 3 min, up to 10 min. How many: 1 to 5. Notes for this video.',later:'<b>Still to come:</b> your notes are saved, but they steer the edit only once the AI director is switched on.'},
+  ownclaude:{lane:1,t:'Use my own Claude account',s:'built',a:'Event page (only you see it)',img:['own-claude'],d:'Owner only. Copy the director input, paste it into your own Claude chat, paste back the edit plan it writes. MultiCam checks the plan and renders it like any other.'},
+  videos:{lane:1,t:'Your videos',s:'built',a:'Event page (Videos card)',img:['videos-making','videos-ready'],d:'Each video shows “being made”, then a player and Download button with its length, size, shape and which cameras were used. Your notes are shown under it.'},
+  close:{lane:1,t:'Close or reopen the event',s:'built',a:'Event page (bottom)',img:['event-full'],d:'One button stops phones joining and uploading. The picture is the whole event page from top to bottom.'},
+  team:{lane:1,t:'Team and invitations',s:'built',a:'My events (Team card)',img:['team'],d:'See who is on your team. Invite someone with a link (optionally locked to their email) as “Make videos and approve clips”, “Only look” or “Do everything except billing”.'},
+  apikeys:{lane:1,t:'API keys',s:'part',a:'My events (Team card)',img:['api-keys'],d:'Make a key for another app (for example Stashbox Radio), “Only read” or “Read and change”. The key is shown once; it can be revoked.',later:'<b>Still to come:</b> the friendly API address (dev-api.multicam.elettro.com) needs one more DNS record.'},
+  invite:{lane:1,t:'Invitation page',s:'built',a:'/app/#/invite/…',img:['invite'],d:'What the invited person sees: “You have been invited to the team as editor”, with Join the team or Not now.'},
+  pcode:{lane:2,t:'Enter a join code',s:'built',a:'/j/',phone:1,img:['phone-code','phone-wrong-code'],d:'For anyone who did not scan the QR code: type the code. A wrong code gets a plain message.'},
+  pjoin:{lane:2,t:'Join as crew camera',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-crew-join'],d:'Name is optional. “Where are you filming from?” offers the camera positions you set, or Other.'},
+  pfan:{lane:2,t:'Join as a fan',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-fan-join'],d:'Fans type their name and tick that they filmed the clips and agree the organiser may use them.'},
+  pupload:{lane:2,t:'Upload clips',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-crew-ready','phone-crew-uploaded','phone-fan-uploaded'],d:'Choose clips; each shows a progress bar, then “Uploaded”. My clips shows Approved, or for fans “waiting for the organiser”. Reopening the page keeps you joined.'},
+  pcue:{lane:2,t:'Start-recording cue',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-cue'],d:'When you press “Everyone start recording”, every joined phone shows this big banner.'},
+  pclosed:{lane:2,t:'Event closed',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-closed'],d:'After you close the event, phones are told it is not taking clips.'},
+  tactics:{lane:3,t:'Video tactics gallery',s:'built',a:'/tactics/',img:['tactics'],d:'30 animated cards of looks (title behind the head, orbit, frame escape, zoom portal…), filterable by event type. A look book today: nothing on it changes a video yet.'},
+  style:{lane:3,t:'Style picker',s:'plan',sketch:'style',d:'Choose a look from the tactics gallery when you make a video. Your video kit becomes the premium overlay tier here.'},
+  director:{lane:3,t:'AI director switched on',s:'part',sketch:'director',d:'Your notes (“open on the crowd, keep it upbeat”) actually steer the cut, with a “Let the AI director make the edit” tick box on Make New Video.',later:'<b>Waiting on you:</b> the code is in DEV behind a switch; it turns on once your Anthropic key is pasted into AWS.'},
+  review:{lane:3,t:'Sync review',s:'plan',sketch:'review',d:'A quick look at how the cameras were lined up by sound, with a nudge button if one is off.'},
+  revise:{lane:3,t:'Revise in words',s:'plan',sketch:'revise',d:'Under a finished video: “more of the drummer in the chorus”, and a new version is made without starting over.'},
+  share:{lane:3,t:'Share page',s:'plan',sketch:'share',d:'A public page for one video that a band or brand can send to fans, plus “Send to Elettro OS”.'},
+  notify:{lane:3,t:'“Your video is ready” email',s:'plan',sketch:'notify',d:'Close the page, get an email (and app notice) when the video is done.'},
+  credits:{lane:3,t:'Credits and billing',s:'plan',sketch:'credits',d:'Buy render credits or a plan. Each video shows its price before you press Make, the credits are held, and a failed video refunds itself, so no video is ever made at a loss.'},
+  ops:{lane:3,t:'Operations page (for you)',s:'plan',sketch:'ops',d:'Your own view of PROD: customers, videos made, cost against what they paid, failures and limits.'},
+  inapp:{lane:3,t:'Inside the Stashbox Radio app',s:'plan',sketch:'inapp',d:'The same join, upload and “Host: approve fan clips” (#16) screens inside a brand’s own app, through the MultiCam SDK and an API key, so the brand promotes its own app.'}
+};
+const SK = {
+  signin:'<div class="t">Sign in to MultiCam</div><div class="box"><b>Email</b>name@company.com</div><div class="box"><b>Password</b>••••••••</div><span class="btn">Sign in</span><div class="ln" style="width:50%"></div>',
+  style:'<div class="t">Pick a look</div><div class="row"><div class="box sel"><b>Clean cut</b>Free</div><div class="box"><b>Title behind the head</b>Premium</div><div class="box"><b>Frame escape</b>Premium</div></div><div class="row"><div class="box"><b>Orbit</b>Premium</div><div class="box"><b>Lower thirds</b>Free</div><div class="box"><b>Zoom portal</b>Premium</div></div><span class="btn">Use this look</span>',
+  director:'<div class="t">Notes for this video</div><div class="box">Open on the crowd, keep it upbeat, favour the drummer in the chorus</div><div class="box"><b>AI director</b>Plan ready: 42 cuts, 3 cameras, opens on Balcony</div><span class="btn">Make New Video</span>',
+  review:'<div class="t">Cameras lined up by sound</div><div class="ln" style="width:92%;background:var(--cyan)"></div><div class="ln" style="width:80%;margin-left:8%;background:var(--pink)"></div><div class="ln" style="width:70%;margin-left:15%;background:var(--ok)"></div><div class="row"><div class="box"><b>Cam 1</b>in sync</div><div class="box"><b>Cam 2</b>in sync</div><div class="box"><b>Maria</b>nudge ±</div></div>',
+  revise:'<div class="t">Reel for Instagram</div><div class="box" style="height:90px">▶ video</div><div class="box">More of the drummer in the chorus, end on the crowd</div><span class="btn">Make a new version</span>',
+  share:'<div class="t">Saturday show at Stashbox</div><div class="box" style="height:120px">▶ video</div><div class="row"><span class="btn">Share</span><span class="btn">Send to Elettro OS</span></div>',
+  notify:'<div class="t">✉ Your video is ready</div><div class="ln" style="width:85%"></div><div class="ln" style="width:70%"></div><div class="box"><b>Reel for Instagram</b>0:30 · Vertical</div><span class="btn">Watch it</span>',
+  credits:'<div class="t">Credits</div><div class="big">1,240 left</div><div class="row"><div class="box"><b>Top up</b>buy more credits</div><div class="box"><b>Plan</b>monthly</div></div><div class="box"><b>This video</b>price shown here before you press Make</div>',
+  ops:'<div class="t">PROD at a glance</div><div class="row"><div class="box"><b>Customers</b>—</div><div class="box"><b>Videos today</b>—</div><div class="box"><b>Cost vs paid</b>—</div></div><div class="ln" style="width:90%"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:60%"></div>',
+  inapp:'<div class="t">Stashbox Radio · Host</div><div class="box"><b>Approve fan clips</b>3 waiting</div><div class="row"><div class="box"><b>Maria</b>0:42</div><span class="btn">Approve</span></div><div class="row"><div class="box"><b>Tom</b>1:05</div><span class="btn">Approve</span></div>'
+};
+const L = {built:'Built',part:'Partly built',plan:'Planned'};
+const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls = (s) => 's-' + s;
+document.querySelectorAll('[data-chain]').forEach((el) => {
+  el.innerHTML = el.dataset.chain.split(' ').map((k) => `<a class="node ${cls(S[k].s)}" href="#${k}"><i></i>${esc(S[k].t)}</a>`).join('<span class="arr" aria-hidden="true">→</span>');
+});
+const n = {built:0,part:0,plan:0}; Object.values(S).forEach((x) => n[x.s]++);
+document.getElementById('counts').innerHTML = `<div><strong style="color:var(--ok)">${n.built}</strong>built</div><div><strong style="color:var(--warn)">${n.part}</strong>partly built</div><div><strong style="color:var(--plan)">${n.plan}</strong>planned</div>`;
+const lanes = [
+  [1,'The customer, on a computer','Everything a band, podcaster or brand does: sign in, set up an event, approve clips and make videos.'],
+  [2,'Phones at the event','What crew and fans see after scanning the QR code. Pictured at phone size.'],
+  [3,'Extras and what comes next','The tactics gallery exists today; the dashed cards are sketches of screens still to build, roughly in the order of the plan.']];
+document.getElementById('sections').innerHTML = lanes.map(([id, title, sub]) => `<section class="band sec"><div class="in"><h2>${id}. ${title}</h2><p>${sub}</p><div class="grid">${
+  Object.entries(S).filter(([, x]) => x.lane === id).map(([k, x]) => {
+    const pic = x.img ? `<button class="shot${x.phone ? ' phone' : ''}${x.short ? ' short' : ''}" data-k="${k}" aria-label="Enlarge ${esc(x.t)}">${(x.phone ? x.img : x.img.slice(0, 1)).map((i) => `<img src="img/${i}.jpg" alt="${esc(x.t)}" loading="lazy">`).join('')}</button>`
+      : `<div class="sk" aria-label="Sketch of ${esc(x.t)}"><span class="stamp">Sketch</span>${SK[x.sketch]}</div>`;
+    return `<article class="card${x.s === 'plan' ? ' plan' : ''}" id="${k}">${pic}<div class="body"><div class="h"><h3>${esc(x.t)}</h3><span class="pill ${cls(x.s)}">${L[x.s]}</span></div>${x.a ? `<div class="addr">${esc(x.a)}</div>` : ''}<p>${esc(x.d)}</p>${x.later ? `<p class="later">${x.later}</p>` : ''}${x.img && x.img.length > 1 && !x.phone ? `<p class="later">${x.img.length} pictures: click to see them all.</p>` : ''}</div></article>`;
+  }).join('')}</div></div></section>`).join('');
+const lb = document.getElementById('lb'), lbi = document.getElementById('lbimg');
+document.querySelectorAll('.shot').forEach((b) => b.addEventListener('click', () => {
+  const x = S[b.dataset.k];
+  document.getElementById('lbcap').textContent = x.t;
+  lbi.innerHTML = x.img.map((i) => `<img src="img/${i}.jpg" alt="${esc(x.t)}"${x.phone ? ' style="max-width:420px"' : ''}>`).join('');
+  lb.classList.add('on'); lb.scrollTop = 0; document.getElementById('lbx').focus();
+}));
+const shut = () => lb.classList.remove('on');
+document.getElementById('lbx').addEventListener('click', shut);
+lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbi) shut(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+}
+</script>
+</body>
+</html>
