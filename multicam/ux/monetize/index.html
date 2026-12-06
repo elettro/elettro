@@ -107,6 +107,7 @@ a{color:var(--cyan)}
 .rules{columns:2 320px;gap:28px;margin-top:14px;color:var(--muted)}
 .rules li{margin:0 0 8px;break-inside:avoid}.rules b{color:var(--ink)}
 #trial .sk{height:auto;min-height:340px}
+#trialdl .sk{height:auto;min-height:340px}
 /* lightbox */
 #lb{position:fixed;inset:0;background:rgba(5,8,18,.94);display:none;z-index:9;overflow:auto;padding:56px 16px 24px}
 #lb.on{display:block}
@@ -137,7 +138,7 @@ a{color:var(--cyan)}
     <div class="lane"><h3>1. The customer, on a computer</h3>
       <div class="chain" data-chain="landing signin trial home plans newevent event"></div>
       <div class="branch">From the event page:</div>
-      <div class="chain" data-chain="approve cue songs makevideo quote ownclaude videos close"></div>
+      <div class="chain" data-chain="approve cue songs makevideo quote ownclaude videos trialdl close"></div>
       <div class="branch">From My events:</div>
       <div class="chain" data-chain="team apikeys invite"></div>
     </div>
@@ -179,7 +180,7 @@ a{color:var(--cyan)}
   <p class="foot">First number: option A. Second number: option B (lower entry price, smaller allowances).</p>
   <h3 style="margin-top:28px">How people try it</h3>
   <div class="opt">
-    <div class="rec"><h3>Free trial, card on file (chosen)</h3><p>1 event, up to 5 phones, 3 minutes of finished 1080p video with no watermark, up to 10 GB of uploads and 5 GB of playback and downloads. The phone footage and videos stay on our servers for 7 days, then are deleted. A card is added before the first video; nothing is charged during the trial.</p></div>
+    <div class="rec"><h3>Free trial, card on file (chosen)</h3><p>1 event, up to 5 phones, 3 minutes of finished 1080p video with no watermark, up to 10 GB of uploads and 2 GB of playback (a 720p watch-only preview; the 1080p download unlocks with a plan). The phone footage and videos stay on our servers for 7 days, then are deleted. A card is added before the first video; nothing is charged during the trial.</p></div>
   </div>
   <h3 style="margin-top:28px">Rules every screen follows</h3>
   <ul class="rules">
@@ -223,10 +224,11 @@ const S = {
   pcue:{lane:2,t:'Start-recording cue',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-cue'],d:'When you press “Everyone start recording”, every joined phone shows this big banner.'},
   pclosed:{lane:2,t:'Event closed',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-closed'],d:'After you close the event, phones are told it is not taking clips.'},
 
-  trial:{lane:1,s:'plan',money:1,t:'Free trial (card on file)',sketch:'trial',d:'Try it free: one event, up to 5 phones, 3 minutes of finished 1080p video with no watermark, up to 10 GB of uploads and 5 GB of playback and downloads. Their footage and videos stay on our servers for 7 days, then are deleted. A card is added on Stripe before the first video, and nothing is charged during the trial. After that they pick a plan, or the trial simply ends.'},
+  trial:{lane:1,s:'plan',money:1,t:'Free trial (card on file)',sketch:'trial',d:'Try it free: one event, up to 5 phones, 3 minutes of finished 1080p video with no watermark, up to 10 GB of uploads and 2 GB of playback. During the trial videos play as a 720p preview and cannot be downloaded; the full 1080p file unlocks as soon as they pick a plan within the 7 days. Their footage and videos stay on our servers for 7 days, then are deleted. A card is added on Stripe before the first video, and nothing is charged during the trial. After that they pick a plan, or the trial simply ends.'},
   plans:{lane:1,s:'plan',money:1,t:'Pick a plan',sketch:'plans',d:'When the trial ends, or any time before: Creator, Pro or Business, each with its video minutes, storage, playback and how long footage is kept. Paying happens on Stripe’s checkout page, then they land on My events.',later:'<b>Proposed:</b> prices are not decided yet (see the plan table below).'},
   quote:{lane:1,s:'plan',money:1,t:'Credit quote before a video',sketch:'quote',d:'Under Make New Video: “This uses 8 credits. You have 52.” The credits are set aside before the video starts and handed back if it fails. With too few credits the button turns into Top up.'},
   pfull:{lane:2,s:'plan',money:1,phone:0,t:'Phone: event storage full',sketch:'pfull',d:'If the customer’s storage is full, phones are told plainly and uploading stops. The customer gets a banner to add storage or upgrade.'},
+  trialdl:{lane:1,s:'plan',money:1,t:'Trial: Download needs a plan',sketch:'trialdl',d:'Trial accounts watch a 720p streaming preview of their videos but cannot download them. The Download button is still there; pressing it shows the reminder with a Pick a plan button. Picking a plan within the 7 days unlocks the full 1080p file straight away.'},
   credits:{lane:3,s:'plan',money:1,t:'Billing page',sketch:'credits',d:'Your plan, credits left this month, storage used, playback used, when it renews, and buttons to change plan, top up, or manage the card on Stripe. Receipts come from Stripe.'},
   topup:{lane:3,s:'plan',money:1,t:'Top up',sketch:'topup',d:'Buy extra credits or extra storage at any time without changing plan. Paid before it can be used.'},
   lowbal:{lane:3,s:'plan',money:1,t:'Low balance banner',sketch:'lowbal',d:'A banner at the top of every customer page when credits, storage or playback run low, with a Top up button.'},
@@ -246,8 +248,9 @@ const S = {
   inapp:{lane:4,t:'Inside the Stashbox Radio app',s:'plan',sketch:'inapp',d:'The same join, upload and “Host: approve fan clips” (#16) screens inside a brand’s own app, through the MultiCam SDK and an API key, so the brand promotes its own app.'}
 };
 const SK = {
+  trialdl:'<div class="t">Reel for Instagram</div><div class="box" style="height:70px">▶ 720p preview</div><div class="stop"><b>Downloads are for active accounts.</b><br>Pick a plan to download this video in full 1080p.</div><div class="row"><span class="btn">Pick a plan</span><span class="btn ghost">Keep watching</span></div>',
 
-  trial:'<div class="t">Start your free trial</div><div class="big">Free</div><div class="row"><div class="box"><b>1 event</b>up to 5 phones</div><div class="box"><b>3 minutes</b>of 1080p video</div><div class="box"><b>Footage stays 7 days</b>then deleted</div></div><div class="row"><div class="box"><b>10 GB</b>of uploads</div><div class="box"><b>5 GB</b>of playback and downloads</div></div><div class="box">Add a card to make your first video. You won’t be charged during the trial.</div><span class="btn">Add card and start</span>',
+  trial:'<div class="t">Start your free trial</div><div class="big">Free</div><div class="row"><div class="box"><b>1 event</b>up to 5 phones</div><div class="box"><b>3 minutes</b>of 1080p video</div><div class="box"><b>Footage stays 7 days</b>then deleted</div></div><div class="row"><div class="box"><b>10 GB</b>of uploads</div><div class="box"><b>2 GB</b>of playback, 720p preview</div></div><div class="box">Add a card to make your first video. You won’t be charged during the trial.</div><span class="btn">Add card and start</span>',
   plans:'<div class="t">Pick a plan</div><div class="row"><div class="box"><b>Creator</b>$29 or $19 a month</div><div class="box sel"><b>Pro</b>$79 or $59 a month</div><div class="box"><b>Business</b>$199 or $149 a month</div></div><div class="chk"><s></s>I agree to the terms, including that my footage and videos are deleted when my account closes.</div><span class="btn">Continue to payment</span>',
   quote:'<div class="hdr"><span>Make New Video</span><span>Credits <b>52</b></span></div><div class="box"><b>Reel for Instagram</b>9:16 · 30 seconds · 2 videos</div><div class="box sel"><b>This uses 8 credits.</b>You have 52. They are set aside now and returned if the video fails.</div><span class="btn">Make New Video</span><div class="stop">Not enough credits? The button becomes <b>Top up</b>.</div>',
   pfull:'<div class="t">Saturday show at Stashbox</div><div class="stop"><b>Uploads are paused.</b><br>This event has no storage left. The organiser has been told.</div><div class="box"><b>My clips</b>clip.mp4 · Uploaded</div>',
