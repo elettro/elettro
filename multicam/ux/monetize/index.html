@@ -106,6 +106,7 @@ a{color:var(--cyan)}
 .opt h3{font-size:17px}.opt p{margin:.3em 0;color:var(--muted);font-size:15px}
 .rules{columns:2 320px;gap:28px;margin-top:14px;color:var(--muted)}
 .rules li{margin:0 0 8px;break-inside:avoid}.rules b{color:var(--ink)}
+#trial .sk{height:auto;min-height:340px}
 /* lightbox */
 #lb{position:fixed;inset:0;background:rgba(5,8,18,.94);display:none;z-index:9;overflow:auto;padding:56px 16px 24px}
 #lb.on{display:block}
@@ -222,7 +223,7 @@ const S = {
   pcue:{lane:2,t:'Start-recording cue',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-cue'],d:'When you press “Everyone start recording”, every joined phone shows this big banner.'},
   pclosed:{lane:2,t:'Event closed',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-closed'],d:'After you close the event, phones are told it is not taking clips.'},
 
-  trial:{lane:1,s:'plan',money:1,t:'Free trial (card on file)',sketch:'trial',d:'Try it free: one event, up to 5 phones, 3 minutes of finished 1080p video with no watermark, up to 10 GB of uploads and 5 GB of playback and downloads, footage kept 7 days. A card is added on Stripe before the first video, and nothing is charged during the trial. After that they pick a plan, or the trial ends and its footage is deleted on day 7.'},
+  trial:{lane:1,s:'plan',money:1,t:'Free trial (card on file)',sketch:'trial',d:'Try it free: one event, up to 5 phones, 3 minutes of finished 1080p video with no watermark, up to 10 GB of uploads and 5 GB of playback and downloads. Their footage and videos stay on our servers for 7 days, then are deleted. A card is added on Stripe before the first video, and nothing is charged during the trial. After that they pick a plan, or the trial simply ends.'},
   plans:{lane:1,s:'plan',money:1,t:'Pick a plan',sketch:'plans',d:'When the trial ends, or any time before: Creator, Pro or Business, each with its video minutes, storage, playback and how long footage is kept. Paying happens on Stripe’s checkout page, then they land on My events.',later:'<b>Proposed:</b> prices are not decided yet (see the plan table below).'},
   quote:{lane:1,s:'plan',money:1,t:'Credit quote before a video',sketch:'quote',d:'Under Make New Video: “This uses 8 credits. You have 52.” The credits are set aside before the video starts and handed back if it fails. With too few credits the button turns into Top up.'},
   pfull:{lane:2,s:'plan',money:1,phone:0,t:'Phone: event storage full',sketch:'pfull',d:'If the customer’s storage is full, phones are told plainly and uploading stops. The customer gets a banner to add storage or upgrade.'},
