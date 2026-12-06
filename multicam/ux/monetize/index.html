@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://elettro.com/multicam/ux/monetize/">
+<title>MultiCam with billing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, friendly walkthrough for a non-technical owner; the product's own look.
+   IDEA: a director's storyboard wall: every screen pinned up in the order people meet it.
+   PICTURE: the flow map at the top, three lanes of screens joined by arrows, coloured by status.
+   COLOUR and TYPE: MultiCam navy ground, cyan and pink from the brand, green/amber/dashed for status; Space Grotesk + Manrope.
+   LAYOUT: map first, then one band per lane with screen cards; click any picture to see it large. */
+:root{color-scheme:dark;--bg:#0B1226;--panel:#131C36;--line:rgba(255,255,255,.12);--ink:#F2F5FB;--muted:#A7B1C8;--cyan:#5FE3F5;--pink:#FF4D8D;--orange:#FF7A59;--ok:#3DDC97;--warn:#FFC857;--plan:#B9A6FF}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Manrope,sans-serif;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:28px}h3{font-size:19px}
+a{color:var(--cyan)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{font:800 13px Manrope;letter-spacing:.16em}.brand b{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:68ch;font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font:800 12px Manrope;border:1px solid;white-space:nowrap}
+.s-money{color:var(--cyan)}.s-built{color:var(--ok)}.s-part{color:var(--warn)}.s-plan{color:var(--plan);border-style:dashed}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.counts{display:flex;gap:28px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 26px}
+.counts div{font-size:14px;color:var(--muted)}.counts strong{display:block;font:700 clamp(30px,4vw,42px) "Space Grotesk";line-height:1}
+.toplink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font:800 14px Manrope;text-decoration:none;color:#fff;background:linear-gradient(90deg,var(--pink),var(--orange))}
+.toplink.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+/* flow map */
+.map{margin-top:28px;display:grid;gap:14px}
+.lane{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.lane h3{font-size:15px;color:var(--muted);font-family:Manrope;font-weight:800;margin:0 0 10px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.node{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1.5px solid;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;background:#0E1630;min-height:44px}
+.node:hover{background:#1a2550}
+.node.s-built{border-color:var(--ok)}.node.s-part{border-color:var(--warn)}.node.s-plan{border-color:var(--plan);border-style:dashed;color:var(--plan)}
+.node i{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.node.s-built i{background:var(--ok)}.node.s-part i{background:var(--warn)}.node.s-plan i{background:transparent;border:1.5px dashed var(--plan)}
+.arr{color:var(--muted);font-size:18px}
+.branch{font-size:13px;color:var(--muted);margin:10px 0 6px}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+/* sections */
+.sec{border-top:1px solid var(--line)}
+.sec>.in>p{color:var(--muted);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card.plan{border:1.5px dashed var(--plan);background:#151a3a}
+.card.wide{grid-column:1/-1}
+.shot{display:block;width:100%;border:0;padding:0;background:#070c1b;cursor:zoom-in;height:340px;overflow:hidden;position:relative}
+.shot img{width:100%;height:auto;display:block}
+.shot.short{display:flex;align-items:center}
+.shot.phone{display:flex;gap:10px;justify-content:center;padding:14px;height:380px}
+.shot.phone img{width:auto;height:100%;object-fit:contain;border-radius:14px;border:1px solid var(--line)}
+.shot::after{content:"Click to enlarge";position:absolute;right:10px;bottom:10px;font-size:12px;background:rgba(11,18,38,.85);padding:3px 9px;border-radius:999px;color:var(--muted)}
+.body{padding:16px 18px 18px}
+.body .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.body p{margin:.3em 0;color:var(--muted);font-size:15px}
+.addr{font:600 13px ui-monospace,Menlo,monospace;color:var(--cyan);overflow-wrap:anywhere}
+.later{font-size:14px;margin-top:8px;color:var(--ink)}.later b{color:var(--warn)}
+/* sketches for planned screens */
+.sk{height:340px;padding:18px;display:flex;flex-direction:column;gap:10px;background:repeating-linear-gradient(135deg,#121836 0 14px,#141b3c 14px 28px);position:relative}
+.sk .stamp{position:absolute;top:12px;right:12px;font:800 12px Manrope;color:var(--plan);border:1.5px dashed var(--plan);border-radius:8px;padding:3px 9px}
+.sk .t{font:700 18px "Space Grotesk"}
+.sk .row{display:flex;gap:8px;flex-wrap:wrap}
+.sk .box{flex:1 1 90px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;background:#0E1630;color:var(--muted)}
+.sk .box b{display:block;color:var(--ink);font-size:14px}
+.sk .sel{border-color:var(--cyan)}
+.sk .btn{align-self:flex-start;padding:8px 16px;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--orange));font:800 13px Manrope;color:#fff}
+.sk .ln{height:10px;border-radius:5px;background:rgba(255,255,255,.1)}
+.sk .big{font:700 34px "Space Grotesk";color:var(--ink)}
+
+.node.money{box-shadow:0 0 0 2px rgba(95,227,245,.35)}
+.node.money::after{content:"$";font:800 11px Manrope;color:var(--cyan);margin-left:2px}
+.card.money{border-color:var(--cyan)}
+.mline{font-size:14px;margin-top:8px;color:var(--ink);border-left:3px solid var(--cyan);padding-left:10px}.mline b{color:var(--cyan)}
+.sk.tall{height:auto;min-height:340px}
+.sk .warn{border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700}
+.sk .stop{border:1px solid var(--pink);color:#ffd0df;background:rgba(255,77,141,.12);border-radius:10px;padding:10px 12px;font-size:13px}
+.sk .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}.sk .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+.sk .chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink)}.sk .chk s{flex:none;width:16px;height:16px;border:1.5px solid var(--ink);border-radius:4px;margin-top:2px}
+.sk .btn.off{opacity:.45}
+.sk .btn.ghost{background:transparent;border:1px solid var(--line)}
+.sk .date{font:700 22px "Space Grotesk";color:var(--pink)}
+.sk .hdr{margin-right:64px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px}
+.sk .hdr b{color:var(--cyan)}
+.plans{overflow-x:auto;margin-top:18px}
+.plans table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+.plans th,.plans td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.plans thead th{font:700 17px "Space Grotesk"}
+.plans td.n{white-space:nowrap}
+.plans .b{color:var(--muted);font-size:13px}
+.opt{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}
+.opt div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.opt div.rec{border-color:var(--cyan)}
+.opt h3{font-size:17px}.opt p{margin:.3em 0;color:var(--muted);font-size:15px}
+.rules{columns:2 320px;gap:28px;margin-top:14px;color:var(--muted)}
+.rules li{margin:0 0 8px;break-inside:avoid}.rules b{color:var(--ink)}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(5,8,18,.94);display:none;z-index:9;overflow:auto;padding:56px 16px 24px}
+#lb.on{display:block}
+#lb img{display:block;margin:0 auto 16px;max-width:min(1200px,100%);border-radius:10px}
+#lb .x{position:fixed;top:10px;right:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:800 15px Manrope;cursor:pointer}
+#lb .cap{position:fixed;top:18px;left:16px;font-weight:800;max-width:calc(100% - 140px)}
+.foot{color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media(max-width:600px){.shot,.sk{height:260px}.shot.phone{height:320px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><span class="brand">ELETTRO <b>MULTICAM</b></span><span class="row" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="foot">Screen preview with billing · 6 Dec 2026</span><a class="toplink ghost" href="/multicam/ux/">← Back to the screens today</a></span></div>
+
+<section class="band"><div class="in">
+  <div class="hero"><div><h1>Every MultiCam screen, with billing built in</h1>
+  <p class="lede">The same walk-through as <a href="/multicam/ux/">the screens today</a>, with the paid side added: picking a plan, credits, storage limits, top-ups, billing and closing an account. Cards marked <b style="color:var(--cyan)">Billing</b> are new or changed for this. Prices and allowances are proposals, not final.</p>
+  <div class="legend">
+    <span><span class="pill s-built">Built</span> working in DEV today</span>
+    <span><span class="pill s-part">Partly built</span> on screen, but part of it is still to come</span>
+    <span><span class="pill s-plan">Planned</span> not built yet</span>
+    <span><span class="pill s-money">Billing</span> new or changed for billing</span>
+  </div>
+  </div><div class="counts" id="counts"></div></div>
+
+  <div class="map" id="map">
+    <div class="lane"><h3>1. The customer, on a computer</h3>
+      <div class="chain" data-chain="landing signin trial home plans newevent event"></div>
+      <div class="branch">From the event page:</div>
+      <div class="chain" data-chain="approve cue songs makevideo quote ownclaude videos close"></div>
+      <div class="branch">From My events:</div>
+      <div class="chain" data-chain="team apikeys invite"></div>
+    </div>
+    <div class="lane"><h3>2. Phones at the event (crew and fans scan the QR code; no app, no account)</h3>
+      <div class="chain" data-chain="pcode pjoin pfan pupload pfull pcue pclosed"></div>
+      <p class="note">Their clips land on the event page: crew clips are used straight away, fan clips wait in “Approve fan clips”.</p>
+    </div>
+    <div class="lane"><h3>3. Paying and closing an account</h3>
+      <div class="chain" data-chain="credits topup lowbal storagefull expiry"></div>
+      <div class="branch">Leaving:</div>
+      <div class="chain" data-chain="cancel locked emails"></div>
+      <p class="note"><a href="#plan-table">See the proposed plans and prices</a>. Stripe takes the card and sends receipts on its own pages, so nothing here needs you or staff.</p>
+    </div>
+    <div class="lane"><h3>4. Extras and what comes next</h3>
+      <div class="chain" data-chain="tactics style"></div>
+      <div class="chain" style="margin-top:8px" data-chain="director review revise share notify"></div>
+      <div class="chain" style="margin-top:8px" data-chain="ops inapp"></div>
+    </div>
+  </div>
+</div></section>
+
+<div id="sections"></div>
+
+
+<section class="band sec" id="plan-table"><div class="in">
+  <h2>The plans (proposed)</h2>
+  <p class="lede">Two price options are on the table and not decided yet. 1 credit is one minute of finished 1080p video. Prices live in Stripe, so they can change later without new code.</p>
+  <div class="plans"><table>
+    <thead><tr><th></th><th>Creator</th><th>Pro</th><th>Business</th></tr></thead>
+    <tbody>
+      <tr><td>Price a month</td><td class="n">$29 <span class="b">or</span> $19</td><td class="n">$79 <span class="b">or</span> $59</td><td class="n">$199 <span class="b">or</span> $149</td></tr>
+      <tr><td>Video minutes (credits)</td><td class="n">60 <span class="b">or</span> 40</td><td class="n">200 <span class="b">or</span> 150</td><td class="n">600 <span class="b">or</span> 450</td></tr>
+      <tr><td>Footage storage</td><td class="n">50 GB <span class="b">or</span> 30 GB</td><td class="n">250 GB <span class="b">or</span> 150 GB</td><td class="n">1 TB <span class="b">or</span> 750 GB</td></tr>
+      <tr><td>Playback and downloads</td><td class="n">50 GB <span class="b">or</span> 30 GB</td><td class="n">150 GB <span class="b">or</span> 100 GB</td><td class="n">500 GB <span class="b">or</span> 350 GB</td></tr>
+      <tr><td>Footage kept for</td><td class="n">30 days</td><td class="n">90 <span class="b">or</span> 60 days</td><td class="n">1 year <span class="b">or</span> 6 months</td></tr>
+      <tr><td>Cameras per event</td><td>6</td><td>12</td><td>30 plus fans</td></tr>
+      <tr><td>Best quality</td><td>1080p</td><td>4K</td><td>4K, brand app and API</td></tr>
+    </tbody></table></div>
+  <p class="foot">First number: option A. Second number: option B (lower entry price, smaller allowances).</p>
+  <h3 style="margin-top:28px">How people try it</h3>
+  <div class="opt">
+    <div class="rec"><h3>Free trial, card on file (chosen)</h3><p>1 event, up to 3 phones, 5 minutes of finished 1080p video with no watermark, footage kept 7 days. A card is added before the first video; nothing is charged during the trial.</p></div>
+  </div>
+  <h3 style="margin-top:28px">Rules every screen follows</h3>
+  <ul class="rules">
+    <li><b>Paid first.</b> Plans are charged at the start of the month; top-ups before use.</li>
+    <li><b>Hard stops.</b> Credits, storage and playback all have limits. Running out offers a top-up or upgrade.</li>
+    <li><b>Quote before a video.</b> Credits are set aside before it starts and returned if it fails.</li>
+    <li><b>Failed payment pauses the account</b> and then follows the same deletion path as a cancel.</li>
+    <li><b>Closing deletes everything</b> after a 7-day download-only week, with warning emails, and only after the customer ticked that they understand.</li>
+    <li><b>Self-serve.</b> Checkout, receipts and card changes are on Stripe’s pages. Nothing needs you or staff.</li>
+    <li><b>Brand apps:</b> the brand pays; fans film for free; nothing is sold inside the app.</li>
+  </ul>
+</div></section>
+<section class="band sec"><div class="in foot">
+  <p>How the pictures were made: the MultiCam web pages and API were started on a test computer with its built-in test mode (sign-in is replaced by a test name, so emails show as alice@example.com), and a script clicked through every screen. Video players show a blank sample clip. The sign-in page is AWS’s own hosted page, so it is described rather than pictured. Nothing in the product was changed.</p>
+</div></section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Screen, large"><span class="cap" id="lbcap"></span><button class="x" id="lbx">Close</button><div id="lbimg"></div></div>
+
+<script>
+{
+const S = {
+  landing:{mnote:'The front page shows the three plans and the free trial.',lane:1,t:'Front page',s:'built',a:'/',img:['landing'],d:'“Every phone in the room. One multi-cam video.” Buttons to create a free account, sign in, or enter a join code.'},
+  signin:{mnote:'Sign-up adds a required tick box for the terms, which say in plain words that footage is deleted when an account closes.',lane:1,t:'Sign up and sign in',s:'built',a:'AWS hosted page',sketch:'signin',d:'AWS shows its own sign-up and sign-in page (email and password, email code to confirm), then sends people back to My events. No password ever touches our pages.'},
+  home:{mnote:'The header shows credits left and storage used, and the low balance banner appears here.',lane:1,t:'My events',s:'built',a:'/app/',img:['home-events'],d:'The home page after signing in: start a new event, see your events with their clip count and Open/Closed, plus the Team and API keys cards.'},
+  newevent:{mnote:'Shows storage left before you create an event.',lane:1,t:'New event, from a template',s:'built',a:'/app/ (New event card)',img:['new-event-form','new-event-filled'],d:'Pick a template: Podcast, Band studio recording, Concert (public fans), Wedding, Sand Art, Other video shoot. It fills in camera positions and whether fans can send clips. Give it a title and create.',later:'Further template work is paused until you ask.'},
+  event:{mnote:'Shows when this event’s footage expires under the plan.',lane:1,t:'Event page: QR codes',s:'built',a:'/app/#/e/…',img:['event-codes'],d:'Two QR codes with short codes: one for your crew cameras (used straight away) and one for fans (wait for your approval).'},
+  approve:{lane:1,short:1,t:'Approve fan clips',s:'built',a:'Event page',img:['approve'],d:'Every clip with who sent it, where they filmed from and its size. Fan clips show Approve / Skip; a “1 waiting” badge tells you there is something to check. This is the web version of the “Host: approve fan clips” screen (#16).'},
+  cue:{lane:1,short:1,t:'Live cue',s:'built',a:'Event page',img:['cue'],d:'“Everyone start recording” and “Everyone stop” buttons. Every joined phone shows a big message (a web page cannot press record for them).'},
+  songs:{lane:1,short:1,t:'Songs and takes',s:'part',a:'Event page',img:['songs'],d:'Clips are sorted into songs or takes by their sound, with nobody tagging anything. Shows each song’s length and which cameras caught it.',later:'<b>Still to prove:</b> this has only run on test clips, not yet on a real band session in AWS.'},
+  makevideo:{mnote:'Each video shows its credit price before you press Make (see the credit quote card).',lane:1,t:'Make New Video',s:'part',a:'Event page (Videos card)',img:['make-video-form','make-video-filled'],d:'What is the video of (everything, or one song). Name. Shape: Match the phones, Wide 16:9, Vertical 9:16, Square 1:1. Length: Whole song or event, 15s, 30s, 45s, 1 min, 1 min 15, up to 3 min, up to 10 min. How many: 1 to 5. Notes for this video.',later:'<b>Still to come:</b> your notes are saved, but they steer the edit only once the AI director is switched on.'},
+  ownclaude:{lane:1,t:'Use my own Claude account',s:'built',a:'Event page (only you see it)',img:['own-claude'],d:'Owner only. Copy the director input, paste it into your own Claude chat, paste back the edit plan it writes. MultiCam checks the plan and renders it like any other.'},
+  videos:{mnote:'Every play and download counts against the plan’s playback allowance.',lane:1,t:'Your videos',s:'built',a:'Event page (Videos card)',img:['videos-making','videos-ready'],d:'Each video shows “being made”, then a player and Download button with its length, size, shape and which cameras were used. Your notes are shown under it.'},
+  close:{lane:1,t:'Close or reopen the event',s:'built',a:'Event page (bottom)',img:['event-full'],d:'One button stops phones joining and uploading. The picture is the whole event page from top to bottom.'},
+  team:{mnote:'Only the owner and admins see Billing; “Do everything except billing” already exists.',lane:1,t:'Team and invitations',s:'built',a:'My events (Team card)',img:['team'],d:'See who is on your team. Invite someone with a link (optionally locked to their email) as “Make videos and approve clips”, “Only look” or “Do everything except billing”.'},
+  apikeys:{mnote:'Brand apps use the brand’s own plan: fans film for free and nothing is sold inside the app.',lane:1,t:'API keys',s:'part',a:'My events (Team card)',img:['api-keys'],d:'Make a key for another app (for example Stashbox Radio), “Only read” or “Read and change”. The key is shown once; it can be revoked.',later:'<b>Still to come:</b> the friendly API address (dev-api.multicam.elettro.com) needs one more DNS record.'},
+  invite:{lane:1,t:'Invitation page',s:'built',a:'/app/#/invite/…',img:['invite'],d:'What the invited person sees: “You have been invited to the team as editor”, with Join the team or Not now.'},
+  pcode:{lane:2,t:'Enter a join code',s:'built',a:'/j/',phone:1,img:['phone-code','phone-wrong-code'],d:'For anyone who did not scan the QR code: type the code. A wrong code gets a plain message.'},
+  pjoin:{lane:2,t:'Join as crew camera',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-crew-join'],d:'Name is optional. “Where are you filming from?” offers the camera positions you set, or Other.'},
+  pfan:{lane:2,t:'Join as a fan',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-fan-join'],d:'Fans type their name and tick that they filmed the clips and agree the organiser may use them.'},
+  pupload:{mnote:'Uploads count against the customer’s storage; when it is full the phone is told (see the storage full card).',lane:2,t:'Upload clips',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-crew-ready','phone-crew-uploaded','phone-fan-uploaded'],d:'Choose clips; each shows a progress bar, then “Uploaded”. My clips shows Approved, or for fans “waiting for the organiser”. Reopening the page keeps you joined.'},
+  pcue:{lane:2,t:'Start-recording cue',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-cue'],d:'When you press “Everyone start recording”, every joined phone shows this big banner.'},
+  pclosed:{lane:2,t:'Event closed',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-closed'],d:'After you close the event, phones are told it is not taking clips.'},
+
+  trial:{lane:1,s:'plan',money:1,t:'Free trial (card on file)',sketch:'trial',d:'Try it free: one event, up to 3 phones, 5 minutes of finished 1080p video with no watermark, footage kept 7 days. A card is added on Stripe before the first video, and nothing is charged during the trial. After that they pick a plan, or the trial ends and its footage is deleted on day 7.'},
+  plans:{lane:1,s:'plan',money:1,t:'Pick a plan',sketch:'plans',d:'When the trial ends, or any time before: Creator, Pro or Business, each with its video minutes, storage, playback and how long footage is kept. Paying happens on Stripe’s checkout page, then they land on My events.',later:'<b>Proposed:</b> prices are not decided yet (see the plan table below).'},
+  quote:{lane:1,s:'plan',money:1,t:'Credit quote before a video',sketch:'quote',d:'Under Make New Video: “This uses 8 credits. You have 52.” The credits are set aside before the video starts and handed back if it fails. With too few credits the button turns into Top up.'},
+  pfull:{lane:2,s:'plan',money:1,phone:0,t:'Phone: event storage full',sketch:'pfull',d:'If the customer’s storage is full, phones are told plainly and uploading stops. The customer gets a banner to add storage or upgrade.'},
+  credits:{lane:3,s:'plan',money:1,t:'Billing page',sketch:'credits',d:'Your plan, credits left this month, storage used, playback used, when it renews, and buttons to change plan, top up, or manage the card on Stripe. Receipts come from Stripe.'},
+  topup:{lane:3,s:'plan',money:1,t:'Top up',sketch:'topup',d:'Buy extra credits or extra storage at any time without changing plan. Paid before it can be used.'},
+  lowbal:{lane:3,s:'plan',money:1,t:'Low balance banner',sketch:'lowbal',d:'A banner at the top of every customer page when credits, storage or playback run low, with a Top up button.'},
+  storagefull:{lane:3,s:'plan',money:1,t:'Storage full',sketch:'storagefull',d:'Uploads stop when storage is full. The customer can delete old events, add storage or upgrade. Nothing is stored for free.'},
+  expiry:{lane:3,s:'plan',money:1,t:'Footage expiry warning',sketch:'expiry',d:'Each plan keeps footage for a set time. Before old footage is removed the event shows a warning with the date, plus an email, so people can download first.'},
+  cancel:{lane:3,s:'plan',money:1,t:'Cancel account',sketch:'cancel',d:'Only on this page (Stripe will not show a cancel button). It states the deletion date in large text and what it covers. Cancel stays greyed out until they tick “I understand my files will be permanently deleted on <date>”. Who, when and the exact words are saved.'},
+  locked:{lane:3,s:'plan',money:1,t:'Download-only week',sketch:'locked',d:'After the paid month ends the account locks for 7 days: no uploads or videos, only Download. On day 7 everything is deleted for good. Accounts whose card keeps failing follow the same path.'},
+  emails:{lane:3,s:'plan',money:1,t:'Warning emails',sketch:'emails',d:'Sent when they cancel, 3 days before deletion, and on the last day, each with the date and a download link.'},
+  tactics:{lane:4,t:'Video tactics gallery',s:'built',a:'/tactics/',img:['tactics'],d:'30 animated cards of looks (title behind the head, orbit, frame escape, zoom portal…), filterable by event type. A look book today: nothing on it changes a video yet.'},
+  style:{lane:4,t:'Style picker',s:'plan',sketch:'style',d:'Choose a look from the tactics gallery when you make a video. Your video kit becomes the premium overlay tier here.'},
+  director:{lane:4,t:'AI director switched on',s:'part',sketch:'director',d:'Your notes (“open on the crowd, keep it upbeat”) actually steer the cut, with a “Let the AI director make the edit” tick box on Make New Video.',later:'<b>Waiting on you:</b> the code is in DEV behind a switch; it turns on once your Anthropic key is pasted into AWS.'},
+  review:{lane:4,t:'Sync review',s:'plan',sketch:'review',d:'A quick look at how the cameras were lined up by sound, with a nudge button if one is off.'},
+  revise:{lane:4,t:'Revise in words',s:'plan',sketch:'revise',d:'Under a finished video: “more of the drummer in the chorus”, and a new version is made without starting over.'},
+  share:{lane:4,t:'Share page',s:'plan',sketch:'share',d:'A public page for one video that a band or brand can send to fans, plus “Send to Elettro OS”.'},
+  notify:{lane:4,t:'“Your video is ready” email',s:'plan',sketch:'notify',d:'Close the page, get an email (and app notice) when the video is done.'},
+  ops:{lane:4,t:'Operations page (for you)',s:'plan',sketch:'ops',d:'Your own view of PROD: customers, videos made, cost against what they paid, failures and limits.'},
+  inapp:{lane:4,t:'Inside the Stashbox Radio app',s:'plan',sketch:'inapp',d:'The same join, upload and “Host: approve fan clips” (#16) screens inside a brand’s own app, through the MultiCam SDK and an API key, so the brand promotes its own app.'}
+};
+const SK = {
+
+  trial:'<div class="t">Start your free trial</div><div class="big">Free</div><div class="row"><div class="box"><b>1 event</b>up to 3 phones</div><div class="box"><b>5 minutes</b>of 1080p video</div><div class="box"><b>Kept 7 days</b>no watermark</div></div><div class="box">Add a card to make your first video. You won’t be charged during the trial.</div><span class="btn">Add card and start</span>',
+  plans:'<div class="t">Pick a plan</div><div class="row"><div class="box"><b>Creator</b>$29 or $19 a month</div><div class="box sel"><b>Pro</b>$79 or $59 a month</div><div class="box"><b>Business</b>$199 or $149 a month</div></div><div class="chk"><s></s>I agree to the terms, including that my footage and videos are deleted when my account closes.</div><span class="btn">Continue to payment</span>',
+  quote:'<div class="hdr"><span>Make New Video</span><span>Credits <b>52</b></span></div><div class="box"><b>Reel for Instagram</b>9:16 · 30 seconds · 2 videos</div><div class="box sel"><b>This uses 8 credits.</b>You have 52. They are set aside now and returned if the video fails.</div><span class="btn">Make New Video</span><div class="stop">Not enough credits? The button becomes <b>Top up</b>.</div>',
+  pfull:'<div class="t">Saturday show at Stashbox</div><div class="stop"><b>Uploads are paused.</b><br>This event has no storage left. The organiser has been told.</div><div class="box"><b>My clips</b>clip.mp4 · Uploaded</div>',
+  credits:'<div class="t">Billing</div><div class="row"><div class="box sel"><b>Pro plan</b>renews Jan 6</div><div class="box"><b>Credits</b>52 of 200 left</div></div><div>Storage</div><div class="bar"><i style="width:62%"></i></div><div>Playback</div><div class="bar"><i style="width:30%"></i></div><div class="row"><span class="btn">Top up</span><span class="btn ghost">Change plan</span><span class="btn ghost">Card and receipts</span></div>',
+  topup:'<div class="t">Top up</div><div class="row"><div class="box"><b>+50 credits</b>video minutes</div><div class="box sel"><b>+100 credits</b>video minutes</div></div><div class="row"><div class="box"><b>+50 GB</b>storage this month</div><div class="box"><b>+100 GB</b>playback</div></div><span class="btn">Pay with Stripe</span>',
+  lowbal:'<div class="hdr"><span>ELETTRO MULTICAM</span><span>Credits <b>4</b> · Storage <b>91%</b></span></div><div class="warn">You have 4 credits left this month. <u>Top up</u></div><div class="t">My events</div><div class="ln" style="width:85%"></div><div class="ln" style="width:65%"></div>',
+  storagefull:'<div class="t">Storage full</div><div class="bar"><i style="width:100%"></i></div><div class="stop"><b>Phones can’t upload to your events right now.</b> Free up space or add more.</div><div class="row"><span class="btn">Add 50 GB</span><span class="btn ghost">Upgrade</span><span class="btn ghost">Delete old events</span></div>',
+  expiry:'<div class="t">Friday night at the club</div><div class="warn">This event’s footage is removed on Jan 5 (your plan keeps footage 30 days). Download what you want to keep.</div><div class="row"><span class="btn">Download all</span><span class="btn ghost">Keep longer: upgrade</span></div>',
+  cancel:'<div class="t">Cancel your account</div><div>All your footage and videos will be permanently deleted on</div><div class="date">Dec 21, 2026</div><div class="box">That is 4 events and 11 videos. <u>Download everything</u></div><div class="chk"><s></s>I understand my files will be permanently deleted on Dec 21, 2026 and cannot be recovered.</div><span class="btn off">Cancel my account</span>',
+  locked:'<div class="t">Your account is closed</div><div class="stop">Everything is deleted on <b>Dec 21, 2026</b>. Uploads and new videos are off.</div><div class="box"><b>Saturday show at Stashbox</b>3 videos · Download</div><div class="box"><b>Friday night at the club</b>2 videos · Download</div>',
+  emails:'<div class="t">✉ Your files are deleted in 3 days</div><div class="ln" style="width:85%"></div><div class="box"><b>Deletion date</b>Dec 21, 2026</div><span class="btn">Download your videos</span><div class="ln" style="width:60%"></div>',
+  signin:'<div class="t">Sign in to MultiCam</div><div class="box"><b>Email</b>name@company.com</div><div class="box"><b>Password</b>••••••••</div><span class="btn">Sign in</span><div class="ln" style="width:50%"></div>',
+  style:'<div class="t">Pick a look</div><div class="row"><div class="box sel"><b>Clean cut</b>Free</div><div class="box"><b>Title behind the head</b>Premium</div><div class="box"><b>Frame escape</b>Premium</div></div><div class="row"><div class="box"><b>Orbit</b>Premium</div><div class="box"><b>Lower thirds</b>Free</div><div class="box"><b>Zoom portal</b>Premium</div></div><span class="btn">Use this look</span>',
+  director:'<div class="t">Notes for this video</div><div class="box">Open on the crowd, keep it upbeat, favour the drummer in the chorus</div><div class="box"><b>AI director</b>Plan ready: 42 cuts, 3 cameras, opens on Balcony</div><span class="btn">Make New Video</span>',
+  review:'<div class="t">Cameras lined up by sound</div><div class="ln" style="width:92%;background:var(--cyan)"></div><div class="ln" style="width:80%;margin-left:8%;background:var(--pink)"></div><div class="ln" style="width:70%;margin-left:15%;background:var(--ok)"></div><div class="row"><div class="box"><b>Cam 1</b>in sync</div><div class="box"><b>Cam 2</b>in sync</div><div class="box"><b>Maria</b>nudge ±</div></div>',
+  revise:'<div class="t">Reel for Instagram</div><div class="box" style="height:90px">▶ video</div><div class="box">More of the drummer in the chorus, end on the crowd</div><span class="btn">Make a new version</span>',
+  share:'<div class="t">Saturday show at Stashbox</div><div class="box" style="height:120px">▶ video</div><div class="row"><span class="btn">Share</span><span class="btn">Send to Elettro OS</span></div>',
+  notify:'<div class="t">✉ Your video is ready</div><div class="ln" style="width:85%"></div><div class="ln" style="width:70%"></div><div class="box"><b>Reel for Instagram</b>0:30 · Vertical</div><span class="btn">Watch it</span>',
+  ops:'<div class="t">PROD at a glance</div><div class="row"><div class="box"><b>Customers</b>—</div><div class="box"><b>Videos today</b>—</div><div class="box"><b>Cost vs paid</b>—</div></div><div class="ln" style="width:90%"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:60%"></div>',
+  inapp:'<div class="t">Stashbox Radio · Host</div><div class="box"><b>Approve fan clips</b>3 waiting</div><div class="row"><div class="box"><b>Maria</b>0:42</div><span class="btn">Approve</span></div><div class="row"><div class="box"><b>Tom</b>1:05</div><span class="btn">Approve</span></div>'
+};
+const L = {built:'Built',part:'Partly built',plan:'Planned'};
+const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls = (s) => 's-' + s;
+document.querySelectorAll('[data-chain]').forEach((el) => {
+  el.innerHTML = el.dataset.chain.split(' ').map((k) => `<a class="node ${cls(S[k].s)}${S[k].money || S[k].mnote ? ' money' : ''}" href="#${k}"><i></i>${esc(S[k].t)}</a>`).join('<span class="arr" aria-hidden="true">→</span>');
+});
+const n = {built:0,part:0,plan:0}; Object.values(S).forEach((x) => n[x.s]++);
+document.getElementById('counts').innerHTML = `<div><strong style="color:var(--ok)">${n.built}</strong>built</div><div><strong style="color:var(--warn)">${n.part}</strong>partly built</div><div><strong style="color:var(--plan)">${n.plan}</strong>planned</div>`;
+const order = [...new Set([...document.querySelectorAll('[data-chain]')].flatMap((el) => el.dataset.chain.split(' ')).concat(Object.keys(S)))];
+const lanes = [
+  [1,'The customer, on a computer','Everything a band, podcaster or brand does: sign in, set up an event, approve clips and make videos.'],
+  [2,'Phones at the event','What crew and fans see after scanning the QR code. Pictured at phone size.'],
+  [3,'Paying and closing an account','Sketches of the billing screens. Each one is self-serve: the customer pays first, every allowance has a hard stop, and closing an account deletes the files after a clear warning.'],
+  [4,'Extras and what comes next','The tactics gallery exists today; the dashed cards are sketches of screens still to build, roughly in the order of the plan.']];
+document.getElementById('sections').innerHTML = lanes.map(([id, title, sub]) => `<section class="band sec"><div class="in"><h2>${id}. ${title}</h2><p>${sub}</p><div class="grid">${
+  order.filter((k) => S[k].lane === id).map((k) => [k, S[k]]).map(([k, x]) => {
+    const pic = x.img ? `<button class="shot${x.phone ? ' phone' : ''}${x.short ? ' short' : ''}" data-k="${k}" aria-label="Enlarge ${esc(x.t)}">${(x.phone ? x.img : x.img.slice(0, 1)).map((i) => `<img src="../img/${i}.jpg" alt="${esc(x.t)}" loading="lazy">`).join('')}</button>`
+      : `<div class="sk" aria-label="Sketch of ${esc(x.t)}"><span class="stamp">Sketch</span>${SK[x.sketch]}</div>`;
+    return `<article class="card${x.s === 'plan' ? ' plan' : ''}${x.money ? ' money' : ''}" id="${k}">${pic}<div class="body"><div class="h"><h3>${esc(x.t)}</h3><span>${x.money ? '<span class="pill s-money">Billing</span> ' : ''}<span class="pill ${cls(x.s)}">${L[x.s]}</span></span></div>${x.a ? `<div class="addr">${esc(x.a)}</div>` : ''}<p>${esc(x.d)}</p>${x.later ? `<p class="later">${x.later}</p>` : ''}${x.mnote ? `<p class="mline"><b>Billing adds:</b> ${esc(x.mnote)}</p>` : ''}${x.img && x.img.length > 1 && !x.phone ? `<p class="later">${x.img.length} pictures: click to see them all.</p>` : ''}</div></article>`;
+  }).join('')}</div></div></section>`).join('');
+const lb = document.getElementById('lb'), lbi = document.getElementById('lbimg');
+document.querySelectorAll('.shot').forEach((b) => b.addEventListener('click', () => {
+  const x = S[b.dataset.k];
+  document.getElementById('lbcap').textContent = x.t;
+  lbi.innerHTML = x.img.map((i) => `<img src="../img/${i}.jpg" alt="${esc(x.t)}"${x.phone ? ' style="max-width:420px"' : ''}>`).join('');
+  lb.classList.add('on'); lb.scrollTop = 0; document.getElementById('lbx').focus();
+}));
+const shut = () => lb.classList.remove('on');
+document.getElementById('lbx').addEventListener('click', shut);
+lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbi) shut(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+}
+</script>
+</body>
+</html>
