@@ -134,7 +134,7 @@ a{color:var(--cyan)}
 
   <div class="map" id="map">
     <div class="lane"><h3>1. The customer, on a computer</h3>
-      <div class="chain" data-chain="landing trial plans signin home newevent event"></div>
+      <div class="chain" data-chain="landing signin trial home plans newevent event"></div>
       <div class="branch">From the event page:</div>
       <div class="chain" data-chain="approve cue songs makevideo quote ownclaude videos close"></div>
       <div class="branch">From My events:</div>
@@ -176,11 +176,9 @@ a{color:var(--cyan)}
       <tr><td>Best quality</td><td>1080p</td><td>4K</td><td>4K, brand app and API</td></tr>
     </tbody></table></div>
   <p class="foot">First number: option A. Second number: option B (lower entry price, smaller allowances).</p>
-  <h3 style="margin-top:28px">Ways to try it (proposed)</h3>
+  <h3 style="margin-top:28px">How people try it</h3>
   <div class="opt">
-    <div class="rec"><h3>$5 First Event pass</h3><p>1 event, 3 phones, 10 minutes of 1080p, kept 7 days. Counts toward the first month. Recommended.</p></div>
-    <div><h3>Free trial with card</h3><p>5 minutes of 720p with a watermark, kept 7 days. Card needed before the first video.</p></div>
-    <div><h3>First month half price</h3><p>For example Creator at half price for one month.</p></div>
+    <div class="rec"><h3>Free trial, card on file (chosen)</h3><p>1 event, up to 3 phones, 5 minutes of finished 1080p video with no watermark, footage kept 7 days. A card is added before the first video; nothing is charged during the trial.</p></div>
   </div>
   <h3 style="margin-top:28px">Rules every screen follows</h3>
   <ul class="rules">
@@ -202,7 +200,7 @@ a{color:var(--cyan)}
 <script>
 {
 const S = {
-  landing:{mnote:'The front page shows the three plans and the $5 First Event pass.',lane:1,t:'Front page',s:'built',a:'/',img:['landing'],d:'“Every phone in the room. One multi-cam video.” Buttons to create a free account, sign in, or enter a join code.'},
+  landing:{mnote:'The front page shows the three plans and the free trial.',lane:1,t:'Front page',s:'built',a:'/',img:['landing'],d:'“Every phone in the room. One multi-cam video.” Buttons to create a free account, sign in, or enter a join code.'},
   signin:{mnote:'Sign-up adds a required tick box for the terms, which say in plain words that footage is deleted when an account closes.',lane:1,t:'Sign up and sign in',s:'built',a:'AWS hosted page',sketch:'signin',d:'AWS shows its own sign-up and sign-in page (email and password, email code to confirm), then sends people back to My events. No password ever touches our pages.'},
   home:{mnote:'The header shows credits left and storage used, and the low balance banner appears here.',lane:1,t:'My events',s:'built',a:'/app/',img:['home-events'],d:'The home page after signing in: start a new event, see your events with their clip count and Open/Closed, plus the Team and API keys cards.'},
   newevent:{mnote:'Shows storage left before you create an event.',lane:1,t:'New event, from a template',s:'built',a:'/app/ (New event card)',img:['new-event-form','new-event-filled'],d:'Pick a template: Podcast, Band studio recording, Concert (public fans), Wedding, Sand Art, Other video shoot. It fills in camera positions and whether fans can send clips. Give it a title and create.',later:'Further template work is paused until you ask.'},
@@ -224,8 +222,8 @@ const S = {
   pcue:{lane:2,t:'Start-recording cue',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-cue'],d:'When you press “Everyone start recording”, every joined phone shows this big banner.'},
   pclosed:{lane:2,t:'Event closed',s:'built',a:'/j/?c=CODE',phone:1,img:['phone-closed'],d:'After you close the event, phones are told it is not taking clips.'},
 
-  trial:{lane:1,s:'plan',money:1,t:'$5 First Event pass',sketch:'trial',d:'A low-cost way to try it: one event, up to 3 phones, 10 minutes of finished 1080p video with no watermark, kept 7 days. Paid through Stripe. If they pick a plan within 14 days, the $5 counts toward the first month.',later:'<b>Proposed:</b> the try-it offer is not decided yet.'},
-  plans:{lane:1,s:'plan',money:1,t:'Pick a plan',sketch:'plans',d:'Right after Create account: Creator, Pro or Business, each with its video minutes, storage, playback and how long footage is kept. Paying happens on Stripe’s checkout page, then they land on My events.',later:'<b>Proposed:</b> prices are not decided yet (see the plan table below).'},
+  trial:{lane:1,s:'plan',money:1,t:'Free trial (card on file)',sketch:'trial',d:'Try it free: one event, up to 3 phones, 5 minutes of finished 1080p video with no watermark, footage kept 7 days. A card is added on Stripe before the first video, and nothing is charged during the trial. After that they pick a plan, or the trial ends and its footage is deleted on day 7.'},
+  plans:{lane:1,s:'plan',money:1,t:'Pick a plan',sketch:'plans',d:'When the trial ends, or any time before: Creator, Pro or Business, each with its video minutes, storage, playback and how long footage is kept. Paying happens on Stripe’s checkout page, then they land on My events.',later:'<b>Proposed:</b> prices are not decided yet (see the plan table below).'},
   quote:{lane:1,s:'plan',money:1,t:'Credit quote before a video',sketch:'quote',d:'Under Make New Video: “This uses 8 credits. You have 52.” The credits are set aside before the video starts and handed back if it fails. With too few credits the button turns into Top up.'},
   pfull:{lane:2,s:'plan',money:1,phone:0,t:'Phone: event storage full',sketch:'pfull',d:'If the customer’s storage is full, phones are told plainly and uploading stops. The customer gets a banner to add storage or upgrade.'},
   credits:{lane:3,s:'plan',money:1,t:'Billing page',sketch:'credits',d:'Your plan, credits left this month, storage used, playback used, when it renews, and buttons to change plan, top up, or manage the card on Stripe. Receipts come from Stripe.'},
@@ -248,7 +246,7 @@ const S = {
 };
 const SK = {
 
-  trial:'<div class="t">Try it: First Event</div><div class="big">$5</div><div class="row"><div class="box"><b>1 event</b>up to 3 phones</div><div class="box"><b>10 minutes</b>of 1080p video</div><div class="box"><b>Kept 7 days</b>no watermark</div></div><span class="btn">Try it for $5</span><div class="ln" style="width:70%"></div>',
+  trial:'<div class="t">Start your free trial</div><div class="big">Free</div><div class="row"><div class="box"><b>1 event</b>up to 3 phones</div><div class="box"><b>5 minutes</b>of 1080p video</div><div class="box"><b>Kept 7 days</b>no watermark</div></div><div class="box">Add a card to make your first video. You won’t be charged during the trial.</div><span class="btn">Add card and start</span>',
   plans:'<div class="t">Pick a plan</div><div class="row"><div class="box"><b>Creator</b>$29 or $19 a month</div><div class="box sel"><b>Pro</b>$79 or $59 a month</div><div class="box"><b>Business</b>$199 or $149 a month</div></div><div class="chk"><s></s>I agree to the terms, including that my footage and videos are deleted when my account closes.</div><span class="btn">Continue to payment</span>',
   quote:'<div class="hdr"><span>Make New Video</span><span>Credits <b>52</b></span></div><div class="box"><b>Reel for Instagram</b>9:16 · 30 seconds · 2 videos</div><div class="box sel"><b>This uses 8 credits.</b>You have 52. They are set aside now and returned if the video fails.</div><span class="btn">Make New Video</span><div class="stop">Not enough credits? The button becomes <b>Top up</b>.</div>',
   pfull:'<div class="t">Saturday show at Stashbox</div><div class="stop"><b>Uploads are paused.</b><br>This event has no storage left. The organiser has been told.</div><div class="box"><b>My clips</b>clip.mp4 · Uploaded</div>',
