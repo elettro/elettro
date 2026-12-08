@@ -73,6 +73,11 @@ footer{border-top:1px solid var(--line);padding:50px 0 60px;background:var(--bg2
   footer{background:#fff;padding:20px 0}
   a{text-decoration:none;color:#111a2e}
 }
+.intro-video{padding:0 0 70px;background:var(--bg)}
+.intro-video .frame{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(0,227,253,.08)}
+.intro-video video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.intro-video .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--dim)}
+@media print{.intro-video{display:none}}
 </style>
 </head>
 <body>
@@ -113,6 +118,17 @@ footer{border-top:1px solid var(--line);padding:50px 0 60px;background:var(--bg2
       </a>
       <a class="btn ghost" href="mailto:dpalermo@elettro.com?subject=FIU%20HCN%20RFI%20-%20Elettro">Contact Dean Palermo</a>
     </div>
+  </div>
+</div>
+
+<div class="intro-video" id="intro-video">
+  <div class="shell">
+    <div class="frame">
+      <video controls playsinline preload="metadata" poster="elettro-experience-intro-poster.jpg">
+        <source src="elettro-experience-intro.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="cap"><span><span class="eyebrow">The Elettro Experience</span> &nbsp;An introduction for FIU Health Care Network staff</span><span>1 minute</span></div>
   </div>
 </div>
 
