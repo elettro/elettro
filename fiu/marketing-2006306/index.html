@@ -31,6 +31,9 @@ p{margin:0 0 1em}
 .btn svg{width:16px;height:16px}
 .hero{padding:90px 0 70px;background:radial-gradient(900px 400px at 85% -10%,rgba(0,227,253,.18),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
 .hero p.lead{font-size:19px;color:#cbd6ea;max-width:760px}
+.hero .shell{position:relative}
+.hero-portrait{position:absolute;right:0;top:-40px;height:330px;width:auto;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent);pointer-events:none}
+.hero h1,.hero p.lead{max-width:calc(100% - 210px)}
 .hero .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:40px}
 .hero .meta div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.02)}
 .hero .meta b{display:block;font:700 11px 'Space Grotesk';letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
@@ -56,14 +59,14 @@ footer{border-top:1px solid var(--line);padding:50px 0 60px;background:var(--bg2
 .foot img{width:150px;margin-bottom:14px}
 .foot p{margin:0;color:var(--dim);font-size:14px}.foot a{color:var(--txt);text-decoration:none}
 .print-only{display:none}
-@media(max-width:700px){.navr .contact{display:none}.hero{padding:60px 0 50px}section{padding:50px 0}}
+@media(max-width:700px){.hero-portrait{position:static;display:block;height:170px;margin:-20px 0 12px auto;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}.hero h1,.hero p.lead{max-width:none}.navr .contact{display:none}.hero{padding:60px 0 50px}section{padding:50px 0}}
 @media print{
   @page{size:Letter;margin:16mm 14mm}
   :root{--bg:#fff;--bg2:#fff;--card:#f5f8fc;--line:#d6dde8;--txt:#111a2e;--dim:#4a5873;--cyan:#0088a3;--cyan2:#0088a3}
   body{font-size:11pt;line-height:1.55;background:#fff;color:#111a2e}
   .topbar{position:static;background:#fff;border-bottom:2px solid #0088a3;backdrop-filter:none}
   .screen-only,.btns{display:none!important}.print-only{display:block}
-  .hero{background:#fff;padding:24px 0 10px}.hero p.lead{color:#25324d}.hero .meta span{color:#25324d}
+  .hero{background:#fff;padding:24px 0 10px}.hero-portrait{height:230px;top:-10px}.hero h1,.hero p.lead{max-width:calc(100% - 140px)}.hero p.lead{color:#25324d}.hero .meta span{color:#25324d}
   h3{color:#111a2e}.callout{background:#eef9fc}
   section{padding:18px 0;break-inside:auto}h2{font-size:20pt}h1{font-size:30pt}
   .card,.callout,.phase,tr{break-inside:avoid}h2,h3{break-after:avoid}
@@ -93,6 +96,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 60px;background:var(--bg2
 <main>
 <div class="hero">
   <div class="shell">
+    <img class="hero-portrait" src="dean-palermo.png" alt="Dean Palermo, Founder and Executive Producer, Elettro" width="310" height="640">
     <span class="eyebrow">Response to Request for Information · December 2026</span>
     <h1>FIU Health Care Network<br>Marketing, Branding &amp; Strategic Communications</h1>
     <p class="lead">Elettro, an existing FIU supplier, is responding for the website design and development, mobile app, search, content, video and reporting elements of this engagement.</p>
