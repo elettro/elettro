@@ -251,11 +251,42 @@
 <div class="absolute inset-0 z-10 bg-black/40"></div>
 <div class="relative z-20 max-w-7xl mx-auto px-6 text-center lg:text-left grid lg:grid-cols-12 gap-12 items-center pt-20">
 <div class="lg:col-span-8">
+<div class="dean-hello-row">
 <h1 class="font-headline text-5xl md:text-7xl lg:text-8xl font-black leading-[0.9] tracking-tighter text-white mb-8 mt-4 md:mt-0">
                         WE <span class="text-primary italic">DESIGN.</span><br/>
                         WE BRAND.<br/>
                         WE <span class="text-secondary">PRODUCE.</span>
 </h1>
+<button type="button" class="dean-hello" id="dean-hello" aria-label="Play a welcome message from Dean Palermo, founder of Elettro, with sound">
+<video id="dean-hello-video" autoplay loop muted playsinline preload="metadata" poster="/images/dean-intro-poster.jpg">
+<source src="/images/dean-intro.mp4" type="video/mp4"/>
+</video>
+<span class="dean-hello__badge" id="dean-hello-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Tap for sound</span></span>
+</button>
+</div>
+<style>
+.dean-hello-row{display:flex;align-items:center;gap:clamp(16px,3vw,40px);justify-content:center}
+@media (min-width:1024px){.dean-hello-row{justify-content:flex-start}}
+.dean-hello{position:relative;flex:0 0 auto;width:clamp(96px,11vw,168px);aspect-ratio:1;border-radius:50%;padding:0;border:2px solid #81ecff;background:#060e20;overflow:visible;cursor:pointer;box-shadow:0 0 0 6px #81ecff1f,0 0 40px #00e3fd40;margin-bottom:2rem;transition:transform .25s,box-shadow .25s}
+.dean-hello:hover,.dean-hello:focus-visible{transform:scale(1.05);box-shadow:0 0 0 6px #81ecff33,0 0 56px #00e3fd66;outline:none}
+.dean-hello video{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.dean-hello__badge{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;white-space:nowrap;background:#81ecff;color:#060e20;font:700 10px/1 "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:99px}
+.dean-hello__badge svg{width:12px;height:12px}
+.dean-hello.is-on .dean-hello__badge{background:#060e20;color:#81ecff;border:1px solid #81ecff}
+@media (max-width:640px){.dean-hello__badge span{display:none}.dean-hello__badge{padding:6px}}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('dean-hello'),v=document.getElementById('dean-hello-video'),t=b&&b.querySelector('.dean-hello__badge span');
+  if(!b||!v)return;
+  b.addEventListener('click',function(e){
+    e.preventDefault();
+    if(v.muted){v.muted=false;v.loop=false;v.currentTime=0;v.play().catch(function(){});b.classList.add('is-on');if(t)t.textContent='Playing';}
+    else{v.muted=true;v.loop=true;v.play().catch(function(){});b.classList.remove('is-on');if(t)t.textContent='Tap for sound';}
+  });
+  v.addEventListener('ended',function(){v.muted=true;v.loop=true;v.currentTime=0;v.play().catch(function(){});b.classList.remove('is-on');if(t)t.textContent='Tap for sound';});
+})();
+</script>
 <p class="text-on-surface-variant text-lg md:text-xl max-w-2xl mb-10 leading-relaxed font-light">
                         Elettro Incorporated is a South Florida web design, SEO, AIO, branding, video, and digital production agency based in Davie, Florida. We combine cinematic storytelling, high-performance code, and senior-led project execution.
                     </p>
