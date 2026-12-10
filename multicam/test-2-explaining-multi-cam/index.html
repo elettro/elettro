@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test 2 · Version 3 · 16:9 Split-Screen · Elettro MultiCam</title>
+<meta name="description" content="Version 3 of the Test 2 Multi-Cam shoot: a clean 16:9 split-screen with all three camera angles on screen at once, synced by audio, over business-tech backdrops.">
+<link rel="canonical" href="https://elettro.com/multicam/test-2-explaining-multi-cam/">
+<meta property="og:title" content="Test 2 · Version 3 · 16:9 Split-Screen · Elettro MultiCam">
+<meta property="og:description" content="Version 3: three angles side by side, one edit. Made with Elettro OS Multi-Cam.">
+<meta property="og:image" content="https://elettro.com/multicam/test-2-explaining-multi-cam/split-screen-v3-poster.jpg">
+<meta property="og:video" content="https://elettro.com/multicam/test-2-explaining-multi-cam/split-screen-v3.mp4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a18;--card:#0b1328;--line:#1b2744;--ink:#eef2fb;--mu:#93a1bf;--cy:#5fe3f5;--pk:#ff4d8d;--sun:#ffc94d}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 85% -10%,#ff4d8d22,transparent 60%),radial-gradient(900px 600px at -10% 20%,#5fe3f51f,transparent 60%),var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cy)}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px);background:#050a18cc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top a{color:var(--ink);text-decoration:none;font-weight:700}.top .bk{color:var(--mu);font-weight:500;font-size:15px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(24px,5vw,64px) max(5vw,16px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.player{order:-1}}
+.kick{font:500 13px "JetBrains Mono",monospace;color:var(--cy)}
+h1{font:700 clamp(32px,5vw,56px)/1.05 Unbounded,sans-serif;margin:10px 0 16px;text-wrap:balance}
+h1 span{background:linear-gradient(90deg,var(--cy),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#c9d3ea;font-size:19px;max-width:560px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}.stat b{display:block;font:700 22px Unbounded;color:var(--sun)}.stat span{color:var(--mu);font-size:14px}
+.player{position:relative;border-radius:28px;padding:3px;background:linear-gradient(140deg,var(--cy),var(--pk));box-shadow:0 30px 80px #ff4d8d33}
+.player video{display:block;width:100%;aspect-ratio:9/16;border-radius:25px;background:#000}
+.cta{display:inline-flex;gap:10px;flex-wrap:wrap}.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;min-height:44px}
+.btn.p{background:linear-gradient(90deg,var(--pk),#ff7a59);color:#fff}.btn.s{border:1px solid var(--line);color:var(--ink)}
+section{margin-top:clamp(40px,7vw,88px)}
+h2{font:700 clamp(22px,3vw,30px)/1.15 Unbounded,sans-serif;margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.step i{font:500 12px "JetBrains Mono";color:var(--pk);font-style:normal}.step b{display:block;margin:6px 0 4px;font-size:18px}.step p{margin:0;color:var(--mu);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:var(--mu);font-weight:500;border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}td:first-child{font:500 14px "JetBrains Mono";color:var(--cy);white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:#ff4d8d22;color:var(--pk);margin-left:6px;white-space:nowrap}
+.cams{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.cam{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.cam b{display:block}.cam span{color:var(--mu);font-size:15px}
+footer{margin-top:72px;padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mu);font-size:14px;text-align:center}
+@media(max-width:600px){td:first-child{width:56px}}
+.ref{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.ref img{display:block;width:100%;height:auto;border-radius:12px}.ref p{margin:12px 0 0;color:var(--mu);font-size:15px}
+.hero1{max-width:760px}
+.wide{margin-top:clamp(24px,4vw,40px)}
+.wide.player video{aspect-ratio:16/9}
+.two{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:start}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.two .player{max-width:300px;box-shadow:none}
+.notes{margin:0;padding-left:20px;color:#c9d3ea}.notes li{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="top"><a href="/multicam/">Elettro MultiCam</a><a class="bk" href="/multicam/">← All about Multi-Cam</a></div>
+<div class="wrap">
+<div class="hero1">
+<div class="kick">Session · Stashbox · Dec 4, 2026 · Version 3</div>
+<h1>Test 2, version 3: <span>16:9 split-screen</span></h1>
+<p class="lead">Same shoot, new edit. All three camera angles stay on screen at the same time, large and clean, synced to the frame by audio, over four business-tech backdrops. Take two only, with the MultiCam console cut in twice.</p>
+<div class="stats">
+<div class="stat"><b>3</b><span>angles on screen at once</span></div>
+<div class="stat"><b>1:12</b><span>take two, no false starts</span></div>
+<div class="stat"><b>16:9</b><span>1080p, ready for YouTube and the web</span></div>
+</div>
+<div class="cta"><a class="btn p" href="split-screen-v3.mp4" download>Download version 3</a><a class="btn s" href="https://os.elettro.com/multicam">Start a session</a></div>
+</div>
+<div class="player wide"><video src="split-screen-v3.mp4" poster="split-screen-v3-poster.jpg" controls playsinline preload="metadata"></video></div>
+</div>
+
+<section>
+<h2>What is new in version 3</h2>
+<div class="steps">
+<div class="step"><i>01 · Layout</i><b>Three angles, side by side</b><p>iPhone 12, iPad Air and iPhone 17 each get a large panel instead of cutting between them.</p></div>
+<div class="step"><i>02 · Backdrops</i><b>Four business-tech looks</b><p>Stock motion backgrounds crossfade behind the panels, so the screen keeps moving without crowding the speaker.</p></div>
+<div class="step"><i>03 · Cutaways</i><b>MultiCam console inserts</b><p>Two short cutaways of the live MultiCam screen play in the centre panel when it is explained.</p></div>
+<div class="step"><i>04 · Cleanup</i><b>Take two, leveled iPad</b><p>False start and direction are cut, loudness is set to -14 LUFS, and the iPad angle is straightened by 6 degrees.</p></div>
+</div>
+<p style="color:var(--mu);font-size:15px;margin-top:14px">Still to do in a later version: the two handheld phone angles are not leveled yet (their tilt keeps changing), and there is no music bed under the voice.</p>
+</section>
+
+<section>
+<h2>How it was made</h2>
+<div class="steps">
+<div class="step"><i>01 · Shoot</i><b>Every phone is a camera</b><p>iPhone 12 and iPhone 17 in hand, an iPad Air for the wide shot, plus two B-roll clips of the MultiCam screen.</p></div>
+<div class="step"><i>02 · Upload</i><b>Scan the QR, pick your angle</b><p>Each device uploads straight to the session in os.elettro.com/multicam. No cables, no AirDrop chain.</p></div>
+<div class="step"><i>03 · Sync &amp; transcribe</i><b>Angles lined up to the frame</b><p>Audio fingerprints align all three cameras. A transcript finds the best take and drops the false starts.</p></div>
+<div class="step"><i>04 · Edit</i><b>Cut, brand, ship</b><p>Version 3 shows all angles at once with backdrops and console inserts. The earlier vertical cut changed angle every 3 seconds with frame-escape effects.</p></div>
+</div>
+</section>
+
+<section>
+<h2>The cameras</h2>
+<div class="cams">
+<div class="cam"><b>Side · iPhone 17</b><span>Close-up, main voice track</span></div>
+<div class="cam"><b>Side · iPhone 12</b><span>Profile angle</span></div>
+<div class="cam"><b>Front middle · iPad Air</b><span>Wide and medium shots</span></div>
+<div class="cam"><b>B-roll · iPhone 17</b><span>MultiCam screen, live-cut view</span></div>
+</div>
+</section>
+
+<section>
+<h2>Earlier cut: vertical showcase edit list</h2>
+<table>
+<thead><tr><th>Time</th><th>What you see and hear</th></tr></thead>
+<tbody>
+<tr><td>0:00</td><td>“So this is multicam… a third camera over there” <span class="tag">frame escape</span></td></tr>
+<tr><td>0:07</td><td>“With these three devices, I'm practicing… multiple cameras” <span class="tag">MULTI-CAM behind</span></td></tr>
+<tr><td>0:17</td><td>Upload through a QR code or the mobile app <span class="tag">QR + guest upload</span></td></tr>
+<tr><td>0:25</td><td>Everyone at an event pushes their videos to one shared folder <span class="tag">live cut · clip list</span></td></tr>
+<tr><td>0:40</td><td>“If I'm at a rehearsal… each take an angle.” <span class="tag">frame escape</span></td></tr>
+<tr><td>0:45</td><td>Stop, scan the QR, pick the camera angle, submit <span class="tag">session view</span></td></tr>
+<tr><td>0:52</td><td>“It goes to the hive.” <span class="tag">os.elettro.com</span></td></tr>
+<tr><td>0:55</td><td>Straight from the hive to the AI tools <span class="tag">MULTI-CAM behind</span></td></tr>
+<tr><td>1:01</td><td>“Elettro Multi-Cam, part of the Elettro OS operating system.” <span class="tag">frame escape</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Earlier cuts for reference</h2>
+<div class="two">
+<div class="player"><video src="showcase-v3.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+<div>
+<p style="margin-top:0;color:#c9d3ea">The earlier 9:16 vertical showcase of the same shoot, cut between the angles about every three seconds. It is the edit list above.</p>
+<div class="ref">
+<img src="v2-contact-sheet.jpg" alt="Contact sheet of every shot in the v2 edit: Elettro OS Multi-Cam title card, the three angles of Dean explaining Multi-Cam, and live UI inserts for the session, QR code, guest upload, live cut and Make it" width="1007" height="488" loading="lazy">
+<p>Every shot of the v2 cut, in order: title card, the three camera angles, and the live Multi-Cam UI inserts.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<footer>Made with <a href="https://os.elettro.com/multicam">Elettro OS Multi-Cam</a> · Every phone in the room, one multi-cam video.</footer>
+</body>
+</html>
