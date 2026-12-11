@@ -218,10 +218,10 @@ main{padding:26px 28px 80px;min-width:0}
 <div class="mockbar"><div class="in">
   <span class="tag">Mockup</span>
   <div class="styles" id="styles">
-    <button data-s="a"><b>A</b>Section cards</button>
+    <button data-s="a"><b>A</b>Big boxes</button>
     <button data-s="b"><b>B</b>Brand notebook</button>
     <button data-s="c"><b>C</b>Personality orbit</button>
-    <button data-s="d"><b>D</b>Big boxes</button>
+    <button data-s="d"><b>D</b>Section cards</button>
   </div>
   <span class="sp"></span>
   <button class="reset" id="reset">Reset mockup edits</button>
@@ -274,7 +274,7 @@ const LS = "ft-mock-v1";
 
 let state = JSON.parse(localStorage.getItem(LS) || "null") || {};
 const orig = JSON.parse(JSON.stringify(DATA));
-let style = (location.hash.match(/style-([abcd])/)||[])[1] || localStorage.getItem(LS+"-style") || "a";
+let style = (location.hash.match(/style-([abcd])/)||[])[1] || localStorage.getItem(LS+"-style2") || "a";
 let brandSlug = localStorage.getItem(LS+"-brand") || "stashbox";
 
 function brand(){ return DATA.find(b=>b.slug===brandSlug); }
@@ -471,9 +471,9 @@ function renderD(){
 
 /* ---------- notes per style ---------- */
 const NOTES={
-  a:["<b>Idea:</b> every section is a colored card, grouped by when it's used: always on, per topic, per platform.","Click a card to edit with a live preview. The writing budget bar shows if a change would overflow what the AI can read in one go.","Best for: scanning everything at once and jumping to one section."],
+  d:["<b>Idea:</b> every section is a colored card, grouped by when it's used: always on, per topic, per platform.","Click a card to edit with a live preview. The writing budget bar shows if a change would overflow what the AI can read in one go.","Best for: scanning everything at once and jumping to one section."],
   b:["<b>Idea:</b> the brand reads like one tidy document, with a colored stripe per kind of section and an outline on the left.","Edit right where you read (hover a block, then Edit). The right side shows the personality mix and a Quick add box to drop a new rule into the right section in one step.","Best for: reading the brand top to bottom and adding small things often."],
-  d:["<b>Idea:</b> every section is a big box that grows to fit all its text, so nothing is cut off and nothing scrolls inside a box.","Click anywhere in a box to edit it. The box widens to the full page and the text area always keeps extra empty room below your text, so there's space to work. Ctrl+S saves, Esc cancels.","Best for: reading everything in full and making longer edits comfortably."],
+  a:["<b>Idea:</b> every section is a big box that grows to fit all its text, so nothing is cut off and nothing scrolls inside a box.","Click anywhere in a box to edit it. The box widens to the full page and the text area always keeps extra empty room below your text, so there's space to work. Ctrl+S saves, Esc cancels.","Best for: reading everything in full and making longer edits comfortably."],
   c:["<b>Idea:</b> the brand sits in the middle; who it is on every post orbits closest, topic and platform notes sit on the outer ring. Bubble size shows how much is written.","The ring around the brand name fills as the writing budget fills. Tap the legend to hide kinds of sections.","Best for: a quick, visual feel for the brand's personality and where it's thin."]
 };
 
@@ -482,10 +482,10 @@ function render(){
   document.querySelectorAll("#styles button").forEach(x=>x.classList.toggle("on",x.dataset.s===style));
   document.getElementById("brands").innerHTML=DATA.map(b=>`<button data-b="${b.slug}" class="${b.slug===brandSlug?"on":""}">${b.name}</button>`).join("");
   document.querySelectorAll("#brands button").forEach(x=>x.onclick=()=>{ brandSlug=x.dataset.b; localStorage.setItem(LS+"-brand",brandSlug); cSel=null; bEditing=null; dEditing=null; dNew=null; render(); });
-  ({a:renderA,b:renderB,c:renderC,d:renderD})[style]();
+  ({a:renderD,b:renderB,c:renderC,d:renderA})[style]();
   document.getElementById("notes").innerHTML=`<h3>Style ${style.toUpperCase()} · how it works</h3><ul>${NOTES[style].map(n=>"<li>"+n+"</li>").join("")}</ul><p style="margin-top:10px">Real content from each brand's intelligence files (elettro-brand-os, develop branch, 11 Dec 2026). Edits in this mockup stay in your browser only.</p>`;
 }
-document.querySelectorAll("#styles button").forEach(x=>x.onclick=()=>{ style=x.dataset.s; localStorage.setItem(LS+"-style",style); history.replaceState(null,"","#style-"+style); render(); window.scrollTo(0,0); });
+document.querySelectorAll("#styles button").forEach(x=>x.onclick=()=>{ style=x.dataset.s; localStorage.setItem(LS+"-style2",style); history.replaceState(null,"","#style-"+style); render(); window.scrollTo(0,0); });
 document.getElementById("reset").onclick=()=>{ localStorage.removeItem(LS); DATA.splice(0,DATA.length,...JSON.parse(JSON.stringify(orig))); cSel=null; bEditing=null; render(); toast("Mockup edits cleared"); };
 render();
 </script>
