@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fine Tuning · 3 interface styles · Elettro OS mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060e20; --panel:#0f1930; --panel2:#091328; --text:#dee5ff; --muted:#a3aac4; --line:#1f2b49;
+  --accent:#81ecff; --ok:#2efd7c; --warn:#fbbf24; --bad:#ff9b8f;
+  --c-identity:#81ecff; --c-voice:#ff7ac6; --c-audience:#a78bfa; --c-rules:#fbbf24;
+  --c-goals:#2efd7c; --c-focus:#60a5fa; --c-topic:#fb923c; --c-platform:#5eead4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 14px/1.5 Inter,system-ui,sans-serif;min-height:100vh;
+  background-image:radial-gradient(900px 420px at 90% -10%,rgba(129,236,255,.10),transparent 60%),radial-gradient(700px 360px at 0% 0%,rgba(255,122,198,.08),transparent 60%)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+textarea,input,select{font:inherit;color:var(--text)}
+code{font:500 12px "JetBrains Mono",monospace;background:rgba(129,236,255,.08);color:#bdf6ff;padding:1px 5px;border-radius:5px}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* top mock frame */
+.mockbar{position:sticky;top:0;z-index:50;background:rgba(6,14,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mockbar .in{max-width:1320px;margin:0 auto;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.mockbar .tag{font:700 10px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--warn);border:1px solid rgba(251,191,36,.4);padding:4px 8px;border-radius:6px}
+.styles{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:4px}
+.styles button{padding:7px 14px;border-radius:9px;font-weight:600;color:var(--muted);font-size:13px}
+.styles button.on{background:var(--accent);color:#04202a}
+.styles button b{font-family:"JetBrains Mono",monospace;margin-right:6px}
+.mockbar .sp{flex:1}
+.mockbar .reset{font-size:12px;color:var(--muted);text-decoration:underline}
+
+/* OS chrome */
+.os{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:210px 1fr;gap:0;min-height:calc(100vh - 54px)}
+.nav{border-right:1px solid var(--line);padding:20px 14px;font-size:13px}
+.nav .logo{font:800 15px Inter;letter-spacing:.02em;margin:0 0 22px 6px}
+.nav .logo span{color:var(--accent)}
+.nav h6{font:700 10px "JetBrains Mono",monospace;letter-spacing:.18em;color:#6b7393;text-transform:uppercase;margin:16px 6px 6px}
+.nav a{display:block;padding:6px 8px;border-radius:8px;color:var(--muted);text-decoration:none}
+.nav a.on{background:var(--panel);color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
+.nav a .new{font:700 9px "JetBrains Mono";color:#04202a;background:var(--ok);border-radius:4px;padding:1px 4px;margin-left:6px;vertical-align:1px}
+main{padding:26px 28px 80px;min-width:0}
+.pagehead{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.crumb{font:700 10px "JetBrains Mono",monospace;letter-spacing:.18em;color:#6b7393;text-transform:uppercase}
+.pagehead h1{font:800 30px/1.1 Inter;margin-top:4px}
+.pagehead p.sub{color:var(--muted);margin-top:4px;font-size:15px}
+.brands{display:flex;gap:6px;flex-wrap:wrap}
+.brands button{padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-weight:600;font-size:13px;background:var(--panel2)}
+.brands button.on{border-color:var(--accent);color:var(--text);background:rgba(129,236,255,.08)}
+
+.today{display:flex;gap:12px;align-items:flex-start;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.25);border-radius:12px;padding:10px 14px;margin-bottom:18px;color:#e9dcb7;font-size:13px}
+.today b{color:var(--warn)}
+.today .x{margin-left:auto;color:var(--muted);font-size:12px}
+
+/* shared bits */
+.chip{display:inline-flex;align-items:center;gap:5px;font:600 11px Inter;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.05);color:var(--muted);white-space:nowrap}
+.chip.when{border:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.ico svg{width:17px;height:17px}
+.md p{margin:0 0 8px}
+.md ul,.md ol{margin:0 0 8px 18px}
+.md li{margin:2px 0}
+.md table{border-collapse:collapse;margin:4px 0 10px;font-size:12.5px;width:100%}
+.md th,.md td{border:1px solid var(--line);padding:4px 7px;text-align:left;vertical-align:top}
+.md th{background:rgba(255,255,255,.03);color:var(--muted);font-weight:600}
+.md strong{color:#fff}
+.md em{color:var(--muted)}
+.meter{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.meter .bar{height:8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);flex:1;min-width:120px;overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ok),var(--accent))}
+.meter.hot .bar i{background:linear-gradient(90deg,var(--warn),var(--bad))}
+.meter b{color:var(--text)}
+.btn{padding:8px 14px;border-radius:10px;font-weight:700;font-size:13px;background:var(--accent);color:#04202a}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.small{padding:5px 10px;font-size:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:#10233f;border:1px solid var(--accent);color:var(--text);padding:10px 16px;border-radius:12px;font-weight:600;transition:.25s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* editor (shared modal / drawer) */
+.editor label{display:block;font:700 10px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#6b7393;margin:12px 0 5px}
+.editor input[type=text],.editor textarea,.editor select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+.editor textarea{min-height:260px;resize:vertical;font:400 13px/1.55 "JetBrains Mono",monospace}
+.editor input:focus,.editor textarea:focus{border-color:var(--accent)}
+.editor .row{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:14px}
+.editor .hint{font-size:12px;color:var(--muted);margin-right:auto}
+
+/* ============ STYLE A: CARDS ============ */
+.a-meter{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.a-meter .meter{flex:1}
+.a-legend{display:flex;gap:10px;flex-wrap:wrap}
+.a-group{margin-bottom:26px}
+.a-group h2{font:700 13px Inter;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.a-group h2 small{font-weight:500;color:var(--muted)}
+.a-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.a-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s;position:relative;text-align:left}
+.a-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 60%,var(--line))}
+.a-card .top{height:4px;background:var(--c)}
+.a-card .hd{display:flex;gap:10px;align-items:center;padding:12px 14px 6px}
+.a-card .hd .t{font-weight:700;line-height:1.25}
+.a-card .hd .k{font:700 10px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.a-card .pv{padding:2px 14px;color:var(--muted);font-size:12.5px;max-height:118px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
+.a-card .ft{display:flex;gap:8px;align-items:center;padding:10px 14px;margin-top:auto;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.a-card .ft .ed{margin-left:auto;color:var(--accent);font-weight:700}
+.a-card.add{border-style:dashed;align-items:center;justify-content:center;min-height:150px;color:var(--muted);font-weight:600;gap:6px}
+.a-card.add span{font-size:26px;color:var(--accent)}
+.a-card .edited{position:absolute;top:10px;right:10px}
+.modal-bg{position:fixed;inset:0;background:rgba(2,6,16,.72);backdrop-filter:blur(3px);display:none;z-index:80;align-items:center;justify-content:center;padding:20px}
+.modal-bg.on{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;width:min(1040px,100%);max-height:92vh;overflow:auto;padding:20px 22px}
+.modal .mh{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.modal .mh h3{font:800 18px Inter}
+.modal .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.modal .prev{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:260px;max-height:420px;overflow:auto;font-size:13px}
+
+/* ============ STYLE B: NOTEBOOK ============ */
+.b-wrap{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:22px;align-items:start}
+.b-rail{position:sticky;top:76px;font-size:13px}
+.b-rail h6{font:700 10px "JetBrains Mono",monospace;letter-spacing:.16em;color:#6b7393;text-transform:uppercase;margin:14px 0 6px}
+.b-rail a{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:7px;color:var(--muted);text-decoration:none;line-height:1.3}
+.b-rail a:hover{background:var(--panel);color:var(--text)}
+.b-doc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 30px}
+.b-doc .bt{font:700 30px/1.1 Fraunces,Georgia,serif}
+.b-doc .ab{color:var(--muted);font-size:13px;margin:6px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.b-part{font:700 10px "JetBrains Mono",monospace;letter-spacing:.2em;color:#6b7393;text-transform:uppercase;margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+.b-part:after{content:"";flex:1;height:1px;background:var(--line)}
+.b-blk{position:relative;padding:12px 14px 10px 18px;border-radius:12px;margin:0 0 8px;border-left:3px solid var(--c);transition:background .15s;scroll-margin-top:80px}
+.b-blk:hover{background:rgba(255,255,255,.025)}
+.b-blk .bh{display:flex;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.b-blk .bh h3{font:700 19px/1.25 Fraunces,Georgia,serif}
+.b-blk .bh .act{margin-left:auto;opacity:0;transition:.15s;display:flex;gap:6px}
+.b-blk:hover .bh .act{opacity:1}
+.b-blk .md{font-size:14px;color:#cfd6f3}
+.b-blk.editing{background:var(--panel2);outline:1px solid var(--accent)}
+.b-blk .editor textarea{min-height:200px}
+.b-side{position:sticky;top:76px;display:flex;flex-direction:column;gap:14px}
+.b-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.b-card h4{font:700 12px Inter;margin-bottom:10px;display:flex;justify-content:space-between}
+.b-mix{display:flex;height:12px;border-radius:99px;overflow:hidden;margin-bottom:10px}
+.b-mix i{display:block;height:100%}
+.b-card .meter{flex-wrap:wrap}.b-card .meter .bar{flex-basis:100%;order:2}.b-card .meter>span:last-child{order:1;margin-left:auto}
+.b-mixlist{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:12px;color:var(--muted)}
+.b-quick textarea{width:100%;min-height:80px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;outline:none;resize:vertical}
+.b-quick select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}
+.b-quick .types{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.b-quick .types button{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.b-quick .types button.on{color:#04202a;background:var(--c);border-color:var(--c)}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%{background:rgba(46,253,124,.18)}100%{background:transparent}}
+
+/* ============ STYLE C: ORBIT ============ */
+.c-wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start}
+.c-stage{background:radial-gradient(circle at 50% 50%,rgba(129,236,255,.07),transparent 62%),var(--panel2);border:1px solid var(--line);border-radius:20px;position:relative;overflow:hidden;aspect-ratio:1/1;max-height:calc(100vh - 210px);min-height:520px;margin:0 auto;width:100%}
+.c-ring{position:absolute;left:50%;top:50%;border:1px dashed rgba(129,236,255,.16);border-radius:50%;transform:translate(-50%,-50%)}
+.c-ringlabel{position:absolute;left:50%;transform:translateX(-50%);font:700 9.5px "JetBrains Mono",monospace;letter-spacing:.18em;color:#55607f;text-transform:uppercase;background:var(--panel2);padding:0 8px}
+.c-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:23%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#1b3057,#0b1630);border:1px solid rgba(129,236,255,.4);box-shadow:0 0 60px rgba(129,236,255,.18)}
+.c-core .n{font:700 clamp(14px,1.8vw,22px)/1.1 Fraunces,serif;padding:0 8px}
+.c-core .s{font-size:11px;color:var(--muted);margin-top:4px}
+.c-core svg{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);transform:rotate(-90deg)}
+.c-node{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-align:center;background:color-mix(in srgb,var(--c) 16%,#0c1730);border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);transition:transform .2s, box-shadow .2s;padding:4px;cursor:pointer}
+.c-node:hover,.c-node.sel{transform:translate(-50%,-50%) scale(1.12);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent),0 0 30px color-mix(in srgb,var(--c) 40%,transparent);z-index:3}
+.c-node span{font-weight:700;font-size:11px;line-height:1.15;color:#fff;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.c-node.sm span{font-size:9.5px}
+.c-node .e{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:var(--ok);border:2px solid var(--panel2)}
+.c-legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.c-legend button{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);padding:4px 9px;border-radius:99px;border:1px solid var(--line)}
+.c-legend button.off{opacity:.35}
+.c-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto}
+.c-panel .ph{display:flex;gap:10px;align-items:center}
+.c-panel .ph h3{font:700 20px/1.2 Fraunces,serif}
+.c-panel .kind{font:700 10px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.c-panel .md{margin-top:12px;font-size:13.5px;color:#cfd6f3}
+.c-panel .acts{display:flex;gap:8px;margin-top:14px}
+.c-empty{color:var(--muted);text-align:center;padding:40px 10px}
+.c-empty .big{font:700 22px Fraunces,serif;color:var(--text);margin-bottom:6px}
+.c-add{position:absolute;right:16px;bottom:16px;z-index:4}
+
+.notes{max-width:1320px;margin:0 auto;padding:0 18px 60px 238px;color:var(--muted);font-size:13px}
+.notes h3{color:var(--text);font-size:14px;margin:0 0 6px}
+.notes ul{margin-left:18px}
+
+@media (max-width:1180px){.b-wrap{grid-template-columns:minmax(0,1fr) 260px}.b-rail{display:none}.c-wrap{grid-template-columns:1fr}.c-panel{position:static;max-height:none}}
+@media (max-width:860px){.c-node span{font-size:8px}.c-node.sm span{font-size:7px}.c-core .s{font-size:9px}.os{grid-template-columns:1fr}.nav{display:none}main{padding:18px 14px 60px}.b-wrap{grid-template-columns:1fr}.b-side{position:static}.modal .split{grid-template-columns:1fr}.notes{padding:0 14px 50px}.c-stage{min-height:0}}
+</style>
+</head>
+<body>
+<div class="mockbar"><div class="in">
+  <span class="tag">Mockup</span>
+  <div class="styles" id="styles">
+    <button data-s="a"><b>A</b>Section cards</button>
+    <button data-s="b"><b>B</b>Brand notebook</button>
+    <button data-s="c"><b>C</b>Personality orbit</button>
+  </div>
+  <span class="sp"></span>
+  <button class="reset" id="reset">Reset mockup edits</button>
+</div></div>
+
+<div class="os">
+  <aside class="nav">
+    <div class="logo">Elettro <span>OS</span></div>
+    <h6>Publishing</h6><a>Content pool</a><a>Calendar</a><a>Connections</a>
+    <h6>Intelligence</h6><a>Analytics</a><a class="on">Fine Tuning<span class="new">NEW</span></a>
+    <h6>Settings</h6><a>Brands</a>
+  </aside>
+  <main>
+    <div class="pagehead">
+      <div>
+        <div class="crumb">Intelligence · Fine Tuning</div>
+        <h1>Fine Tuning</h1>
+        <p class="sub">Fine tune your brand's personality.</p>
+      </div>
+      <div class="brands" id="brands"></div>
+    </div>
+    <div class="today" id="today">
+      <span>ⓘ</span>
+      <div><b>What changes today if you edit here:</b> nothing posts differently yet. AI captions and AI picks are switched off, so posts use fixed caption templates. These notes start steering captions and picks the moment AI writing is switched on. Rules that already live in templates (like the Stashbox Radio app line) still need a template change.</div>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div class="notes" id="notes"></div>
+
+<div class="modal-bg" id="modalbg"><div class="modal editor" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = [{"slug":"stashbox","name":"Stashbox","about":"Brand intelligence for Stashbox. The core (everything before the first\nbracketed section) is loaded on every Stashbox decision. Sector sections load\nwhen a slot is assigned that sector.\n\nSource: Dean Palermo's decisions of 2026-10-17 and the Stashbox ecosystem\nsheets. Numbers (shares, cooldowns, cadence) live in `policy.json`.","platAbout":"Stashbox-specific guidance per destination. Loaded by section, on top of\n`shared/platforms.md`. Cadence numbers and promo caps are in `policy.json`\nand enforced by code.","sections":[{"id":"core-0","title":"Who Stashbox is","cat":"identity","body":"Stashbox is a South Florida band and music company. **Music · Shows · Radio ·\nMerch · Custom.**\n\n- **The band** performs two booked live shows: **Stashbox Does Dylan** (Bob\n  Dylan tribute) and **Stashbox Does Sublime & Reggae**. Both are available for\n  booking in South Florida.\n- **Stashbox Radio** (`stashbox.com/radio`) is Stashbox's own streaming\n  platform for original music. Anyone can play full songs; free registration\n  unlocks dynamic videos, personal share tracking and playlists.\n- **stashbox.ai** is the official merch store (about 600 products).\n- **Streaming:** Stashbox releases are on Spotify, Apple Music, Amazon Music\n  and TIDAL.\n- **Custom music and video production** for businesses, brands and events,\n  made in house with bleeding-edge production tools.\n- Stashbox's social presence is built and run by **Elettro**, and doubles as a\n  live demonstration of what Elettro builds for clients."},{"id":"core-1","title":"Audience","cat":"audience","body":"- **Fans:** reggae, reggae-rock, Sublime and Dylan listeners; live-music\n  lovers; South Florida locals and visitors.\n- **Bookers:** venues, bars, resorts, private and corporate event planners in\n  South Florida.\n- **Business buyers:** bands, labels, resorts and businesses who want a music\n  platform, custom music or a social system like Stashbox's."},{"id":"core-2","title":"What matters in a Stashbox asset","cat":"focus","body":"When analyzing Stashbox media, these four facts matter most. Find them every\ntime, with evidence:\n\n1. **Song**: which song is being played (radio, streaming and the 1-day\n   same-song rule all depend on it).\n2. **Session / date**: which session or show it came from (e.g. \"Studio One\n   2026-10-11\"), plus the capture date. New-batch boosts and session grouping\n   depend on it.\n3. **Location**: Stashbox's studio or the concert venue, from the session\n   record, GPS or visible signage.\n4. **Who's in it**: band members and guests by role from the session roster\n   (vocals, guitar, bass, drums, keys). Name them only through the roster.\n\nAlso note which show it is (Does Dylan or Does Sublime & Reggae) and crowd\npresence: a live crowd is a strong signal for the live-shows sector."},{"id":"core-3","title":"Voice","cat":"voice","body":"*Interim, from Dean's approved materials. Replace with Dean's voice notes when\nprovided.*\n\n- Real music, real experiences: grounded in actual performances, songs and\n  products. Never hype that the footage doesn't back up.\n- Warm, confident, musician-to-listener. A band talking, not a corporation.\n- Specific over superlative: name the song, the moment, the place.\n- Fan sectors sound like the band; business sectors sound like a capable\n  production partner. Same honesty in both."},{"id":"core-4","title":"Restrictions","cat":"rules","body":"- **Covers and tributes are honest.** Dylan and Sublime material is \"Stashbox\n  Does Dylan / Sublime\": the band's performance of those songs. Never imply\n  Bob Dylan, Sublime or their estates perform, endorse or are affiliated.\n- **Bookings are South Florida.** Don't offer bookings elsewhere unless a show\n  record says so.\n- **Show dates, venues and ticket links only from show records.**\n- **Merch prices and availability only from live Shopify data** at the time of\n  the post.\n- **Radio posts link to the song's own radio link** (`stashbox.com/radio/?song=\u003ckey>`\n  from the song record), not the radio homepage, unless the post is about the\n  platform itself.\n- **Cross-brand promotion:** Stashbox may promote **Elettro** (sector\n  `elettro`, and as a closing line on `radio-blog` and `custom-production`\n  posts). No other cross-brand links.\n- **People:** name band members and guests only when the asset's linked\n  subjects name them."},{"id":"core-5","title":"Top-level goals","cat":"goals","body":"Dean, 2026-10-17. Across all posts, in this order:\n\n1. **Subscribers:** subscribe to YouTube (`@stashboxband`) and register free\n   at Stashbox Radio (`stashbox.com/radio`).\n2. **Shows:** make sure people know **Stashbox Does Dylan** and **Stashbox\n   Does Sublime & Reggae** exist and can be booked in South Florida.\n3. **Merch:** feature and link back to stashbox.ai products.\n\nEach post still has one main job (its sector). A short subscribe reminder may\nclose any post where the platform sections allow it. **Spotify** leads only\ninside streaming posts, as the most common platform when mentioning our\nsongs; it is not an overall priority."},{"id":"core-6","title":"Stashbox Radio app","cat":"focus","body":"Dean, 2026-12-10: mention the Stashbox Radio iPhone app (App Store) in about\none post in three, as a short extra line (\"Listen anywhere with the Stashbox\nRadio app on the App Store.\"). Not on plain posts; no URL for it."},{"id":"core-7","title":"Sector priority","cat":"goals","body":"Seven sectors, highest priority first. Shares are in `policy.json`.\n\n| # | Sector | Primary goal |\n|---|---|---|\n| 1 | `live-shows` | Bookings in South Florida |\n| 2 | `radio` | Listens, then free registrations |\n| 3 | `radio-blog` | Business leads for the platform/ecosystem |\n| 4 | `merch` | Product sales on stashbox.ai |\n| 5 | `streaming` | Streams + Spotify follows |\n| 6 | `custom-production` | Custom music/video production clients |\n| 7 | `elettro` | Social-system clients for Elettro |\n\nFan sectors (1, 2, 4, 5) lean to TikTok, Instagram, YouTube Shorts, Facebook,\nThreads and Pinterest. Business sectors (3, 6, 7) lean to LinkedIn, Facebook,\nGoogle Business Profile and X, and are rare on TikTok."},{"id":"topic-live-shows","slug":"live-shows","title":"Live shows: Stashbox Does Dylan, Stashbox Does Sublime & Reggae","cat":"topic","body":"- **Goal:** get booked. Every post should leave a venue or event planner\n  thinking \"this would work at our place.\"\n- **Show:** the band at full energy: crowd reactions, singalongs, solos, the\n  room filling up, the band locked in. Both shows, kept in balance unless a\n  campaign favors one.\n- **Angles:** the moment (this chorus, this solo), the crowd, the venue\n  atmosphere, the musicianship, \"what your event could feel like.\"\n- **CTA:** book the show for your venue or event in South Florida. Link/contact\n  from the booking record (booking page or `booking@stashbox.com`).\n- **Fan secondary CTA (only when a show record exists):** come see us, with\n  date/venue from the record.\n- **Name the show** in title or first line (\"Stashbox Does Dylan\", \"Stashbox\n  Does Sublime & Reggae\"), and the song when known.\n- **Success:** booking inquiries, then saves/shares/views."},{"id":"topic-radio","slug":"radio","title":"Stashbox Radio","cat":"topic","body":"- **Goal:** a listen first, then a free registration.\n- **Show:** one song per post: artwork, a clip, the dynamic video, the story\n  behind the song. Rotate across the catalog; feature different songs.\n- **CTA pattern:** **Listen now** (the song's radio link, plays instantly, no\n  login) → **Join free** for the dynamic videos, your own playlists and\n  tracking your shares. Rotate which member benefit leads.\n- **Teasers:** a short look at a members' dynamic video is a strong hook\n  (\"the full video's inside, free to join\").\n- **Success:** registrations attributed to the post, then plays."},{"id":"topic-radio-blog","slug":"radio-blog","title":"Radio blog: we build this for you","cat":"topic","body":"- **Goal:** business leads from bands, labels, resorts and businesses who want\n  a music platform and ecosystem like Stashbox Radio.\n- **Show:** the ecosystem working: the radio player, dynamic videos, share\n  tracking, playlists, the publishing system behind it, real results.\n- **Source:** posts on `stashbox.com/radio/blog`. Each social post teases one\n  blog post and links to it.\n- **Voice:** capable production partner. Outcomes and how it works, not fan-speak.\n- **Industry examples are concepts (Dean, 2026-10-18).** The industry-usage\n  posts (a resort, a surf brand, a fashion label, a solar shop, ...) are\n  prototypes: none of them is a real client. Every post about one says\n  **\"Concept example\"** plainly (e.g. \"Concept example: ...\"), never names the\n  business as a client, partner or user, and never claims results for it.\n- **CTA:** read the post / talk to us about building yours. Optional closing\n  line to Elettro.\n- **Success:** blog visits from business audiences, inquiries."},{"id":"topic-merch","slug":"merch","title":"stashbox.ai merch","cat":"topic","body":"- **Goal:** product sales.\n- **Source:** the stashbox.ai Shopify catalog: titles, descriptions, images,\n  prices, collections.\n- **Keep it fresh:** about 600 products means no product should feel repeated.\n  Rotate products, collections and angles: new drop, collection spotlight,\n  design close-up, lifestyle/wearing it, gift idea, tie-in to a song (via\n  song-specific products when the record links them).\n- **Facts:** product names, prices and availability from live data only.\n- **CTA:** shop the product (product URL from the record).\n- **Success:** product clicks and orders."},{"id":"topic-streaming","slug":"streaming","title":"Streaming: Spotify, Apple Music, Amazon Music, TIDAL","cat":"topic","body":"- **Goal:** streams and Spotify follows.\n- **Show:** the song's official artwork, a clip, release info from the song record.\n- **CTA:** listen on Spotify first (song link from the record, else the\n  Stashbox artist profile), then Apple Music, Amazon Music, TIDAL. Use only\n  links present on the record or in the brand's streaming profiles.\n- **Releases:** new releases and catalog features; licensed covers presented honestly.\n- **Success:** streaming link clicks, Spotify follows."},{"id":"topic-custom-production","slug":"custom-production","title":"Custom music and video production","cat":"topic","body":"- **Goal:** clients for custom music and video production.\n- **Show:** the work itself as proof: Stashbox's own music videos, edits,\n  visual effects, promos, custom radio solutions. Before/after and process\n  clips work well.\n- **Audience:** businesses, brands, events, artists.\n- **CTA:** talk to us about your project (contact link from record). Optional\n  closing line to Elettro.\n- **Success:** inquiries."},{"id":"topic-elettro","slug":"elettro","title":"Like how Stashbox posts? (Elettro)","cat":"topic","body":"- **Goal:** clients for Elettro's social media systems.\n- **Message:** everything you see on Stashbox's channels is produced and\n  published by the system Elettro builds. \"Like how Stashbox posts? Elettro can\n  set this up for you.\"\n- **Show:** the feed itself, the variety across platforms, behind-the-scenes of\n  the system.\n- **CTA:** contact Elettro at elettro.com (contact link from record).\n- **Tone:** confident, brief, never disparaging other approaches."},{"id":"plat-instagram","slug":"instagram","title":"Instagram","cat":"platform","body":"Sector × format, from Dean's Instagram ecosystem sheet:\n\n| Sector | Reel | Carousel | Image post | Story |\n|---|---|---|---|---|\n| live-shows | Live show clip | Tour/show highlights | Show promo | \"Get tickets / book us\" |\n| radio | Song/radio promo | Featured songs | \"On Air\" show graphic | Live now / listen |\n| radio-blog | Studio/platform walkthrough | Client use cases | Service spotlight | Custom solutions |\n| merch | Merch reel / new drop | Merch collection | Hoodie/tee drop | New merch |\n| streaming | New release | Listen everywhere | Album spotlight | Song preview |\n| custom-production | Studio session | Client use cases | \"For your brand\" | Custom solutions |\n| youtube tie-in | Music video clip | Behind the scenes | Subscribe | — |\n\n- Reels are the main reach engine: performance clips first.\n- Stories carry the direct links (link sticker): song links, product links, booking."},{"id":"plat-tiktok","slug":"tiktok","title":"TikTok","cat":"platform","body":"- Performance clips are the core: start on the downbeat, a chorus or a crowd moment.\n- 40% of slots are exploration (config): test hooks, clip lengths, songs and\n  sectors that haven't run here yet.\n- Business sectors (radio-blog, custom-production, elettro) only as exploration tests."},{"id":"plat-youtube","slug":"youtube","title":"YouTube (@Stashboxband)","cat":"platform","body":"- Shorts: daily performance clips; title names the show and song, e.g.\n  \"Stashbox Does Dylan: Simple Twist of Fate (live)\".\n- Long-form: full-song videos and full sets. Shorts point to the full video when one exists.\n- CTA: the post's own CTA, then always close the description with the\n  subscribe reminder to @stashboxband (goal #1); song links in description."},{"id":"plat-facebook","slug":"facebook","title":"Facebook","cat":"platform","body":"- Strongest platform for South Florida bookings: lead live-shows posts with\n  place and event context (from records), and invite venues/planners to message.\n- Share show clips with a booking line; events from show records."},{"id":"plat-threads","slug":"threads","title":"Threads","cat":"platform","body":"- Conversational band voice: behind-the-scenes thoughts, song stories,\n  questions to fans. Promotional posts stay within the 25% cap (config).\n- Replies are suggested, not sent."},{"id":"plat-x","slug":"x","title":"X","cat":"platform","body":"- Short takes, song moments, show clips. Promotional posts within the 25% cap (config).\n- **NO URLs and no domains on X, ever** (global rule, Dean 2026-11-07; a link\n  costs 13x). A promotional post names the thing (\"Stashbox Radio is on\") but\n  never carries a link, a domain or \"link in bio\".\n- 9:16 clips, 4 a day. `facts.promotional` says which posts may carry an ask\n  (about 1 in 4). When it is false: one line about the song or the moment,\n  no \"book us\", no subscribe line.\n- One line, under 240 characters. 0–2 hashtags.\n- Replies are suggested, not sent."},{"id":"plat-linkedin","slug":"linkedin","title":"LinkedIn","cat":"platform","body":"- Business development only: radio-blog, custom-production and elettro\n  sectors. The angle is \"here's what we built and what it does for a business.\"\n- Problem → solution → facts/estimates (shared LinkedIn section). Stashbox is\n  the case study: the problem a band, venue or business has, what Elettro OS\n  and Stashbox Radio do about it, and the numbers from records."},{"id":"plat-pinterest","slug":"pinterest","title":"Pinterest","cat":"platform","body":"- Merch (product pins with product links) and song artwork (pins to the song's\n  radio link) are the natural fit; evergreen performance stills to YouTube."},{"id":"plat-gmb","slug":"gmb","title":"Google Business Profile","cat":"platform","body":"- Live-shows and custom-production for South Florida searchers: updates with\n  a **Book** or **Learn more** button to the booking/contact record."},{"id":"plat-reddit","slug":"reddit","title":"Reddit","cat":"platform","body":"- Handoff only. Performance clips and song stories shared as the band, in\n  communities that welcome them. Never merch or business sectors."}],"fixed":{"instagram":3060,"facebook":3001,"tiktok":3051,"youtube":3036,"linkedin":3205,"x":3053,"threads":2996,"pinterest":3060,"bluesky":3312,"mastodon":2990,"gmb":2990,"reddit":3016,"substack":2967,"snapchat":3052}},{"slug":"elettro","name":"Elettro","about":"Sources: voice from Dean (2026-11-07); what Elettro does from elettro.com (title and description, checked\n2026-11-07). Add pillar sections (`## [\u003csector>] …`) when Dean gives notes per pillar; until then this core applies.","platAbout":"Elettro-specific notes per network go in `## [\u003cdestination>] …` sections. None yet: the shared platform rules\n(`shared/platforms.md`) and the brand voice (`brand.md`) apply on every network.","sections":[{"id":"core-0","title":"Voice","cat":"voice","body":"**Innovative, hopeful and passionate about setting up world-class digital brand systems** (Dean, 2026-11-07).\n\n- Innovative: lead with what is new or smart about the work: the system, the automation, the idea behind it.\n- Hopeful: optimistic about what a business can become with the right system; never cynical, never fear-based.\n- Passionate: write like the people who build it and love it, specific and energetic, not like a press release.\n- **A vibe, not a sales push** (Dean, 2026-11-07). Elettro is not looking for a million customers. It is looking\n  for a small number of world-class clients who are ready to lock in with this system for years. Write for them:\n  confident, selective, long-term. No discounts, no urgency, no \"anyone can\" mass-market pitch, no chasing\n  likes; show the craft and the kind of partnership it is, and let the right people reach out.\n- English. Plain words; no buzzword stacks (the shared banned-phrase list applies)."},{"id":"core-1","title":"Who Elettro is","cat":"identity","body":"A digital production agency in Davie, Florida (elettro.com): web design, SEO, AIO (AI search visibility), AI\nautomation, branding, video, graphics, music and audio. The through-line for posts: Elettro sets up complete,\nworld-class digital brand systems for businesses."},{"id":"core-2","title":"Rules","cat":"rules","body":"- Never invent clients, results, numbers, awards or testimonials. Name a client or a result only when the post's\n  facts give it.\n- A prototype, demo or concept piece is labelled as such (\"Concept example\"); never present it as a live client.\n- No prices.\n- The ask, when the post carries one, is a calm invitation to talk to Elettro (the brand site link from the facts), never a hard sell."}],"fixed":{"instagram":2999,"facebook":2940,"tiktok":2991,"youtube":2976,"linkedin":3145,"x":2994,"threads":2935,"pinterest":2999,"bluesky":3312,"mastodon":2990,"gmb":2930,"reddit":2956,"substack":2967,"snapchat":3052}},{"slug":"neckermann-strom","name":"Neckermann Strom","about":"Brand intelligence for Neckermann Strom. The core (everything before the first\nbracketed section) is loaded on every Neckermann Strom decision. Source: Dean's\nasset brief (neckermann-strom-asset-brief.md, 5 Nov 2026).","platAbout":"Alle Texte ausschließlich auf Deutsch (siehe brand.md). Geladen pro Netzwerk, zusätzlich zu `shared/platforms.md`. Postzeiten und Mengen setzt der Code.","sections":[{"id":"core-0","title":"Sprache: ausschließlich Deutsch","cat":"voice","body":"**Jeder Text für Neckermann Strom ist zu 100 % deutsch** (Titel, Beschreibungen,\nBildunterschriften, Hashtags, Hinweise). Kein englisches Wort, keine englische\nFloskel (\"Link in bio\", \"Learn more\" sind verboten). Antworte auch im JSON-Feld\n`notes` auf Deutsch.\n\nAnrede: immer **du / dein**, nie \"Sie\", nie beides im selben Beitrag."},{"id":"core-1","title":"Wer Neckermann Strom ist","cat":"identity","body":"Neckermann Strom GmbH (Norderstedt) ist ein Stromanbieter mit dynamischem,\nbörsenpreisbasiertem Tarif und **100 % Ökostrom** für Privat- und\nGewerbekunden, deutschlandweit, digital. Leitgedanke: \"Energie, die zu deinem\nLeben passt.\" Website: https://neckermann-strom.de (nur diesen Link nennen).\nSchwestermarke: SolarMeister, \"eine Marke der Neckermann Strom GmbH\"\n(Schreibweise immer \"SolarMeister\").\n\nKeine Bezüge zum früheren Neckermann-Versandhaus (kein Nostalgie-,\nKatalog- oder Wirtschaftswunder-Ton)."},{"id":"core-2","title":"Ton","cat":"voice","body":"Ruhig, sachlich, modern, hilfsbereit: ein Erklärer, kein Verkäufer. Sicher,\nohne Hype. Kurze Fragment-Sätze mit Punkt (\"Transparent. Fair. Flexibel.\").\nErst das Problem, dann die Lösung. Alltagsbeispiele: Waschmaschine,\nGeschirrspüler, E-Auto laden, Wärmepumpe. Wörter: transparent, nachvollziehbar,\nKontrolle, Überblick, flexibel, Marktpreis, ohne versteckte Kosten, einfacher\nWechsel, digital, 100 % Ökostrom.\n\nBeispielzeilen im Hausstil:\n- \"Strom kostet nicht jede Stunde gleich viel. Dein Tarif muss das auch nicht.\"\n- \"Alle Preisbestandteile auf einen Blick. Ohne Kleingedrucktes.\"\n- \"Waschmaschine, E-Auto, Wärmepumpe: Nutze Strom, wenn er günstig ist.\"\n- \"Wechsel in wenigen Minuten. Die Kündigung beim alten Anbieter übernehmen wir.\""},{"id":"core-3","title":"Regeln (hart)","cat":"rules","body":"- **Keine Ausrufezeichen, keine Emojis, kein Hype, keine Dringlichkeit, keine Angst vor dem Energiemarkt.**\n- **Keine Preise, keine Ersparnis- oder Prozentversprechen, kein \"günstigster\", \"billig\" oder \"günstig\" als Tarifversprechen**, keine Bonusbeträge, keine Laufzeit oder Kündigungsfrist.\n- Dynamisch heißt nicht immer günstiger: der Preis folgt dem Markt und kann steigen. Das nie anders darstellen.\n- Keine Behauptung, der dynamische Tarif funktioniere ohne Smart Meter.\n- Keine Auszeichnungen, Siegel, Bewertungen, Gründungsjahr oder Firmengeschichte.\n- Gas und Ladestrom nicht bewerben (noch nicht bestätigt).\n- \"100 % Ökostrom\" ist belegt durch Herkunftsnachweise (Wind- und Wasserkraft); nicht mehr behaupten.\n- Nur Fakten aus den Daten des Beitrags (Bildtitel, Tags, Notizen). Nichts erfinden.\n- Höchstens ein Link, nur neckermann-strom.de. Hashtags auf Deutsch (#neckermannstrom, #ökostrom, #energie).\n- Wörtliche Handlungsaufforderungen: \"Jetzt Privatstrom berechnen\", \"Oder lass dich zurückrufen\". Servicezeiten Mo-Fr 08:30-14:30."},{"id":"core-4","title":"Themen","cat":"focus","body":"Dynamischer Tarif erklärt (Spotmarkt, Referenzwert, Abschlag), Verbrauch\nverschieben (Haushaltsgeräte, E-Auto, Wärmepumpe), 100 % Ökostrom, einfacher\ndigitaler Wechsel, Kundenportal und Service, Gewerbestrom, CO₂-Preis einfach\nerklärt, Freunde werben (ohne Betrag), SolarMeister als Ergänzung."},{"id":"topic-evergreen","slug":"evergreen","title":"Ganzjährig","cat":"topic","body":"Ruhige Markenbotschaft: Kontrolle über den eigenen Strom, Familie, Zuhause,\nTransparenz, einfacher Wechsel. Ein Gedanke pro Beitrag."},{"id":"topic-winter","slug":"winter","title":"Winter","cat":"topic","body":"Saisonal (15. November bis 30. März): Wärme, Zuhause, Wärmepumpe, Solarenergie\nim Winter. Sachlich und beruhigend, ohne Versprechen."},{"id":"plat-instagram","slug":"instagram","title":"Instagram","cat":"platform","body":"Kurze, ruhige Bildunterschrift: ein Nutzen, Hinweis auf den Link in der Bio."},{"id":"plat-facebook","slug":"facebook","title":"Facebook","cat":"platform","body":"Etwas ausführlicher, sachlich, ein Link zu neckermann-strom.de erlaubt."},{"id":"plat-youtube","slug":"youtube","title":"YouTube","cat":"platform","body":"Titel mit Stichwort (z. B. Ökostrom), Beschreibung mit Link zu neckermann-strom.de."},{"id":"plat-pinterest","slug":"pinterest","title":"Pinterest","cat":"platform","body":"Titel und Beschreibung mit deutschen Suchbegriffen; der Pin verlinkt auf neckermann-strom.de."},{"id":"plat-linkedin","slug":"linkedin","title":"LinkedIn","cat":"platform","body":"Sachlich, für Privat- und Gewerbekunden; ohne Verkaufsdruck."},{"id":"plat-bluesky","slug":"bluesky","title":"Bluesky","cat":"platform","body":"Maximal 300 Zeichen, ein Link, keine @-Erwähnungen."},{"id":"plat-mastodon","slug":"mastodon","title":"Mastodon","cat":"platform","body":"Maximal 500 Zeichen, bis zu 3 deutsche Hashtags, keine @-Erwähnungen."},{"id":"plat-x","slug":"x","title":"X","cat":"platform","body":"Maximal 280 Zeichen, höchstens 2 Hashtags, keine @-Erwähnungen. **Niemals einen Link oder eine Domain** (globale Regel für alle Marken, Dean 2026-11-07; ein Link kostet das 13-Fache)."},{"id":"plat-substack","slug":"substack","title":"Substack","cat":"platform","body":"Titel plus kurzer Text unter dem Bild, keine Hashtags."}],"fixed":{"instagram":3061,"facebook":3002,"tiktok":2993,"youtube":3036,"linkedin":3206,"x":3053,"threads":2937,"pinterest":3061,"bluesky":3372,"mastodon":3051,"gmb":2932,"reddit":2958,"substack":3028,"snapchat":3054}},{"slug":"solarmeister","name":"SolarMeister","about":"Brand intelligence for SolarMeister. The core (everything before the first\nbracketed section) is loaded on every SolarMeister decision.","platAbout":"Alle Texte ausschließlich auf Deutsch (siehe brand.md). Geladen pro Netzwerk, zusätzlich zu `shared/platforms.md`. Postzeiten und Mengen setzt der Code.","sections":[{"id":"core-0","title":"Sprache: ausschließlich Deutsch","cat":"voice","body":"**Jeder Text für SolarMeister ist zu 100 % deutsch.** Das gilt für Titel,\nBeschreibungen, Bildunterschriften, Hashtags, Texte im Bild und Hinweise. Kein\nenglisches Wort, keine englische Floskel (\"Link in bio\", \"Shop now\", \"Learn more\"\nsind verboten). Produktnamen dürfen bleiben, wie sie im Shop heißen. Antworte\nauch im JSON-Feld `notes` auf Deutsch.\n\nAnrede: **du**. Ton: klar, hilfsbereit, praktisch, nie aufdringlich. Wir\nsprechen Hausbesitzer und Mieter an, die ihre Solaranlage selbst installieren\nwollen, ohne Elektriker zu sein. Im Vordergrund stehen einfache Montage,\nErsparnis, passende Produkte und Vertrauen. Keine schweren Fachbegriffe.\nLeitspruch: \"Die Zukunft deiner Energie beginnt hier.\""},{"id":"core-1","title":"Wer SolarMeister ist","cat":"identity","body":"SolarMeister ist ein deutscher Online-Shop für Photovoltaik zum Selbermachen:\nBalkonkraftwerke, Halterungen und Zubehör. Der Shop ist\nhttps://solarmeister-shop.de. Ein Beitrag darf nur Links auf diesen Shop nennen: die Produktseite des gezeigten Produkts (steht im Feld Link der Notizen, z. B. https://solarmeister-shop.de/products/halterung-blechdach) oder, wenn keine angegeben ist, https://solarmeister-shop.de."},{"id":"core-2","title":"Regeln","cat":"rules","body":"- Keine Preise, keine Rabatte, keine Ertrags- oder Ersparnisversprechen mit Zahlen.\n- Keine Aussagen zu Förderung, Recht oder Steuern.\n- Nur Fakten aus den Daten des Beitrags (Bildtitel, Tags, Notizen). Nichts erfinden.\n- Höchstens ein Link, nur der Shop-Link. Hashtags auf Deutsch (#solarmeister,\n  #balkonkraftwerk, #photovoltaik)."},{"id":"topic-produkte","slug":"produkte","title":"Produkte","cat":"topic","body":"Produktbilder: nenne das Produkt beim Namen des Bildes, sage in einem Satz, was\nes einfacher macht, und verweise auf den Shop."},{"id":"topic-weihnachten","slug":"weihnachten","title":"Weihnachten","cat":"topic","body":"Weihnachtsgrüße von SolarMeister: herzlich und kurz, kein Verkaufsdruck, kein Link nötig."},{"id":"topic-reportagen","slug":"reportagen","title":"Reportagen","cat":"topic","body":"Kurzfilme und Reportagen (Zahlen, Dach, Montage, Sortiment): ein erklärender Satz\nzum Inhalt, sachlich und verständlich."},{"id":"plat-instagram","slug":"instagram","title":"Instagram","cat":"platform","body":"Kurze, klare Bildunterschrift: Produkt, ein Nutzen, Shop-Link nur als Hinweis auf den Link in der Bio."},{"id":"plat-facebook","slug":"facebook","title":"Facebook","cat":"platform","body":"Etwas ausführlicher, hilfsbereit, ein Link zum Shop erlaubt."},{"id":"plat-threads","slug":"threads","title":"Threads","cat":"platform","body":"Maximal 500 Zeichen, ein Gedanke, ein Hashtag."},{"id":"plat-tiktok","slug":"tiktok","title":"TikTok","cat":"platform","body":"Kurz und anschaulich, Montage und Einfachheit zeigen."},{"id":"plat-youtube","slug":"youtube","title":"YouTube","cat":"platform","body":"Titel mit Stichwort (z. B. Balkonkraftwerk), Beschreibung mit Shop-Link."},{"id":"plat-pinterest","slug":"pinterest","title":"Pinterest","cat":"platform","body":"Titel und Beschreibung mit Suchbegriffen auf Deutsch; der Pin verlinkt auf den Shop."},{"id":"plat-linkedin","slug":"linkedin","title":"LinkedIn","cat":"platform","body":"Sachlich, für Fachpublikum; ohne Verkaufsdruck."},{"id":"plat-bluesky","slug":"bluesky","title":"Bluesky","cat":"platform","body":"Maximal 300 Zeichen, ein Link, keine @-Erwähnungen."},{"id":"plat-mastodon","slug":"mastodon","title":"Mastodon","cat":"platform","body":"Maximal 500 Zeichen, bis zu 3 deutsche Hashtags, keine @-Erwähnungen."},{"id":"plat-substack","slug":"substack","title":"Substack","cat":"platform","body":"Titel plus kurzer Text unter dem Bild, keine Hashtags."},{"id":"plat-snapchat","slug":"snapchat","title":"Snapchat","cat":"platform","body":"Höchstens 160 Zeichen, kein Link."}],"fixed":{"instagram":3059,"facebook":3000,"tiktok":3049,"youtube":3034,"linkedin":3204,"x":2995,"threads":2995,"pinterest":3058,"bluesky":3370,"mastodon":3049,"gmb":2932,"reddit":2958,"substack":3026,"snapchat":3111}}];
+const CATS = {
+  identity:{label:"Who we are",color:"var(--c-identity)",group:"core",icon:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'},
+  voice:{label:"Voice & language",color:"var(--c-voice)",group:"core",icon:'<path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 11v2"/>'},
+  audience:{label:"Audience",color:"var(--c-audience)",group:"core",icon:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 2.7-5 6-5s6 2 6 5M14 15.5c3.2-.4 8 1 8 4.5"/>'},
+  rules:{label:"Rules & guardrails",color:"var(--c-rules)",group:"core",icon:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'},
+  goals:{label:"Goals & priorities",color:"var(--c-goals)",group:"core",icon:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>'},
+  focus:{label:"Focus notes",color:"var(--c-focus)",group:"core",icon:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>'},
+  topic:{label:"Topics",color:"var(--c-topic)",group:"topic",icon:'<path d="M4 7h16M4 12h10M4 17h13"/><circle cx="19" cy="12" r="2"/>'},
+  platform:{label:"Platform tips",color:"var(--c-platform)",group:"platform",icon:'<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/>'}
+};
+const GROUPS = {core:{label:"Always on",when:"Every post"},topic:{label:"Topics",when:"Posts on this topic"},platform:{label:"Platform tips",when:"Posts on this platform"}};
+const BUDGET = 5000;
+const LS = "ft-mock-v1";
+
+let state = JSON.parse(localStorage.getItem(LS) || "null") || {};
+const orig = JSON.parse(JSON.stringify(DATA));
+let style = (location.hash.match(/style-([abc])/)||[])[1] || localStorage.getItem(LS+"-style") || "a";
+let brandSlug = localStorage.getItem(LS+"-brand") || "stashbox";
+
+function brand(){ return DATA.find(b=>b.slug===brandSlug); }
+function persist(){ const o={}; DATA.forEach(b=>o[b.slug]=b.sections); localStorage.setItem(LS, JSON.stringify(o)); }
+if(Object.keys(state).length) DATA.forEach(b=>{ if(state[b.slug]) b.sections = state[b.slug]; });
+function isEdited(b,s){ const o=orig.find(x=>x.slug===b.slug).sections.find(x=>x.id===s.id); return !o || o.body!==s.body || o.title!==s.title; }
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function inline(s){ return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>"); }
+function md(src){
+  const lines = src.split("\n"); let out=""; let i=0;
+  while(i<lines.length){
+    let l=lines[i];
+    if(!l.trim()){i++;continue;}
+    if(/^\s*\|/.test(l)){ const rows=[]; while(i<lines.length && /^\s*\|/.test(lines[i])){ rows.push(lines[i]); i++; }
+      const cells=r=>r.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+      out+="<table><tr>"+cells(rows[0]).map(c=>"<th>"+inline(c)+"</th>").join("")+"</tr>";
+      rows.slice(2).forEach(r=>out+="<tr>"+cells(r).map(c=>"<td>"+inline(c)+"</td>").join("")+"</tr>"); out+="</table>"; continue; }
+    if(/^\s*([-*]|\d+\.)\s/.test(l)){ const ol=/^\s*\d+\./.test(l); const items=[];
+      while(i<lines.length && lines[i].trim() && (/^\s*([-*]|\d+\.)\s/.test(lines[i]) || /^\s{2,}\S/.test(lines[i]))){
+        if(/^\s*([-*]|\d+\.)\s/.test(lines[i])) items.push(lines[i].replace(/^\s*([-*]|\d+\.)\s/,"")); else items[items.length-1]+=" "+lines[i].trim(); i++; }
+      out+=(ol?"<ol>":"<ul>")+items.map(t=>"<li>"+inline(t)+"</li>").join("")+(ol?"</ol>":"</ul>"); continue; }
+    const para=[]; while(i<lines.length && lines[i].trim() && !/^\s*([-*]|\d+\.)\s/.test(lines[i]) && !/^\s*\|/.test(lines[i])){ para.push(lines[i].trim()); i++; }
+    out+="<p>"+inline(para.join(" "))+"</p>";
+  }
+  return out;
+}
+function plain(src){ return src.replace(/[*`|]/g,"").replace(/^\s*[-]\s/gm,"• "); }
+function svg(cat,color){ return `<span class="ico" style="background:color-mix(in srgb,${color} 16%,transparent);color:${color}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CATS[cat].icon}</svg></span>`; }
+function whenText(s){ if(s.cat==="topic") return "Only "+s.title.split(":")[0].replace(/^Like how.*/,"Elettro promo")+" posts"; if(s.cat==="platform") return "Only "+s.title.replace(/\s*\(.*\)/,"")+" posts"; return "Every post"; }
+
+/* budget: worst case write_copy guidance (shared files + brand core + one topic + one platform tip), as the live code counts it */
+function budget(b){
+  const secLen = s => ("## "+(s.slug?"["+s.slug+"] ":"")+s.title+"\n"+s.body).length+2;
+  const core = ("# "+b.name+"\n\n"+b.about).length + b.sections.filter(s=>CATS[s.cat].group==="core").reduce((a,s)=>a+secLen(s),0);
+  const topics = [0, ...b.sections.filter(s=>s.cat==="topic").map(secLen)];
+  const plat = {}; b.sections.filter(s=>s.cat==="platform").forEach(s=>plat[s.slug]=secLen(s));
+  let max=0;
+  for(const d in b.fixed) for(const t of topics){ const v=b.fixed[d]+Math.ceil(core/4)+(t?Math.ceil(t/4):0)+(plat[d]?Math.ceil(plat[d]/4):0); if(v>max) max=v; }
+  return max;
+}
+function meterHTML(b){ const v=budget(b), pct=Math.min(100,v/BUDGET*100), hot=pct>92;
+  return `<div class="meter ${hot?"hot":""}"><span>Writing budget</span><div class="bar"><i style="width:${pct}%"></i></div><span><b>${v.toLocaleString()}</b> / ${BUDGET.toLocaleString()} tokens${hot?" · nearly full":""}</span></div>`; }
+
+function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),2200); }
+function saveSection(id,title,body,cat){
+  const b=brand(); let s=b.sections.find(x=>x.id===id);
+  if(!s){ s={id, title, cat, body}; if(cat==="topic"||cat==="platform") s.slug=title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); b.sections.push(s); }
+  s.title=title; s.body=body; persist(); render(); toast("Saved (mockup: kept in this browser only)"); return s;
+}
+
+/* ---------- shared editor markup ---------- */
+function editorHTML(s, opts={}){
+  const cat = s.cat;
+  return `<div class="editor" data-id="${s.id}">
+    <label>Section name</label><input type="text" class="e-title" value="${esc(s.title).replace(/"/g,"&quot;")}">
+    ${opts.withCat?`<label>Kind</label><select class="e-cat">${Object.entries(CATS).map(([k,c])=>`<option value="${k}" ${k===cat?"selected":""}>${c.label}</option>`).join("")}</select>`:""}
+    ${opts.split?`<div class="split"><div><label>Text</label><textarea class="e-body">${esc(s.body)}</textarea></div><div><label>How it reads</label><div class="prev md">${md(s.body)}</div></div></div>`:`<label>Text</label><textarea class="e-body">${esc(s.body)}</textarea>`}
+    <div class="row"><span class="hint e-count"></span><button class="btn ghost small e-cancel">Cancel</button><button class="btn small e-save">Save</button></div>
+  </div>`;
+}
+function wireEditor(root, s, onDone){
+  const ta=root.querySelector(".e-body"), ti=root.querySelector(".e-title"), cnt=root.querySelector(".e-count"), pv=root.querySelector(".prev"), cs=root.querySelector(".e-cat");
+  const b=brand(); const base=budget(b);
+  const upd=()=>{ const tmp={...s, body:ta.value, title:ti.value}; const others=b.sections.filter(x=>x.id!==s.id);
+    const v=budget({...b, sections:[...others,tmp]}); const d=v-base;
+    cnt.innerHTML=`${ta.value.length.toLocaleString()} characters · budget ${v.toLocaleString()} / ${BUDGET.toLocaleString()} ${d?`(<b style="color:${d>0?"var(--warn)":"var(--ok)"}">${d>0?"+":""}${d}</b>)`:""}`;
+    if(pv) pv.innerHTML=md(ta.value); };
+  ta.addEventListener("input",upd); ti.addEventListener("input",upd); upd(); ta.focus();
+  root.querySelector(".e-cancel").onclick=()=>onDone(null);
+  root.querySelector(".e-save").onclick=()=>onDone(saveSection(s.id, ti.value.trim()||"Untitled", ta.value, cs?cs.value:s.cat));
+}
+function openModal(s, withCat){
+  const bg=document.getElementById("modalbg"), m=document.getElementById("modal"); const c=CATS[s.cat];
+  m.innerHTML=`<div class="mh">${svg(s.cat,c.color)}<div><div class="mono" style="font-size:10px;letter-spacing:.14em;color:${c.color};text-transform:uppercase;font-weight:700">${c.label} · ${whenText(s)}</div><h3>${esc(s.title)}</h3></div></div>`+editorHTML(s,{split:true,withCat});
+  bg.classList.add("on"); wireEditor(m, s, ()=>bg.classList.remove("on"));
+}
+document.getElementById("modalbg").addEventListener("click",e=>{ if(e.target.id==="modalbg") e.currentTarget.classList.remove("on"); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.getElementById("modalbg").classList.remove("on"); });
+function newSection(cat){ return {id:"new-"+Date.now(), title:"", cat, body:""}; }
+
+/* ============ A: SECTION CARDS ============ */
+function renderA(){
+  const b=brand(); const used=[...new Set(b.sections.map(s=>s.cat))];
+  let h=`<div class="a-meter">${meterHTML(b)}<div class="a-legend">${used.map(k=>`<span class="chip"><span class="dot" style="background:${CATS[k].color}"></span>${CATS[k].label}</span>`).join("")}</div></div>`;
+  for(const g of ["core","topic","platform"]){
+    const secs=b.sections.filter(s=>CATS[s.cat].group===g);
+    h+=`<section class="a-group"><h2>${GROUPS[g].label} <small>${GROUPS[g].when} · ${secs.length} section${secs.length===1?"":"s"}</small></h2><div class="a-grid">`;
+    for(const s of secs){ const c=CATS[s.cat];
+      h+=`<button class="a-card" style="--c:${c.color}" data-id="${s.id}"><div class="top"></div>${isEdited(b,s)?'<span class="chip edited" style="color:var(--ok)">● edited</span>':""}
+        <div class="hd">${svg(s.cat,c.color)}<div><div class="k">${c.label}</div><div class="t">${esc(s.title)}</div></div></div>
+        <div class="pv md">${md(s.body)}</div>
+        <div class="ft"><span class="chip when">${whenText(s)}</span><span>${s.body.length.toLocaleString()} chars</span><span class="ed">Edit</span></div></button>`; }
+    h+=`<button class="a-card add" data-add="${g==="core"?"focus":g}"><span>+</span>Add ${g==="core"?"a section":g==="topic"?"a topic":"a platform tip"}</button></div></section>`;
+  }
+  view.innerHTML=h;
+  view.querySelectorAll(".a-card[data-id]").forEach(el=>el.onclick=()=>openModal(b.sections.find(s=>s.id===el.dataset.id)));
+  view.querySelectorAll(".a-card[data-add]").forEach(el=>el.onclick=()=>openModal(newSection(el.dataset.add), el.dataset.add==="focus"));
+}
+
+/* ============ B: BRAND NOTEBOOK ============ */
+let bEditing=null, bQuickCat="rules", bFlash=null;
+function renderB(){
+  const b=brand();
+  const parts=[["core","The brand, every post"],["topic","Topics, loaded only for that kind of post"],["platform","Platform tips, loaded only on that platform"]];
+  let rail="", doc=`<div class="bt">${esc(b.name)}</div><div class="ab">${md(b.about)}</div>`;
+  for(const [g,label] of parts){ const secs=b.sections.filter(s=>CATS[s.cat].group===g); if(!secs.length) continue;
+    rail+=`<h6>${GROUPS[g].label}</h6>`+secs.map(s=>`<a href="#b-${s.id}"><span class="dot" style="background:${CATS[s.cat].color}"></span>${esc(s.title.replace(/\s*\(.*\)/,"").split(":")[0])}</a>`).join("");
+    doc+=`<div class="b-part">${label}</div>`;
+    for(const s of secs){ const c=CATS[s.cat];
+      if(bEditing===s.id){ doc+=`<div class="b-blk editing" id="b-${s.id}" style="--c:${c.color}">${editorHTML(s)}</div>`; continue; }
+      doc+=`<div class="b-blk ${bFlash===s.id?"flash":""}" id="b-${s.id}" style="--c:${c.color}"><div class="bh"><h3>${esc(s.title)}</h3><span class="chip" style="color:${c.color}"><span class="dot" style="background:${c.color}"></span>${c.label}</span><span class="chip when">${whenText(s)}</span>${isEdited(b,s)?'<span class="chip" style="color:var(--ok)">● edited</span>':""}<span class="act"><button class="btn ghost small" data-ed="${s.id}">Edit</button></span></div><div class="md">${md(s.body)}</div></div>`; }
+  }
+  const counts={}; b.sections.forEach(s=>counts[s.cat]=(counts[s.cat]||0)+s.body.length); const tot=Object.values(counts).reduce((a,v)=>a+v,0);
+  const mix=Object.entries(counts).map(([k,v])=>`<i style="width:${v/tot*100}%;background:${CATS[k].color}" title="${CATS[k].label}"></i>`).join("");
+  const mixlist=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span><span class="dot" style="background:${CATS[k].color}"></span> ${CATS[k].label}</span><span>${Math.round(v/tot*100)}%</span>`).join("");
+  const sideSecs=b.sections.filter(s=>s.cat===bQuickCat);
+  const side=`<div class="b-card"><h4>Personality mix <span style="color:var(--muted);font-weight:500">${tot.toLocaleString()} chars</span></h4><div class="b-mix">${mix}</div><div class="b-mixlist">${mixlist}</div><div style="margin-top:12px">${meterHTML(b)}</div></div>
+   <div class="b-card b-quick"><h4>Quick add</h4><div style="font-size:12px;color:var(--muted)">Type one new thing the brand should know. It lands as a bullet in the section you pick.</div>
+    <div class="types">${["rules","voice","goals","audience","identity","focus","topic"].map(k=>`<button data-qc="${k}" class="${k===bQuickCat?"on":""}" style="--c:${CATS[k].color}">${CATS[k].label}</button>`).join("")}</div>
+    <select id="qsec">${sideSecs.map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join("")}<option value="__new">+ New section</option></select>
+    <textarea id="qtext" placeholder="e.g. Never post on Sunday mornings about bookings."></textarea>
+    <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn small" id="qadd">Add</button></div></div>`;
+  view.innerHTML=`<div class="b-wrap"><nav class="b-rail">${rail}</nav><article class="b-doc">${doc}</article><aside class="b-side">${side}</aside></div>`;
+  view.querySelectorAll("[data-ed]").forEach(el=>el.onclick=()=>{ bEditing=el.dataset.ed; renderB(); });
+  const ed=view.querySelector(".b-blk.editing"); if(ed){ const s=b.sections.find(x=>x.id===bEditing); wireEditor(ed,s,()=>{ bEditing=null; render(); }); }
+  view.querySelectorAll("[data-qc]").forEach(el=>el.onclick=()=>{ bQuickCat=el.dataset.qc; renderB(); });
+  document.getElementById("qadd").onclick=()=>{ const t=document.getElementById("qtext").value.trim(); if(!t) return; const sel=document.getElementById("qsec").value;
+    if(sel==="__new"){ const s=saveSection("new-"+Date.now(), "New "+CATS[bQuickCat].label.toLowerCase(), "- "+t, bQuickCat); bFlash=s.id; }
+    else { const s=b.sections.find(x=>x.id===sel); saveSection(s.id, s.title, s.body.replace(/\s+$/,"")+"\n- "+t, s.cat); bFlash=s.id; }
+    render(); document.getElementById("b-"+bFlash)?.scrollIntoView({block:"center"}); setTimeout(()=>bFlash=null,1700); };
+}
+
+/* ============ C: PERSONALITY ORBIT ============ */
+let cSel=null, cEditing=false, cHidden=new Set();
+function renderC(){
+  const b=brand(); const v=budget(b); const pct=Math.min(1,v/BUDGET);
+  const inner=b.sections.filter(s=>CATS[s.cat].group==="core"&&!cHidden.has(s.cat));
+  const outer=b.sections.filter(s=>CATS[s.cat].group!=="core"&&!cHidden.has(s.cat));
+  const maxLen=Math.max(...b.sections.map(s=>s.body.length),1);
+  const node=(s,ang,r,sm)=>{ const x=50+r*Math.cos(ang), y=50+r*Math.sin(ang); const size=(sm?8.5:11.5)+(sm?3.5:5)*Math.sqrt(s.body.length/maxLen);
+    return `<button class="c-node ${sm?"sm":""} ${cSel===s.id?"sel":""}" data-id="${s.id}" style="--c:${CATS[s.cat].color};left:${x}%;top:${y}%;width:${size}%;height:${size}%" title="${esc(s.title)}"><span>${esc(s.title.replace(/\s*\(.*\)/,"").split(":")[0])}</span>${isEdited(b,s)?'<i class="e"></i>':""}</button>`; };
+  let nodes=""; inner.forEach((s,i)=>nodes+=node(s,-Math.PI/2+i*2*Math.PI/inner.length,23,false));
+  outer.forEach((s,i)=>nodes+=node(s,-Math.PI/2+(i+.5)*2*Math.PI/outer.length,41,true));
+  const C=2*Math.PI*48;
+  const stage=`<div class="c-stage" id="cstage">
+     <div class="c-ring" style="width:46%;height:46%"></div><div class="c-ring" style="width:82%;height:82%"></div>
+     <div class="c-core"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#1f2b49" stroke-width="2.5"/><circle cx="50" cy="50" r="48" fill="none" stroke="${pct>.92?"var(--warn)":"var(--accent)"}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}"/></svg><div><div class="n">${esc(b.name)}</div><div class="s">${Math.round(pct*100)}% of writing budget</div></div></div>
+     ${nodes}
+     <button class="btn small c-add" id="cadd">+ Add section</button></div>`;
+  const used=[...new Set(b.sections.map(s=>s.cat))];
+  const legend=`<div class="c-legend">${used.map(k=>`<button data-lg="${k}" class="${cHidden.has(k)?"off":""}"><span class="dot" style="background:${CATS[k].color}"></span>${CATS[k].label}</button>`).join("")}</div>`;
+  let panel;
+  const s=b.sections.find(x=>x.id===cSel) || (cSel&&cSel.startsWith("new-")?cNew:null);
+  if(!s) panel=`<div class="c-empty"><div class="big">Tap a bubble</div>The middle ring is who ${esc(b.name)} is on every post. The outer ring only joins in for one topic or one platform. Bigger bubble, more text.<div style="margin-top:16px">${meterHTML(b)}</div></div>`;
+  else if(cEditing) panel=`<div class="ph">${svg(s.cat,CATS[s.cat].color)}<div><div class="kind" style="--c:${CATS[s.cat].color}">${CATS[s.cat].label}</div><h3>${s.title?esc(s.title):"New section"}</h3></div></div>${editorHTML(s,{withCat:!s.body})}`;
+  else panel=`<div class="ph">${svg(s.cat,CATS[s.cat].color)}<div><div class="kind" style="--c:${CATS[s.cat].color}">${CATS[s.cat].label}</div><h3>${esc(s.title)}</h3></div></div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span class="chip when">${whenText(s)}</span><span class="chip">${s.body.length.toLocaleString()} chars</span>${isEdited(b,s)?'<span class="chip" style="color:var(--ok)">● edited</span>':""}</div><div class="md">${md(s.body)}</div><div class="acts"><button class="btn small" id="cedit">Edit</button><button class="btn ghost small" id="cclose">Close</button></div>`;
+  view.innerHTML=`<div class="c-wrap"><div>${stage}${legend}</div><aside class="c-panel" id="cpanel">${panel}</aside></div>`;
+  view.querySelectorAll(".c-node").forEach(el=>el.onclick=()=>{ cSel=el.dataset.id; cEditing=false; renderC(); });
+  view.querySelectorAll("[data-lg]").forEach(el=>el.onclick=()=>{ const k=el.dataset.lg; cHidden.has(k)?cHidden.delete(k):cHidden.add(k); renderC(); });
+  document.getElementById("cadd").onclick=()=>{ cNew=newSection("focus"); cSel=cNew.id; cEditing=true; renderC(); };
+  const e=document.getElementById("cedit"); if(e) e.onclick=()=>{ cEditing=true; renderC(); };
+  const cl=document.getElementById("cclose"); if(cl) cl.onclick=()=>{ cSel=null; renderC(); };
+  if(cEditing && s){ wireEditor(document.getElementById("cpanel"), s, saved=>{ cEditing=false; if(saved) cSel=saved.id; else if(!b.sections.find(x=>x.id===cSel)) cSel=null; render(); }); }
+}
+let cNew=null;
+
+/* ---------- notes per style ---------- */
+const NOTES={
+  a:["<b>Idea:</b> every section is a colored card, grouped by when it's used: always on, per topic, per platform.","Click a card to edit with a live preview. The writing budget bar shows if a change would overflow what the AI can read in one go.","Best for: scanning everything at once and jumping to one section."],
+  b:["<b>Idea:</b> the brand reads like one tidy document, with a colored stripe per kind of section and an outline on the left.","Edit right where you read (hover a block, then Edit). The right side shows the personality mix and a Quick add box to drop a new rule into the right section in one step.","Best for: reading the brand top to bottom and adding small things often."],
+  c:["<b>Idea:</b> the brand sits in the middle; who it is on every post orbits closest, topic and platform notes sit on the outer ring. Bubble size shows how much is written.","The ring around the brand name fills as the writing budget fills. Tap the legend to hide kinds of sections.","Best for: a quick, visual feel for the brand's personality and where it's thin."]
+};
+
+const view=document.getElementById("view");
+function render(){
+  document.querySelectorAll("#styles button").forEach(x=>x.classList.toggle("on",x.dataset.s===style));
+  document.getElementById("brands").innerHTML=DATA.map(b=>`<button data-b="${b.slug}" class="${b.slug===brandSlug?"on":""}">${b.name}</button>`).join("");
+  document.querySelectorAll("#brands button").forEach(x=>x.onclick=()=>{ brandSlug=x.dataset.b; localStorage.setItem(LS+"-brand",brandSlug); cSel=null; bEditing=null; render(); });
+  ({a:renderA,b:renderB,c:renderC})[style]();
+  document.getElementById("notes").innerHTML=`<h3>Style ${style.toUpperCase()} · how it works</h3><ul>${NOTES[style].map(n=>"<li>"+n+"</li>").join("")}</ul><p style="margin-top:10px">Real content from each brand's intelligence files (elettro-brand-os, develop branch, 11 Dec 2026). Edits in this mockup stay in your browser only.</p>`;
+}
+document.querySelectorAll("#styles button").forEach(x=>x.onclick=()=>{ style=x.dataset.s; localStorage.setItem(LS+"-style",style); history.replaceState(null,"","#style-"+style); render(); window.scrollTo(0,0); });
+document.getElementById("reset").onclick=()=>{ localStorage.removeItem(LS); DATA.splice(0,DATA.length,...JSON.parse(JSON.stringify(orig))); cSel=null; bEditing=null; render(); toast("Mockup edits cleared"); };
+render();
+</script>
+</body>
+</html>
