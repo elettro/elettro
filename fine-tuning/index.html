@@ -28,7 +28,7 @@ code{font:500 12px "JetBrains Mono",monospace;background:rgba(129,236,255,.08);c
 .mockbar{position:sticky;top:0;z-index:50;background:rgba(6,14,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .mockbar .in{max-width:1320px;margin:0 auto;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .mockbar .tag{font:700 10px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--warn);border:1px solid rgba(251,191,36,.4);padding:4px 8px;border-radius:6px}
-.styles{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:4px}
+.styles{display:flex;flex-wrap:wrap;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:4px}
 .styles button{padding:7px 14px;border-radius:9px;font-weight:600;color:var(--muted);font-size:13px}
 .styles button.on{background:var(--accent);color:#04202a}
 .styles button b{font-family:"JetBrains Mono",monospace;margin-right:6px}
@@ -180,12 +180,38 @@ main{padding:26px 28px 80px;min-width:0}
 .c-empty .big{font:700 22px Fraunces,serif;color:var(--text);margin-bottom:6px}
 .c-add{position:absolute;right:16px;bottom:16px;z-index:4}
 
+/* ============ STYLE D: BIG BOXES ============ */
+.d-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:20px;position:sticky;top:62px;z-index:20}
+.d-top .meter{flex:1;min-width:260px}
+.d-jump{display:flex;gap:6px;flex-wrap:wrap}
+.d-jump a{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:99px}
+.d-jump a:hover{color:var(--text);border-color:var(--accent)}
+.d-group{margin:6px 0 30px;scroll-margin-top:140px}
+.d-group>h2{font:800 20px Inter;margin-bottom:4px}
+.d-group>p{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.d-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px;align-items:start}
+.d-box{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:18px 22px 16px;cursor:text;transition:border-color .15s, box-shadow .15s;scroll-margin-top:140px}
+.d-box:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));border-top-color:var(--c);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.d-box .dh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.d-box .dh .k{font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.d-box .dh h3{font:700 19px/1.25 Inter}
+.d-box .dh .r{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.d-box .md{font-size:15px;line-height:1.65;color:#d6dcf5}
+.d-box .md table{font-size:13.5px}
+.d-box .tap{margin-top:12px;font-size:12px;color:#55607f}
+.d-box.editing{grid-column:1/-1;cursor:default;border-color:var(--accent);border-top-color:var(--c);box-shadow:0 0 0 3px rgba(129,236,255,.12)}
+.d-box.editing input[type=text]{font:700 18px Inter}
+.d-box.editing textarea{min-height:0;overflow:hidden;resize:none;font:400 15px/1.7 Inter,system-ui,sans-serif;padding:16px 18px}
+.d-box.editing .row{position:sticky;bottom:0;background:var(--panel);padding:10px 0 2px}
+.d-add{border:2px dashed var(--line);border-radius:16px;min-height:120px;display:grid;place-items:center;color:var(--muted);font-weight:700;font-size:15px}
+.d-add:hover{border-color:var(--accent);color:var(--text)}
+
 .notes{max-width:1320px;margin:0 auto;padding:0 18px 60px 238px;color:var(--muted);font-size:13px}
 .notes h3{color:var(--text);font-size:14px;margin:0 0 6px}
 .notes ul{margin-left:18px}
 
 @media (max-width:1180px){.b-wrap{grid-template-columns:minmax(0,1fr) 260px}.b-rail{display:none}.c-wrap{grid-template-columns:1fr}.c-panel{position:static;max-height:none}}
-@media (max-width:860px){.c-node span{font-size:8px}.c-node.sm span{font-size:7px}.c-core .s{font-size:9px}.os{grid-template-columns:1fr}.nav{display:none}main{padding:18px 14px 60px}.b-wrap{grid-template-columns:1fr}.b-side{position:static}.modal .split{grid-template-columns:1fr}.notes{padding:0 14px 50px}.c-stage{min-height:0}}
+@media (max-width:860px){.d-top{position:static}.d-box{padding:16px 14px}.c-node span{font-size:8px}.c-node.sm span{font-size:7px}.c-core .s{font-size:9px}.os{grid-template-columns:1fr}.nav{display:none}main{padding:18px 14px 60px}.b-wrap{grid-template-columns:1fr}.b-side{position:static}.modal .split{grid-template-columns:1fr}.notes{padding:0 14px 50px}.c-stage{min-height:0}}
 </style>
 </head>
 <body>
@@ -195,6 +221,7 @@ main{padding:26px 28px 80px;min-width:0}
     <button data-s="a"><b>A</b>Section cards</button>
     <button data-s="b"><b>B</b>Brand notebook</button>
     <button data-s="c"><b>C</b>Personality orbit</button>
+    <button data-s="d"><b>D</b>Big boxes</button>
   </div>
   <span class="sp"></span>
   <button class="reset" id="reset">Reset mockup edits</button>
@@ -247,7 +274,7 @@ const LS = "ft-mock-v1";
 
 let state = JSON.parse(localStorage.getItem(LS) || "null") || {};
 const orig = JSON.parse(JSON.stringify(DATA));
-let style = (location.hash.match(/style-([abc])/)||[])[1] || localStorage.getItem(LS+"-style") || "a";
+let style = (location.hash.match(/style-([abcd])/)||[])[1] || localStorage.getItem(LS+"-style") || "a";
 let brandSlug = localStorage.getItem(LS+"-brand") || "stashbox";
 
 function brand(){ return DATA.find(b=>b.slug===brandSlug); }
@@ -414,10 +441,39 @@ function renderC(){
 }
 let cNew=null;
 
+
+/* ============ D: BIG BOXES ============ */
+let dEditing=null, dNew=null;
+function growTA(ta){ ta.style.height="auto"; ta.style.height=(ta.scrollHeight+140)+"px"; }
+function renderD(){
+  const b=brand();
+  const desc={core:"Who the brand is. Read on every post.",topic:"Read only when a post is about that topic.",platform:"Read only when a post goes to that platform."};
+  let h=`<div class="d-top">${meterHTML(b)}<div class="d-jump">${["core","topic","platform"].filter(g=>b.sections.some(s=>CATS[s.cat].group===g)).map(g=>`<a href="#d-${g}">${GROUPS[g].label}</a>`).join("")}</div></div>`;
+  for(const g of ["core","topic","platform"]){
+    const secs=b.sections.filter(s=>CATS[s.cat].group===g); if(!secs.length && g!=="core") continue;
+    if(dNew && CATS[dNew.cat].group===g) secs.push(dNew);
+    h+=`<section class="d-group" id="d-${g}"><h2>${GROUPS[g].label}</h2><p>${desc[g]}</p><div class="d-grid">`;
+    for(const s of secs){ const c=CATS[s.cat];
+      if(dEditing===s.id){ h+=`<div class="d-box editing" id="d-${s.id}" style="--c:${c.color}"><div class="dh">${svg(s.cat,c.color)}<div><div class="k">${c.label}</div></div><div class="r"><span class="chip when">${whenText(s)}</span></div></div>${editorHTML(s,{withCat:s===dNew})}</div>`; continue; }
+      h+=`<div class="d-box" id="d-${s.id}" data-id="${s.id}" style="--c:${c.color}"><div class="dh">${svg(s.cat,c.color)}<div><div class="k">${c.label}</div><h3>${esc(s.title)}</h3></div><div class="r">${isEdited(b,s)?'<span class="chip" style="color:var(--ok)">● edited</span>':""}<span class="chip when">${whenText(s)}</span></div></div><div class="md">${md(s.body)}</div><div class="tap">Click anywhere in the box to edit · ${s.body.length.toLocaleString()} characters</div></div>`; }
+    h+=`<button class="d-add" data-add="${g==="core"?"focus":g}">+ Add ${g==="core"?"a section":g==="topic"?"a topic":"a platform tip"}</button></div></section>`;
+  }
+  view.innerHTML=h;
+  view.querySelectorAll(".d-box[data-id]").forEach(el=>el.onclick=e=>{ if(window.getSelection().toString()) return; dEditing=el.dataset.id; dNew=null; renderD(); document.getElementById("d-"+dEditing)?.scrollIntoView({block:"start"}); });
+  view.querySelectorAll(".d-add").forEach(el=>el.onclick=()=>{ dNew=newSection(el.dataset.add); dEditing=dNew.id; renderD(); document.getElementById("d-"+dEditing)?.scrollIntoView({block:"start"}); });
+  const ed=view.querySelector(".d-box.editing");
+  if(ed){ const s=dNew&&dNew.id===dEditing?dNew:b.sections.find(x=>x.id===dEditing); const ta=ed.querySelector(".e-body");
+    growTA(ta); ta.addEventListener("input",()=>growTA(ta));
+    ta.addEventListener("keydown",e=>{ if((e.ctrlKey||e.metaKey)&&e.key==="s"){ e.preventDefault(); ed.querySelector(".e-save").click(); } if(e.key==="Escape") ed.querySelector(".e-cancel").click(); });
+    wireEditor(ed,s,saved=>{ dEditing=null; dNew=null; render(); if(saved) setTimeout(()=>document.getElementById("d-"+saved.id)?.scrollIntoView({block:"center"}),0); });
+    ed.querySelector(".hint").insertAdjacentHTML("beforeend"," · Ctrl+S saves, Esc cancels"); }
+}
+
 /* ---------- notes per style ---------- */
 const NOTES={
   a:["<b>Idea:</b> every section is a colored card, grouped by when it's used: always on, per topic, per platform.","Click a card to edit with a live preview. The writing budget bar shows if a change would overflow what the AI can read in one go.","Best for: scanning everything at once and jumping to one section."],
   b:["<b>Idea:</b> the brand reads like one tidy document, with a colored stripe per kind of section and an outline on the left.","Edit right where you read (hover a block, then Edit). The right side shows the personality mix and a Quick add box to drop a new rule into the right section in one step.","Best for: reading the brand top to bottom and adding small things often."],
+  d:["<b>Idea:</b> every section is a big box that grows to fit all its text, so nothing is cut off and nothing scrolls inside a box.","Click anywhere in a box to edit it. The box widens to the full page and the text area always keeps extra empty room below your text, so there's space to work. Ctrl+S saves, Esc cancels.","Best for: reading everything in full and making longer edits comfortably."],
   c:["<b>Idea:</b> the brand sits in the middle; who it is on every post orbits closest, topic and platform notes sit on the outer ring. Bubble size shows how much is written.","The ring around the brand name fills as the writing budget fills. Tap the legend to hide kinds of sections.","Best for: a quick, visual feel for the brand's personality and where it's thin."]
 };
 
@@ -425,8 +481,8 @@ const view=document.getElementById("view");
 function render(){
   document.querySelectorAll("#styles button").forEach(x=>x.classList.toggle("on",x.dataset.s===style));
   document.getElementById("brands").innerHTML=DATA.map(b=>`<button data-b="${b.slug}" class="${b.slug===brandSlug?"on":""}">${b.name}</button>`).join("");
-  document.querySelectorAll("#brands button").forEach(x=>x.onclick=()=>{ brandSlug=x.dataset.b; localStorage.setItem(LS+"-brand",brandSlug); cSel=null; bEditing=null; render(); });
-  ({a:renderA,b:renderB,c:renderC})[style]();
+  document.querySelectorAll("#brands button").forEach(x=>x.onclick=()=>{ brandSlug=x.dataset.b; localStorage.setItem(LS+"-brand",brandSlug); cSel=null; bEditing=null; dEditing=null; dNew=null; render(); });
+  ({a:renderA,b:renderB,c:renderC,d:renderD})[style]();
   document.getElementById("notes").innerHTML=`<h3>Style ${style.toUpperCase()} · how it works</h3><ul>${NOTES[style].map(n=>"<li>"+n+"</li>").join("")}</ul><p style="margin-top:10px">Real content from each brand's intelligence files (elettro-brand-os, develop branch, 11 Dec 2026). Edits in this mockup stay in your browser only.</p>`;
 }
 document.querySelectorAll("#styles button").forEach(x=>x.onclick=()=>{ style=x.dataset.s; localStorage.setItem(LS+"-style",style); history.replaceState(null,"","#style-"+style); render(); window.scrollTo(0,0); });
