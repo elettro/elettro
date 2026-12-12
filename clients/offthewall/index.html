@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#192368">
 <title>Off The Wall × Elettro | One Place. Every Location. Endless Content.</title>
-<meta name="claude:search" content="A pitch microsite in a trampoline-park brand style, white with navy, lime and sky blue. Visitors click through a live multi-camera mini-golf demo, a social media dashboard that filters posts by location, and a Dropbox-style folder where dropping a file shows what a brand knowledge base learns. Similar to an agency proposal landing page.">
-<meta name="description" content="A proposal from Elettro for Off The Wall Gamezone: Putt Putt MultiCam, Elettro OS for 4 locations and 11 social accounts, and a Smart Brand Knowledge Base fed from Dropbox.">
+<meta name="claude:search" content="A pitch microsite in a trampoline-park brand style, white with navy, lime and sky blue. Visitors click through a live multi-camera mini-golf demo, a social media dashboard that filters posts by location, a Dropbox-style folder where dropping a file shows what a brand knowledge base learns, a 3D jukebox room, a birthday song finder with a party TV montage, and a mock online store. Similar to an agency proposal landing page.">
+<meta name="description" content="A proposal from Elettro for Off The Wall Gamezone: Putt Putt MultiCam, Elettro OS for 4 locations and 11 social accounts, a Dropbox-fed Smart Brand Knowledge Base, Off The Wall Radio app, Off The Wall Customs birthday experiences and Shop Off The Wall.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Titillium+Web:wght@600;700;900&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -241,6 +241,119 @@ footer a{color:#fff}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 
+/* ---------- RADIO ---------- */
+.band{background:linear-gradient(160deg,#0B1240 0%,var(--navy) 55%,var(--deep) 100%);color:#fff;border-radius:22px;padding:56px 40px 40px;margin-top:110px;position:relative;overflow:hidden}
+.band .eyebrow{color:var(--sky-hi)}
+.band .intro{color:#C9D0FF}
+.band h2.big span{color:var(--sky-hi)}
+.room-wrap{position:relative;margin-top:36px;border-radius:18px;overflow:hidden;background:#050A26;aspect-ratio:16/9;min-height:360px;border:1px solid #ffffff1f;touch-action:none}
+.room-wrap canvas{display:block;width:100%;height:100%;cursor:grab}
+.room-wrap canvas:active{cursor:grabbing}
+.room-hint{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:#000a;border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;font-size:12px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.room-fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:#C9D0FF}
+.wings{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.wing{font:700 12px var(--btn);border-radius:999px;padding:5px 12px;border:1px solid #ffffff33;background:#0008;color:#fff;cursor:pointer}
+.wing.on{background:#fff;color:var(--navy)}
+.wing i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.nowbar{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:12px;background:#ffffffee;color:var(--navy);border-radius:14px;padding:8px 10px}
+.nowbar .art{width:44px;height:44px;border-radius:8px;flex:none;background:var(--lime)}
+.nowbar b{display:block;font:900 15px var(--btn);line-height:1.15}
+.nowbar small{font-size:12px;color:var(--muted)}
+.nowbar .eq{margin-left:auto;display:flex;gap:3px;align-items:flex-end;height:22px}
+.nowbar .eq i{width:4px;background:var(--lime);border-radius:2px;animation:eq 0.9s ease-in-out infinite}
+.nowbar .eq i:nth-child(2){animation-delay:.2s;background:var(--sky)}.nowbar .eq i:nth-child(3){animation-delay:.4s}.nowbar .eq i:nth-child(4){animation-delay:.1s;background:var(--sky)}
+@keyframes eq{0%,100%{height:5px}50%{height:22px}}
+.app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.app-card{background:#ffffff10;border:1px solid #ffffff22;border-radius:var(--r);padding:20px}
+.app-card h4{font:900 18px var(--btn);text-transform:uppercase;margin:8px 0 4px}
+.app-card p{font-size:13.5px;color:#C9D0FF}
+.app-card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:#86C44033}
+.app-card:nth-child(2) .ic{background:#00B6FF33}.app-card:nth-child(3) .ic{background:#3245CE66}
+.band .note{color:#C9D0FF;border-left-color:var(--sky-hi)}
+
+/* licensing */
+.lic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
+.lic div{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:#fff}
+.lic h4{font:900 19px var(--btn);text-transform:uppercase;margin-bottom:4px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lic h4 small{font:700 11px var(--btn);letter-spacing:.08em;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.lic .easy{background:#86C44033;color:#3E6B12}.lic .mid{background:#009DDC22;color:#00628A}.lic .hard{background:#ED1C2418;color:#A3141A}
+.lic p{font-size:14px;color:var(--muted)}
+.lic ul{margin:8px 0 0 18px;font-size:13.5px;color:var(--muted)}
+
+/* customs */
+.cust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-top:46px;align-items:start}
+.finder{border:1px solid var(--line);border-radius:22px;padding:22px;background:#fff;box-shadow:0 20px 40px #1923680f}
+.finder label{font:900 13px var(--btn);letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
+.finder input{width:100%;margin-top:8px;font:600 22px var(--body);color:var(--navy);border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.finder input:focus{border-color:var(--lime);outline:none}
+.styles{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.styles button{font:700 13px var(--btn);border-radius:999px;padding:6px 14px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.styles button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.track{display:flex;align-items:center;gap:14px;background:var(--mist);border-radius:16px;padding:12px}
+.track .cover{width:64px;height:64px;border-radius:12px;flex:none;display:grid;place-items:center;font:900 26px var(--display);color:#fff;background:linear-gradient(135deg,var(--lime),var(--sky))}
+.track b{display:block;font:900 18px var(--btn);line-height:1.15}
+.track small{font-size:12.5px;color:var(--muted)}
+.track .st{margin-left:auto;font:700 12px var(--btn);border-radius:999px;padding:3px 10px;background:var(--lime);white-space:nowrap}
+.track .st.req{background:#FFCB05}
+.names{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px;max-height:92px;overflow:hidden;mask-image:linear-gradient(#000 60%,transparent)}
+.names span{font-size:12px;border-radius:999px;background:var(--mist);padding:2px 9px;cursor:pointer}
+.names span:hover{background:#86C44044}
+.count{font-size:12.5px;color:var(--muted);margin-top:8px}
+.tv{background:#0B0F2A;border-radius:20px;padding:12px;box-shadow:0 30px 60px #19236833;position:relative}
+.tv:after{content:'';position:absolute;left:42%;right:42%;bottom:-14px;height:14px;background:#1d2350;border-radius:0 0 10px 10px}
+.screen{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--navy)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:grid;place-items:center}
+.slide.on{opacity:1}
+.slide .pic{position:absolute;inset:0}
+.slide .src{position:absolute;left:12px;top:10px;font:900 12px var(--btn);letter-spacing:.06em;border-radius:6px;padding:3px 9px;z-index:2}
+.src.mom{background:#FFCB05;color:var(--navy)}.src.live{background:#ED1C24;color:#fff}
+.slide .em{position:relative;font-size:64px;filter:drop-shadow(0 6px 10px #0006)}
+.tv-title{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px 16px;background:linear-gradient(transparent,#000c);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.tv-title b{font:900 clamp(16px,2.4vw,26px) var(--display);text-transform:uppercase;line-height:1}
+.tv-title b span{color:var(--lime)}
+.tv-title small{font-size:11px;opacity:.85;white-space:nowrap}
+.tv-feed{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.tv-feed span{border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:#fff}
+.tv-feed span b{color:var(--navy)}
+.flowline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:40px}
+.flowline div{background:var(--mist);border-radius:16px;padding:16px;position:relative}
+.flowline small{font:900 12px var(--btn);letter-spacing:.1em;color:var(--sky);text-transform:uppercase}
+.flowline h5{font:900 16px var(--btn);text-transform:uppercase;margin:4px 0}
+.flowline p{font-size:13px;color:var(--muted)}
+.flowline div:nth-child(3){background:#86C44026}
+@media (max-width:1000px){.app-grid{grid-template-columns:1fr 1fr}.cust{grid-template-columns:1fr}.flowline{grid-template-columns:1fr 1fr}.band{padding:36px 18px 24px}.room-wrap{aspect-ratio:4/5}}
+@media (max-width:640px){.app-grid,.lic,.flowline{grid-template-columns:1fr}}
+/* shop */
+.shop{border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:46px;box-shadow:0 30px 60px #1923681a;background:#fff}
+.shop-top{background:var(--lime);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.shop-top b{font:900 20px var(--display);text-transform:uppercase}
+.cartbtn{font:700 14px var(--btn);background:var(--navy);color:#fff;border-radius:10px;padding:7px 14px;border:0}
+.shop-tabs{display:flex;gap:6px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.shop-tabs button{font:700 14px var(--btn);border-radius:10px;padding:8px 14px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.shop-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.shop-body{padding:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.prod{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.prod .img{aspect-ratio:1;display:grid;place-items:center;font-size:58px;position:relative}
+.prod .tagl{position:absolute;left:8px;top:8px;font:700 11px var(--btn);border-radius:999px;padding:2px 9px;background:#fff;color:var(--navy)}
+.prod .in{padding:12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.prod b{font:900 15px var(--btn);text-transform:uppercase;line-height:1.15}
+.prod small{font-size:12px;color:var(--muted)}
+.prod .price{font:900 17px var(--btn);margin-top:auto;padding-top:6px}
+.prod .tix{font-size:12px;color:var(--sky);font-weight:600}
+.prod button{margin-top:8px;font:700 13px var(--btn);border:0;border-radius:10px;padding:8px;background:var(--lime);color:var(--navy);cursor:pointer}
+.prod button:active{transform:scale(.97)}
+.topup{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.gamecard{aspect-ratio:1.6;border-radius:18px;background:linear-gradient(135deg,var(--navy),var(--royal));color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 30px #19236833;max-width:380px}
+.gamecard b{font:900 22px var(--display);line-height:.9}.gamecard b span{color:var(--lime);display:block}
+.gamecard .bal{font:900 30px var(--btn)}
+.amts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.amts button{font:900 16px var(--btn);border-radius:12px;padding:10px 16px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.amts button.on{border-color:var(--lime);background:#86C44022}
+.shop-foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px;border-top:1px solid var(--line);background:#FAFBFF}
+.shop-foot div{font-size:13px;color:var(--muted)}
+.shop-foot b{display:block;font:900 15px var(--btn);color:var(--navy);text-transform:uppercase}
+@media (max-width:1000px){.shop-body,.shop-foot{grid-template-columns:1fr 1fr}.topup{grid-template-columns:1fr}}
+
 @media (max-width:1000px){
   .hero-inner,.split,.cta-band{grid-template-columns:1fr}
   .trio,.why{grid-template-columns:1fr}
@@ -285,7 +398,9 @@ footer a{color:#fff}
         <li><a href="#multicam">Putt Putt MultiCam</a></li>
         <li><a href="#os">Elettro OS</a></li>
         <li><a href="#kb">Dropbox Brand Brain</a></li>
-        <li><a href="#start">Next steps</a></li>
+        <li><a href="#radio">OTW Radio</a></li>
+        <li><a href="#customs">Customs</a></li>
+        <li><a href="#shop">Shop</a></li>
       </ul>
       <a class="btn btn-lime" href="#start">Let's Play</a>
     </nav>
@@ -433,11 +548,103 @@ footer a{color:#fff}
     </div>
   </section>
 
+  <!-- 04 RADIO -->
+  <section class="band reveal" id="radio">
+    <div class="eyebrow"><span class="num" style="background:var(--lime);color:var(--navy)">04</span> Listen</div>
+    <h2 class="big">Off The Wall <span>Radio</span></h2>
+    <p class="intro">Your own branded radio app for iPhone and Android, built on Stashbox Radio, the music app Elettro already runs. Guests keep the Off The Wall soundtrack in their pocket after they leave, walk through a 3D jukebox room of playlists, scan things in the building with the AR lens, and film the party for MultiCam, all inside an app with your name on it.</p>
+
+    <div class="room-wrap" id="roomWrap">
+      <div class="wings" id="wings"></div>
+      <canvas id="room" aria-label="3D jukebox room: playlist covers on a round wall around a turntable. Drag to look around, tap a cover to play it."></canvas>
+      <div class="room-hint" id="roomHint">Drag to walk around · scroll or pinch to step in · tap a cover to play</div>
+      <div class="room-fallback" id="roomFallback">The 3D jukebox room needs WebGL, which this browser has turned off. In the app it opens from the Radio tab.</div>
+      <div class="nowbar" aria-live="polite"><span class="art" id="nowArt"></span><span><b id="nowTitle">Tap any cover</b><small id="nowSub">Off The Wall Radio · 3D Jukebox Room</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    </div>
+
+    <div class="app-grid">
+      <div class="app-card"><span class="ic">🎛️</span><h4>3D Jukebox Room</h4><p>Playlists hang on a round neon wall around a turntable, one wing per vibe. Drag to walk around, tap to play. This is the same room Stashbox Radio uses, in Off The Wall colors.</p></div>
+      <div class="app-card"><span class="ic">🔍</span><h4>AR Lens</h4><p>Point the camera at a game card, party table tent, menu or wall mural and it comes alive: the birthday clip, this week's deal, a song, a video. New targets go live without an app update.</p></div>
+      <div class="app-card"><span class="ic">🎥</span><h4>Film the party</h4><p>Parents turn their phones into MultiCam cameras from the app. Clips upload in the background, even with the phone locked.</p></div>
+      <div class="app-card"><span class="ic">🔒</span><h4>Plays like a real radio</h4><p>Native playback on the lock screen and Control Center, keeps going with the screen off, and counts every play for your reports.</p></div>
+    </div>
+    <p class="note">Stashbox Radio, its 3D room, AR scanner and in-app MultiCam camera are working Elettro builds today. Off The Wall Radio would be a branded version with its own name, colors, playlists and AR targets. Playlist names above are examples.</p>
+  </section>
+
+  <!-- licensing -->
+  <section class="block reveal" id="licensing" style="padding-top:80px">
+    <div class="eyebrow">Famous music, legally</div>
+    <h2 class="big">How we could get <em>the hits</em> in</h2>
+    <p class="intro">Hit songs are what make a party, so we'd look at licensing early. Each place music plays needs a different kind of license. These are the paths we'd explore together, from easiest to hardest.</p>
+    <div class="lic">
+      <div><h4>In the building <small class="easy">EASIEST</small></h4><p>Playing famous songs out loud at the locations takes public performance licenses.</p><ul><li>Direct licenses from the performing rights organizations (ASCAP, BMI, SESAC, GMR), which venues like yours usually need already</li><li>Or a commercial background music service that bundles those licenses with its player</li></ul></div>
+      <div><h4>Clips on social <small class="mid">WORKABLE</small></h4><p>A song inside a posted video needs sync rights. Business accounts usually can't use the regular trending sounds.</p><ul><li>Use the platforms' business-cleared libraries, such as TikTok's Commercial Music Library</li><li>Use production music libraries, or our own original tracks</li><li>For a signature campaign, license one famous song directly from its publisher and label</li></ul></div>
+      <div><h4>Original &amp; public domain <small class="easy">EASIEST</small></h4><p>Music Off The Wall can own outright, with no royalties on every play.</p><ul><li>"Happy Birthday to You" has been in the public domain in the US since a 2016 court settlement, so custom versions are fair game</li><li>Off The Wall theme songs and party tracks produced by Elettro's Stashbox team</li></ul></div>
+      <div><h4>Famous songs in the app <small class="hard">HARDEST</small></h4><p>Streaming famous recordings to guests at home needs deals with the record labels and publishers. That's the hardest path.</p><ul><li>Partner with a licensed music provider or service instead of licensing songs one by one</li><li>Start the app with cleared music, and add famous catalog once a partner deal is in place</li></ul></div>
+    </div>
+    <p class="note">These are options to explore, not legal advice. We'd confirm the plan with a music licensing attorney before launch.</p>
+  </section>
+
+  <!-- 05 CUSTOMS -->
+  <section class="block reveal" id="customs">
+    <div class="eyebrow"><span class="num">05</span> Celebrate</div>
+    <h2 class="big">Off The Wall <em>Customs</em></h2>
+    <p class="intro">Every party gets its own soundtrack and its own show. A ready library of "Happy Birthday" songs sung with 100+ names in several styles, and a party room TV that plays a live montage. It mixes the clips parents film during the party with the photos and videos mom uploaded before it.</p>
+
+    <div class="cust">
+      <div class="finder">
+        <label for="bname">Birthday kid's name</label>
+        <input id="bname" value="Mia" maxlength="18" autocomplete="off" spellcheck="false">
+        <div class="styles" id="bstyles"></div>
+        <div class="track" aria-live="polite"><span class="cover" id="tCover">M</span><span><b id="tTitle">Happy Birthday, Mia!</b><small id="tSub">Pop version · 0:48 · ready to play</small></span><span class="st" id="tState">IN LIBRARY</span></div>
+        <div class="names" id="names" aria-label="Some names in the library"></div>
+        <p class="count" id="ncount"></p>
+      </div>
+      <div>
+        <div class="tv" aria-label="Party room TV montage demo">
+          <div class="screen" id="screen">
+            <div class="tv-title"><b>Happy Birthday, <span id="tvName">Mia</span>!</b><small id="tvNow">♪ Happy Birthday, Mia! (Pop)</small></div>
+          </div>
+        </div>
+        <div class="tv-feed"><span><b id="fMom">6</b> pre-loaded by mom</span><span><b id="fLive">0</b> live clips from parents</span><span>Party room 3 · Kendall</span></div>
+      </div>
+    </div>
+
+    <div class="flowline">
+      <div><small>Booking</small><h5>Pick the song</h5><p>Name and style chosen with the party package. Rare names get produced before the party.</p></div>
+      <div><small>Before</small><h5>Mom pre-loads</h5><p>A link or QR lets the family drop in baby pictures and favorite videos. They land in the Brand Brain's Dropbox folder.</p></div>
+      <div><small>During</small><h5>Parents film</h5><p>A table QR turns every parent's phone into a MultiCam camera on the court, the arcade and the laser tag.</p></div>
+      <div><small>Back in the room</small><h5>The TV montage</h5><p>The party room TVs mix live clips with mom's uploads while the custom birthday song plays.</p></div>
+      <div><small>After</small><h5>Take-home reel</h5><p>A finished highlight reel goes to the parents by text, ready to share, with Off The Wall tagged.</p></div>
+    </div>
+    <p class="note">Concept for Off The Wall. The birthday song library would be produced ahead of time from the most-booked names, and the TV montage runs on MultiCam and Elettro OS.</p>
+  </section>
+
+  <!-- 06 SHOP -->
+  <section class="block reveal" id="shop">
+    <div class="eyebrow"><span class="num">06</span> Shop</div>
+    <h2 class="big">Shop <em>Off The Wall</em></h2>
+    <p class="intro">An online Shopify store that sells the fun when guests aren't in the building. Merch with zero inventory, the prize counter shipped to their door, gift cards for every birthday invite, and game card top-ups before they arrive. Elettro builds and runs Shopify stores today.</p>
+
+    <div class="shop">
+      <div class="shop-top"><b>Shop Off The Wall</b><button class="cartbtn" type="button" id="cartBtn" aria-live="polite">Cart · 0</button></div>
+      <div class="shop-tabs" id="shopTabs"></div>
+      <div class="shop-body" id="shopBody"></div>
+      <div class="shop-foot">
+        <div><b>Zero-inventory merch</b>Print-on-demand partners print and ship each order, so there's no stock to buy and no shelf to fill.</div>
+        <div><b>Prize counter, shipped</b>Ship from one home base, or have each location fulfill from its own prize stock. Shopify can track inventory by location.</div>
+        <div><b>Gift cards</b>Digital gift cards for birthdays and holidays, delivered by email and redeemable online.</div>
+        <div><b>Card top-ups</b>Reload a game card before the visit. This depends on what your game card system allows, so we'd confirm it first.</div>
+      </div>
+    </div>
+    <p class="note">Products, prices and ticket values above are examples. Card top-ups would connect to Off The Wall's current game card and booking system, if it supports online reloads.</p>
+  </section>
+
   <!-- CTA -->
   <section class="cta-band reveal" id="start">
     <div>
       <h2>Ready to get<br>Off The Wall content<br>on autopilot?</h2>
-      <p>Next step: a 30-minute walkthrough of Elettro OS with your brand loaded in, plus a site walk to plan the MultiCam pilot hole.</p>
+      <p>Next step: a 30-minute walkthrough of Elettro OS and the Off The Wall Radio app with your brand loaded in, plus a site walk to plan the MultiCam pilot and the party room TVs.</p>
     </div>
     <div class="actions">
       <a class="btn btn-navy" href="https://elettro.com/contact/">Book the walkthrough</a>
@@ -583,7 +790,174 @@ footer a{color:#fff}
   const samples=['coconut-creek-trampoline-court.jpg','davie-menu-2027.pdf','birthday-reel-kendall.mp4','OTW-logo-primary.png'];let si=0;
   const demo=()=>addFile(samples[si++%samples.length]);
   dz.addEventListener('click',demo);dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();demo()}});
+
+  /* ---------- Customs: birthday song finder + party TV ---------- */
+  const NAMES=['Mia','Liam','Sofia','Noah','Isabella','Mateo','Emma','Lucas','Olivia','Sebastian','Ava','Santiago','Camila','Ethan','Valentina','Leo','Aria','Daniel','Emily','Gabriel','Chloe','Elijah','Victoria','James','Luna','Benjamin','Zoe','Adrian','Lily','Diego','Harper','Julian','Layla','Isaac','Natalie','Nathan','Abigail','Aiden','Ella','Dylan','Scarlett','Alejandro','Madison','Carter','Penelope','Jayden','Grace','Josiah','Nora','David','Hannah','Christopher','Riley','Andrew','Aaliyah','Joshua','Savannah','Anthony','Brooklyn','Samuel','Kaylee','Jacob','Stella','Michael','Paisley','Xavier','Maya','Jonathan','Elena','Kevin','Gianna','Ryan','Ariana','Dominic','Alexa','Jordan','Daniela','Angel','Sophia','Kai','Ximena','Luca','Amelia','Ezra','Evelyn','Owen','Mila','Jack','Avery','Henry','Ellie','Wyatt','Violet','Levi','Allison','Mason','Lucia','Jaxon','Emilia','Carlos','Mariana','Jose','Andrea'];
+  const STY=[['Pop','0:48'],['Reggae','0:52'],['Rock','0:45'],['Latin','0:55'],['Hip Hop','0:50']];
+  let sty=0;
+  const bname=document.getElementById('bname'), bst=document.getElementById('bstyles');
+  bst.innerHTML=STY.map((s,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}">${s[0]}</button>`).join('');
+  bst.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sty=+b.dataset.i;[...bst.children].forEach(x=>x.classList.toggle('on',x===b));song()});
+  document.getElementById('names').innerHTML=NAMES.slice(0,60).map(n=>`<span>${n}</span>`).join('');
+  document.getElementById('names').addEventListener('click',e=>{if(e.target.tagName==='SPAN'){bname.value=e.target.textContent;song()}});
+  document.getElementById('ncount').textContent=NAMES.length+' names shown here as a sample · 5 styles each · any other name produced on request';
+  const clean=v=>{v=(v||'').replace(/[^A-Za-zÀ-ÿ' -]/g,'').trim().slice(0,18);return v?v.charAt(0).toUpperCase()+v.slice(1):''};
+  function song(){
+    const n=clean(bname.value)||'Birthday Star', hit=NAMES.some(x=>x.toLowerCase()===n.toLowerCase());
+    const s=STY[sty];
+    document.getElementById('tCover').textContent=n.charAt(0);
+    document.getElementById('tTitle').textContent=`Happy Birthday, ${n}!`;
+    document.getElementById('tSub').textContent=`${s[0]} version · ${s[1]} · ${hit?'ready to play':'produced before the party'}`;
+    const st=document.getElementById('tState');st.textContent=hit?'IN LIBRARY':'CUSTOM ORDER';st.classList.toggle('req',!hit);
+    document.getElementById('tvName').textContent=n;
+    document.getElementById('tvNow').textContent=`♪ Happy Birthday, ${n}! (${s[0]})`;
+  }
+  bname.addEventListener('input',song);song();
+
+  const screen=document.getElementById('screen');
+  const MOM=[['👶','#FFCB05','#FA854F'],['🎂','#FF7AB6','#FFCB05'],['🐶','#86C440','#00B6FF'],['🏖️','#00B6FF','#FFCB05'],['🎈','#ED1C24','#FF7AB6'],['🦖','#86C440','#3245CE']];
+  const LIVE=[['🤸','Trampoline court'],['🕹️','Arcade'],['🔫','Laser tag'],['🏎️','Racing games'],['🍕','Pizza time'],['🎉','Group jump'],['🏀','Dunk lane']];
+  const slides=[];let liveN=0;
+  function addSlide(kind,item){
+    const d=document.createElement('div');d.className='slide';
+    const bg=kind==='mom'?`linear-gradient(135deg,${item[1]},${item[2]})`:`radial-gradient(circle at 30% 30%,#3245CE,#0B1240)`;
+    d.innerHTML=`<div class="pic" style="background:${bg}"></div><span class="src ${kind}">${kind==='mom'?'FROM MOM':'LIVE · '+item[1].toUpperCase()}</span><span class="em">${item[0]}</span>`;
+    screen.insertBefore(d,screen.querySelector('.tv-title'));slides.push(d);
+  }
+  MOM.forEach(m=>addSlide('mom',m));
+  let si2=0;slides[0].classList.add('on');
+  if(!reduce) setInterval(()=>{
+    if(Math.random()<.55){addSlide('live',LIVE[liveN%LIVE.length]);liveN++;document.getElementById('fLive').textContent=liveN;}
+    slides[si2%slides.length].classList.remove('on');
+    si2=(si2+1)%slides.length;slides[si2].classList.add('on');
+    if(slides.length>24){const old=slides.splice(MOM.length,1)[0];old.remove();if(si2>=slides.length)si2=0;}
+  },1700);
+
+  /* ---------- Shop ---------- */
+  const SHOP={
+    'Merch':[['👕','OTW Neon Tee','Print on demand','$24','#192368'],['🧥','Gamezone Hoodie','Print on demand','$48','#3245CE'],['🧢','Jump Crew Cap','Print on demand','$26','#86C440'],['🧦','Grip Socks 2-Pack','Ships from home base','$12','#00B6FF']],
+    'Prize Counter':[['🧸','Jumbo Plush','In the prize case now','$29','#FF7AB6','6,000 tickets in store'],['🎧','LED Headphones','In the prize case now','$35','#3245CE','8,500 tickets in store'],['🕹️','Mini Arcade Cabinet','Ships from Davie','$59','#ED1C24','14,000 tickets in store'],['🪀','Glow Toy Bundle','Ships from Kendall','$15','#FFCB05','2,500 tickets in store']],
+    'Gift Cards':[['🎁','$25 Gift Card','Email delivery','$25','#86C440'],['🎉','$50 Gift Card','Email delivery','$50','#00B6FF'],['🎂','Birthday Invite Card','Add to party invitations','$20','#FF7AB6'],['⭐','$100 Gift Card','Email delivery','$100','#192368']]
+  };
+  const tabs=[...Object.keys(SHOP),'Card Top-Up'];let tab=tabs[0],cart=0,amt=25;
+  const shopTabs=document.getElementById('shopTabs'),shopBody=document.getElementById('shopBody'),cartBtn=document.getElementById('cartBtn');
+  shopTabs.innerHTML=tabs.map((t,i)=>`<button type="button" class="${i?'':'on'}">${t}</button>`).join('');
+  shopTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.textContent;[...shopTabs.children].forEach(x=>x.classList.toggle('on',x===b));drawShop()});
+  function drawShop(){
+    if(tab==='Card Top-Up'){
+      shopBody.innerHTML=`<div class="topup"><div class="gamecard"><b>Off The<span>Wall</span></b><span>GAME CARD · •••• 2048</span><span class="bal" id="bal">$${amt}.00 to add</span></div>
+        <div><b style="font:900 22px var(--btn);text-transform:uppercase">Reload before you arrive</b><p style="font-size:14px;color:var(--muted)">Pick an amount, pay online, and the credits are on the card when you walk in.</p>
+        <div class="amts" id="amts">${[10,25,50,100].map(a=>`<button type="button" class="${a===amt?'on':''}" data-a="${a}">$${a}</button>`).join('')}</div>
+        <button type="button" class="btn btn-navy" id="topBtn">Add to cart</button></div></div>`;
+      document.getElementById('amts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;amt=+b.dataset.a;drawShop()});
+      document.getElementById('topBtn').addEventListener('click',add);
+      return;
+    }
+    shopBody.innerHTML=SHOP[tab].map(p=>`<div class="prod"><div class="img" style="background:linear-gradient(135deg,${p[4]}22,${p[4]}55)"><span class="tagl">${p[2]}</span>${p[0]}</div><div class="in"><b>${p[1]}</b>${p[5]?`<span class="tix">or ${p[5]}</span>`:''}<span class="price">${p[3]}</span><button type="button">Add to cart</button></div></div>`).join('');
+    shopBody.querySelectorAll('.prod button').forEach(b=>b.addEventListener('click',add));
+  }
+  function add(){cart++;cartBtn.textContent='Cart · '+cart}
+  drawShop();
+
 })();
+</script>
+<script type="module">
+const wrap=document.getElementById('roomWrap'), canvas=document.getElementById('room');
+const fail=()=>{document.getElementById('roomFallback').style.display='grid';canvas.style.display='none'};
+let THREE;
+try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js')}catch(e){fail()}
+if(THREE){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W=[
+  {id:'bday',name:'Birthday Bangers',color:'#86C440',lists:['Happy Birthday Remix','Cake Time','Party Room Hits','Make A Wish','Birthday Crew','Big Kid Energy','Confetti','Candles Out']},
+  {id:'jump',name:'Jump Hour',color:'#00B6FF',lists:['Bounce Mode','Sky High','Flip Session','Foam Pit Funk','Court Kings','Dodgeball Drop','Air Time','Spring Loaded']},
+  {id:'arcade',name:'Arcade Night',color:'#3245CE',lists:['8-Bit Throwback','Ticket Rush','High Score','Racer Beats','Claw Machine','Insert Coin','Bonus Round','Jackpot']},
+  {id:'laser',name:'Laser Tag',color:'#ED1C24',lists:['Stealth Mode','Team Red','Team Blue','Blackout','Target Lock','Final Round','Base Raid','Neon Ops']},
+  {id:'grown',name:'Grown-Ups Night',color:'#FF7AB6',lists:['Happy Hour','Martini Mix','Date Night','Axe & Chill','Pool Table','Late Arcade','Miami Nights','Friday Bar']},
+  {id:'local',name:'Off The Wall Originals',color:'#FFCB05',lists:['OTW Theme','Jump Eat Play','Kendall Anthem','Davie Days','Creek Vibes','Woodland Hills','Gamezone','One Place']}
+];
+let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true})}catch(e){fail();throw e}
+try{await document.fonts.ready}catch(e){}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();scene.background=new THREE.Color('#050A26');scene.fog=new THREE.Fog('#050A26',9,22);
+const cam=new THREE.PerspectiveCamera(58,1,.1,60);
+scene.add(new THREE.AmbientLight(0xffffff,1.1));
+const R=7, ROWS=4, PITCH=1.05, SIZE=.9, ROW0=.7;
+// floor + glow ring
+const floor=new THREE.Mesh(new THREE.CircleGeometry(R+1,64),new THREE.MeshBasicMaterial({color:'#0B1240'}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+const ring=new THREE.Mesh(new THREE.RingGeometry(2.05,2.15,64),new THREE.MeshBasicMaterial({color:'#86C440'}));ring.rotation.x=-Math.PI/2;ring.position.y=.01;scene.add(ring);
+// turntable
+const tt=new THREE.Group();scene.add(tt);
+const base=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.4,.8,48),new THREE.MeshBasicMaterial({color:'#192368'}));base.position.y=.4;tt.add(base);
+const lblC=document.createElement('canvas');lblC.width=lblC.height=512;const lx=lblC.getContext('2d');
+lx.fillStyle='#111';lx.beginPath();lx.arc(256,256,256,0,7);lx.fill();
+for(let r=250;r>120;r-=6){lx.strokeStyle=r%12?'#1c1c1c':'#262626';lx.lineWidth=2;lx.beginPath();lx.arc(256,256,r,0,7);lx.stroke()}
+lx.fillStyle='#86C440';lx.beginPath();lx.arc(256,256,110,0,7);lx.fill();
+lx.fillStyle='#192368';lx.font='900 46px Unbounded, Arial Black, sans-serif';lx.textAlign='center';lx.fillText('OFF THE',256,236);lx.fillStyle='#fff';lx.fillText('WALL',256,288);
+lx.fillStyle='#192368';lx.font='900 22px Titillium Web, Arial, sans-serif';lx.fillText('RADIO',256,322);
+const platter=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,.06,64),[new THREE.MeshBasicMaterial({color:'#222'}),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(lblC)}),new THREE.MeshBasicMaterial({color:'#222'})]);
+platter.position.y=.83;tt.add(platter);
+// covers
+const tex=(title,wing,color)=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,256,256);g.addColorStop(0,color);g.addColorStop(1,'#192368');x.fillStyle=g;x.fillRect(0,0,256,256);
+  x.globalAlpha=.18;x.fillStyle='#fff';for(let i=0;i<6;i++){x.beginPath();x.arc(200,60,30+i*28,0,7);x.lineWidth=3;x.strokeStyle='#fff';x.stroke()}x.globalAlpha=1;
+  x.fillStyle='#fff';x.font='900 15px Titillium Web, Arial, sans-serif';x.fillText('OFF THE WALL RADIO',16,30);
+  x.font='900 30px Unbounded, Arial Black, sans-serif';const words=title.toUpperCase().split(' ');let line='',y=150;const lines=[];
+  words.forEach(w=>{const t=line?line+' '+w:w;if(x.measureText(t).width>224&&line){lines.push(line);line=w}else line=t});lines.push(line);
+  y=226-lines.length*34;lines.forEach(l=>{x.fillText(l,16,y+=34)});
+  return new THREE.CanvasTexture(c)};
+const neon=(text,color)=>{const c=document.createElement('canvas');c.width=1024;c.height=200;const x=c.getContext('2d');
+  x.font='900 84px Unbounded, Arial Black, sans-serif';x.textAlign='center';x.shadowColor=color;x.shadowBlur=36;x.fillStyle=color;x.fillText(text.toUpperCase(),512,130);x.shadowBlur=10;x.fillStyle='#fff';x.globalAlpha=.85;x.fillText(text.toUpperCase(),512,130);
+  const t=new THREE.CanvasTexture(c);const m=new THREE.Mesh(new THREE.PlaneGeometry(4.2,.82),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));return m};
+const covers=[];const per=W.length, span=(Math.PI*2)/per;
+W.forEach((w,wi)=>{
+  const cols=Math.ceil(w.lists.length/ROWS)+1, a0=wi*span;
+  const sign=neon(w.name,w.color);const as=a0+span/2;sign.position.set(Math.sin(as)*(R-.05),ROW0+ROWS*PITCH+.15,-Math.cos(as)*(R-.05));sign.lookAt(0,sign.position.y,0);scene.add(sign);
+  w.lists.forEach((t,i)=>{
+    const col=Math.floor(i/ROWS), row=i%ROWS;const a=a0+span*(.5+(col-(cols-1)/2+.5)*.16);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),new THREE.MeshBasicMaterial({map:tex(t,w.name,w.color),side:THREE.DoubleSide}));
+    m.position.set(Math.sin(a)*R,ROW0+row*PITCH,-Math.cos(a)*R);m.lookAt(0,m.position.y,0);
+    m.userData={t,w,home:m.position.clone(),homeQ:m.quaternion.clone(),lift:0,target:0,slot:0};
+    scene.add(m);covers.push(m)});
+});
+// filter chips
+const wingsEl=document.getElementById('wings');let filter='all';
+wingsEl.innerHTML=`<button class="wing on" data-id="all">All</button>`+W.map(w=>`<button class="wing" data-id="${w.id}"><i style="background:${w.color}"></i>${w.name}</button>`).join('');
+wingsEl.addEventListener('click',e=>{const b=e.target.closest('.wing');if(!b)return;filter=b.dataset.id;[...wingsEl.children].forEach(x=>x.classList.toggle('on',x===b));
+  let k=0;const sel=covers.filter(c=>filter!=='all'&&c.userData.w.id===filter);covers.forEach(c=>{c.userData.target=sel.includes(c)?1:0;c.userData.slot=sel.indexOf(c);c.userData.n=sel.length});
+  const w=W.find(w=>w.id===filter);if(w)yawT=yaw;});
+// controls
+let yaw=0,yawT=0,dist=4.2,distT=4.2,drag=null,moved=0,last=performance.now(),auto=!reduce;
+const hint=document.getElementById('roomHint');
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;canvas.setPointerCapture(e.pointerId);auto=false;hint.style.opacity=0});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved+=Math.abs(dx);yawT-=dx*.006;drag.x=e.clientX});
+canvas.addEventListener('pointerup',e=>{if(moved<6)pick(e);drag=null});
+canvas.addEventListener('wheel',e=>{e.preventDefault();distT=Math.min(6.2,Math.max(.5,distT+e.deltaY*.004))},{passive:false});
+let pinch=0;canvas.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)distT=Math.min(6.2,Math.max(.5,distT-(d-pinch)*.01));pinch=d}},{passive:true});
+canvas.addEventListener('touchend',()=>pinch=0);
+const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
+function pick(e){const r=canvas.getBoundingClientRect();v2.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(v2,cam);
+  const hit=ray.intersectObjects(covers)[0];if(!hit)return;const d=hit.object.userData;
+  document.getElementById('nowTitle').textContent=d.t;document.getElementById('nowSub').textContent=d.w.name+' · Off The Wall Radio';
+  document.getElementById('nowArt').style.background=`linear-gradient(135deg,${d.w.color},#192368)`;spin=1}
+let spin=0;
+function size(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(wrap);size();
+const tmpQ=new THREE.Quaternion();
+let visible=true;new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(wrap);
+function frame(now){requestAnimationFrame(frame);if(!visible)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(auto)yawT+=dt*.12;yaw+=(yawT-yaw)*(1-Math.exp(-8*dt));dist+=(distT-dist)*(1-Math.exp(-6*dt));
+  cam.position.set(Math.sin(yaw)*-dist,2.1,Math.cos(yaw)*dist);cam.lookAt(Math.sin(yaw)*R*.6,1.5,-Math.cos(yaw)*R*.6);
+  platter.rotation.y+=dt*(spin?3.5:.6);
+  covers.forEach(c=>{const u=c.userData;u.lift+=(u.target-u.lift)*(1-Math.exp(-5*dt));
+    if(u.lift>.001){const a=(u.slot/(u.n||1))*Math.PI*2+now*.0002;const ring=new THREE.Vector3(Math.sin(a)*2.6,1.6+Math.sin(now*.002+u.slot)*.08,-Math.cos(a)*2.6);
+      c.position.lerpVectors(u.home,ring,u.lift);tmpQ.setFromRotationMatrix(new THREE.Matrix4().lookAt(c.position,new THREE.Vector3(0,c.position.y,0),new THREE.Vector3(0,1,0)));
+      c.quaternion.slerpQuaternions(u.homeQ,tmpQ,u.lift)}
+    else{c.position.copy(u.home);c.quaternion.copy(u.homeQ)}
+    c.material.color.setScalar(filter==='all'||u.w.id===filter?1:.25)});
+  renderer.render(scene,cam)}
+requestAnimationFrame(frame);
+}
 </script>
 </body>
 </html>
