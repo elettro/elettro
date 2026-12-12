@@ -156,6 +156,37 @@ h2.big span{color:var(--sky)}
 .mcvid p{font-size:15px;color:var(--muted);margin-top:12px;max-width:520px}
 .mcvid ol{margin:14px 0 0 20px;font-size:14.5px;display:grid;gap:6px}
 @media (max-width:760px){.mcvid{grid-template-columns:1fr;padding:16px}.mcvid video{max-width:340px;margin:0 auto}}
+/* claw cam pilot */
+.claw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center;margin-top:24px;border:2px solid var(--navy);border-radius:22px;padding:28px;position:relative;overflow:hidden}
+.claw h3{font:900 clamp(24px,3vw,36px)/1 var(--display);text-transform:uppercase}
+.claw h3 em{font-style:normal;color:var(--sky)}
+.claw>div>p{font-size:15px;color:var(--muted);margin-top:12px}
+.zone{position:relative;max-width:340px;margin:0 auto;padding:18px 18px 26px;border-radius:18px;background:repeating-linear-gradient(45deg,#FFCB05 0 16px,#192368 16px 32px)}
+.cab{position:relative;background:var(--navy);border-radius:16px 16px 8px 8px;padding:14px;box-shadow:0 20px 40px #19236855}
+.marq{background:linear-gradient(90deg,var(--sky),var(--royal));border-radius:10px;text-align:center;color:#fff;font:900 16px var(--display);letter-spacing:.04em;padding:8px}
+.marq small{display:block;font:700 10px var(--btn);letter-spacing:.14em;color:var(--lime)}
+.glass{position:relative;height:230px;margin-top:10px;border-radius:10px;background:linear-gradient(#0B1A4F,#1B2A7A);overflow:hidden;border:3px solid #ffffff22}
+.rail{position:absolute;top:8px;left:8px;right:8px;height:6px;background:#9AA3D6;border-radius:3px}
+.clawarm{position:absolute;top:8px;left:30%;width:40px;transition:left .9s ease}
+.clawarm .cable{width:3px;height:30px;background:#C9D0FF;margin:0 auto;transition:height .9s ease}
+.clawarm .hand{width:40px;height:22px;border:4px solid #C9D0FF;border-top:0;border-radius:0 0 20px 20px;transition:transform .3s}
+.clawarm.grab .hand{transform:scaleX(.55)}
+.prizes{position:absolute;bottom:0;left:0;right:0;height:70px;display:flex;justify-content:space-around;align-items:flex-end;font-size:34px;padding:0 6px 4px}
+.prizes span{transition:transform .9s ease,opacity .5s}
+.camdot{position:absolute;z-index:3;font:900 10px var(--btn);background:#ED1C24;color:#fff;border-radius:999px;padding:2px 7px;display:flex;gap:4px;align-items:center;opacity:.35;transition:opacity .3s}
+.camdot:before{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+.zone.rec .camdot{opacity:1;animation:blink 1s infinite}
+.sign{margin-top:10px;background:#fff;border-radius:8px;padding:8px 10px;font-size:11px;line-height:1.35;color:var(--navy)}
+.sign b{display:block;font:900 12px var(--btn);letter-spacing:.06em}
+.decal{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:900 11px var(--btn);letter-spacing:.2em;color:#fff;text-shadow:0 1px 2px #000}
+.clawctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.render{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;min-height:30px}
+.render span{font:700 12px var(--btn);border-radius:999px;padding:4px 11px;background:var(--mist);opacity:.35;transition:opacity .3s,background .3s}
+.render span.on{opacity:1;background:var(--lime)}
+.legal{list-style:none;display:grid;gap:8px;margin-top:16px}
+.legal li{font-size:13.5px;background:var(--mist);border-radius:12px;padding:9px 12px}
+.legal b{font:900 13px var(--btn);text-transform:uppercase;margin-right:6px}
+@media (max-width:860px){.claw{grid-template-columns:1fr;padding:18px}}
 /* ---------- steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;counter-reset:s}
 .step{background:var(--mist);border-radius:var(--r);padding:22px;position:relative}
@@ -507,6 +538,33 @@ footer a{color:#fff}
         <h3>Watch how it <em>works</em></h3>
         <p>A 76-second explainer: cameras around the hole film every putt, the system edits the best moment automatically, and the guest walks away with a clip worth posting.</p>
         <ol><li>Cameras capture every angle of the shot</li><li>The edit happens on its own, no one at a keyboard</li><li>Guests get their clip and share it, tagging Off The Wall</li><li>Play, post, come back</li></ol>
+      </div>
+    </div>
+    <div class="claw" id="clawcam">
+      <div class="zone" id="zone">
+        <span class="camdot" style="left:10px;top:10px">CAM 1 · CLAW POV</span>
+        <span class="camdot" style="right:10px;top:10px">CAM 2 · FACE</span>
+        <span class="camdot" style="left:10px;top:160px">CAM 3 · SIDE</span>
+        <span class="camdot" style="right:10px;top:250px">CAM 4 · CHUTE</span>
+        <div class="cab">
+          <div class="marq"><small>MULTICAM PILOT</small>CLAW CAM</div>
+          <div class="glass"><div class="rail"></div><div class="clawarm" id="arm"><div class="cable" id="cable"></div><div class="hand"></div></div>
+            <div class="prizes" id="prizes"><span>🧸</span><span>🦄</span><span>🐙</span><span>🦖</span></div></div>
+          <div class="sign"><b>📹 CAMERA ZONE</b>Cameras record while this game is played. Step inside the marked area only if you agree to be filmed. Clips are private to you unless you choose to share.</div>
+        </div>
+        <span class="decal">CAMERA ZONE · CAMERA ZONE</span>
+      </div>
+      <div>
+        <h3>Pilot idea: <em>Claw Cam</em></h3>
+        <p>Start MultiCam on one claw machine. The cabinet is wrapped and marked as a camera zone, with posted notice and a floor decal around the play area. Swiping a game card starts a few cameras: one inside the claw, one on the player's face, a side angle and one on the prize chute. Seconds after the last grab, the player gets a slick edited clip with slow-mo on the drop and the win (or the near miss).</p>
+        <div class="clawctl"><button class="btn btn-lime" type="button" id="clawBtn">Swipe card &amp; play</button><span style="font-size:13px;color:var(--muted)" id="clawMsg">Cameras idle</span></div>
+        <div class="render" id="render"><span>4 angles recorded</span><span>Synced</span><span>Slow-mo on the grab</span><span>OTW branding</span><span>Clip sent by QR / text</span></div>
+        <ul class="legal">
+          <li><b>Notice</b>Signs on the cabinet and a floor decal mark exactly where filming happens, so no one is recorded without warning.</li>
+          <li><b>Consent</b>The player opts in at the card swipe to receive the clip. Kids' clips go to the parent's phone.</li>
+          <li><b>Private by default</b>Nothing is posted publicly unless the guest shares it or approves it for Off The Wall's feeds.</li>
+          <li><b>Reviewed</b>Signage wording, consent flow and how long clips are kept would be confirmed with counsel before the pilot.</li>
+        </ul>
       </div>
     </div>
     <p class="note">Concept for Off The Wall. MultiCam is Elettro's multi-camera capture and auto-edit system, now in development; we'd start with a pilot hole at one location and set placement and hardware after a site walk.</p>
@@ -945,6 +1003,25 @@ footer a{color:#fff}
     const song=v('iSong').value.trim()||'Untitled', artist=v('iArtist').value.trim()||'New artist', f=v('iFile').files[0];
     done.innerHTML=`<b>Demo: here's what we'd receive</b>"${esc(song)}" by ${esc(artist)} · ${esc(v('iVibe').value)} · licensed for ${esc(uses.join(', ')||'nothing yet')}${f?' · file '+esc(f.name):''}. In the real form, this goes to review and then to a written agreement.`;
     done.classList.add('on');});
+
+
+  /* ---------- Claw Cam pilot ---------- */
+  const clawBtn=document.getElementById('clawBtn'),zone=document.getElementById('zone'),arm=document.getElementById('arm'),cable=document.getElementById('cable'),clawMsg=document.getElementById('clawMsg'),rsteps=[...document.getElementById('render').children],prizes=[...document.getElementById('prizes').children];
+  let clawBusy=false;
+  clawBtn.addEventListener('click',()=>{ if(clawBusy)return;clawBusy=true;clawBtn.disabled=true;
+    rsteps.forEach(r=>r.classList.remove('on'));prizes.forEach(p=>p.style.transform='');
+    const pick=Math.floor(Math.random()*prizes.length), x=[8,32,56,78][pick];
+    zone.classList.add('rec');clawMsg.textContent='● Recording on 4 cameras';
+    const at=(ms,f)=>setTimeout(f,reduce?0:ms);
+    at(200,()=>{arm.style.left=x+'%'});
+    at(1200,()=>{cable.style.height='150px'});
+    at(2200,()=>{arm.classList.add('grab');prizes[pick].style.transform='translateY(-6px)'});
+    at(2600,()=>{cable.style.height='30px';prizes[pick].style.transform='translateY(-150px)'});
+    at(3600,()=>{arm.style.left='8%';prizes[pick].style.opacity='0'});
+    at(4600,()=>{arm.classList.remove('grab');prizes[pick].style.transform='';prizes[pick].style.opacity='';zone.classList.remove('rec');clawMsg.textContent='Rendering your clip…'});
+    rsteps.forEach((r,i)=>at(4800+i*450,()=>r.classList.add('on')));
+    at(4800+rsteps.length*450,()=>{clawMsg.textContent='✓ Clip ready: "Claw Cam · Off The Wall Davie"';clawBusy=false;clawBtn.disabled=false;arm.style.left='30%'});
+  });
 
 })();
 </script>
