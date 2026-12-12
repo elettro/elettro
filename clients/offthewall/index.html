@@ -148,6 +148,14 @@ h2.big span{color:var(--sky)}
 .chip{font-family:var(--btn);font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px;background:#ffffff18;border:1px solid #ffffff2a}
 .chip.ok{background:var(--lime);color:var(--navy);border-color:var(--lime)}
 
+/* multicam explainer video */
+.mcvid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:36px;align-items:center;margin-top:40px;background:var(--mist);border-radius:22px;padding:24px}
+.mcvid video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;display:block;box-shadow:0 20px 40px #19236833}
+.mcvid h3{font:900 clamp(24px,3vw,36px)/1 var(--display);text-transform:uppercase}
+.mcvid h3 em{font-style:normal;color:var(--lime)}
+.mcvid p{font-size:15px;color:var(--muted);margin-top:12px;max-width:520px}
+.mcvid ol{margin:14px 0 0 20px;font-size:14.5px;display:grid;gap:6px}
+@media (max-width:760px){.mcvid{grid-template-columns:1fr;padding:16px}.mcvid video{max-width:340px;margin:0 auto}}
 /* ---------- steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;counter-reset:s}
 .step{background:var(--mist);border-radius:var(--r);padding:22px;position:relative}
@@ -490,6 +498,16 @@ footer a{color:#fff}
         <li><span class="ic">📲</span><div><h4>Guests take it home</h4><p>A QR code at the hole lets families grab their own clip and share it, and every share tags Off The Wall. Approved clips also flow into your own feeds.</p></div></li>
         <li><span class="ic">🎂</span><div><h4>Made for birthdays</h4><p>Add a "Birthday Highlight Reel" to party packages: the birthday kid's best moments, cut and delivered before the cake is done.</p></div></li>
       </ul>
+    </div>
+    <div class="mcvid">
+      <video controls playsinline preload="metadata" poster="multicam-explainer-poster.jpg" aria-label="Explainer video: how automated cameras edit your mini golf game">
+        <source src="multicam-explainer.mp4" type="video/mp4">
+      </video>
+      <div>
+        <h3>Watch how it <em>works</em></h3>
+        <p>A 76-second explainer: cameras around the hole film every putt, the system edits the best moment automatically, and the guest walks away with a clip worth posting.</p>
+        <ol><li>Cameras capture every angle of the shot</li><li>The edit happens on its own, no one at a keyboard</li><li>Guests get their clip and share it, tagging Off The Wall</li><li>Play, post, come back</li></ol>
+      </div>
     </div>
     <p class="note">Concept for Off The Wall. MultiCam is Elettro's multi-camera capture and auto-edit system, now in development; we'd start with a pilot hole at one location and set placement and hardware after a site walk.</p>
   </section>
