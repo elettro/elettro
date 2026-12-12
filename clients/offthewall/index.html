@@ -187,6 +187,25 @@ h2.big span{color:var(--sky)}
 .legal li{font-size:13.5px;background:var(--mist);border-radius:12px;padding:9px 12px}
 .legal b{font:900 13px var(--btn);text-transform:uppercase;margin-right:6px}
 @media (max-width:860px){.claw{grid-template-columns:1fr;padding:18px}}
+/* wristband zones */
+.band2{margin-top:24px;background:var(--navy);color:#fff;border-radius:22px;padding:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:start}
+.band2 h3{font:900 clamp(24px,3vw,36px)/1 var(--display);text-transform:uppercase}
+.band2 h3 em{font-style:normal;color:var(--lime)}
+.band2>div>p{font-size:15px;color:#C9D0FF;margin-top:12px}
+.fmap{position:relative;aspect-ratio:4/3;background:#0B1240;border-radius:16px;border:1px solid #ffffff22;overflow:hidden}
+.fz{position:absolute;border:2px dashed #ffffff44;border-radius:12px;padding:6px 8px;font:900 11px var(--btn);letter-spacing:.06em;text-transform:uppercase;color:#C9D0FF;transition:background .3s,border-color .3s,color .3s}
+.fz i{font-style:normal;display:block;font-size:20px;margin-top:2px}
+.fz:after{content:'📹';position:absolute;right:6px;top:4px;font-size:12px;opacity:.6}
+.fz.hot{background:#86C44033;border-color:var(--lime);color:#fff}
+.guest{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px #86C44044;z-index:3;transition:left 1.1s ease,top 1.1s ease;display:grid;place-items:center;font-size:11px}
+.reel{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;min-height:34px}
+.reel span{font:700 12px var(--btn);border-radius:8px;padding:6px 10px;background:#ffffff14;border:1px solid #ffffff2a;animation:in .4s ease both}
+.reel span.fin{background:var(--lime);color:var(--navy);border-color:var(--lime)}
+.how3{display:grid;gap:8px;margin-top:16px}
+.how3 div{background:#ffffff10;border:1px solid #ffffff1f;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#D6DBFF}
+.how3 b{display:block;font:900 13px var(--btn);text-transform:uppercase;color:#fff}
+.how3 small{font:700 10px var(--btn);letter-spacing:.08em;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--sky);color:#fff}
+@media (max-width:900px){.band2{grid-template-columns:1fr;padding:18px}}
 /* ---------- steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;counter-reset:s}
 .step{background:var(--mist);border-radius:var(--r);padding:22px;position:relative}
@@ -565,6 +584,24 @@ footer a{color:#fff}
           <li><b>Private by default</b>Nothing is posted publicly unless the guest shares it or approves it for Off The Wall's feeds.</li>
           <li><b>Reviewed</b>Signage wording, consent flow and how long clips are kept would be confirmed with counsel before the pilot.</li>
         </ul>
+      </div>
+    </div>
+    <div class="band2" id="wristband">
+      <div>
+        <h3>Next: <em>wristband</em> camera zones</h3>
+        <p>Take MultiCam beyond one hole. Cameras cover clearly labeled zones around the building: the trampoline court, the soccer and dodgeball area, laser tag, the claw machine, the party rooms. Guests who opt in wear a camera wristband. Each time the band shows they entered a zone, the system knows which camera footage is theirs, and at the end of the visit it cuts one personal "My Day at Off The Wall" video.</p>
+        <div class="fmap" id="fmap" aria-label="Facility map demo: a guest with a wristband moves through camera zones and a personal reel builds"></div>
+        <div class="clawctl"><button class="btn btn-lime" type="button" id="bandBtn">Replay the visit</button><span style="font-size:13px;color:#C9D0FF" id="bandMsg">Band scanned at check-in</span></div>
+        <div class="reel" id="reel" aria-live="polite"></div>
+      </div>
+      <div>
+        <div class="how3">
+          <div><b>Tap-in zones <small>SIMPLEST</small></b>Guests tap the band on a reader at each zone's entrance (NFC or RFID). It's reliable, cheap, and makes the opt-in obvious.</div>
+          <div><b>Hands-free bands <small>SMOOTHER</small></b>Bluetooth or ultra-wideband beacons notice the band as the guest walks in, with no tap needed. It costs more hardware but captures more moments.</div>
+          <div><b>Tied to the waiver</b>The band links to the guest's check-in and waiver record, so the finished video goes to the right parent's phone.</div>
+          <div><b>Privacy built in</b>Only banded guests get compiled videos. Every zone is signed as a camera area, and clips stay private unless the family shares them.</div>
+        </div>
+        <p class="note" style="color:#C9D0FF;border-left-color:var(--lime)">Concept. The right band technology, and whether it can use Off The Wall's existing check-in system, would be chosen during the pilot.</p>
       </div>
     </div>
     <p class="note">Concept for Off The Wall. MultiCam is Elettro's multi-camera capture and auto-edit system, now in development; we'd start with a pilot hole at one location and set placement and hardware after a site walk.</p>
@@ -1022,6 +1059,26 @@ footer a{color:#fff}
     rsteps.forEach((r,i)=>at(4800+i*450,()=>r.classList.add('on')));
     at(4800+rsteps.length*450,()=>{clawMsg.textContent='✓ Clip ready: "Claw Cam · Off The Wall Davie"';clawBusy=false;clawBtn.disabled=false;arm.style.left='30%'});
   });
+
+
+  /* ---------- Wristband zones ---------- */
+  const ZONES=[['Check-in','🎟️',4,6,22,22],['Trampoline court','🤸',30,6,38,34],['Soccer &amp; dodgeball','⚽',72,6,24,34],['Claw Cam','🧸',4,34,22,24],['Laser tag','🔫',4,64,30,30],['Arcade','🕹️',38,48,26,22],['Party room','🎂',68,48,28,46],['Putt Putt hole 7','⛳',38,74,26,20]];
+  const fmap=document.getElementById('fmap');
+  fmap.innerHTML=ZONES.map((z,i)=>`<div class="fz" id="fz${i}" style="left:${z[2]}%;top:${z[3]}%;width:${z[4]}%;height:${z[5]}%">${z[0]}<i>${z[1]}</i></div>`).join('')+'<div class="guest" id="guest" style="left:15%;top:17%">⌚</div>';
+  const route=[0,1,2,5,3,7,4,6], guest=document.getElementById('guest'), reel=document.getElementById('reel'), bandMsg=document.getElementById('bandMsg'), bandBtn=document.getElementById('bandBtn');
+  let bandTimers=[];
+  function visit(){ bandTimers.forEach(clearTimeout);bandTimers=[];reel.innerHTML='';bandBtn.disabled=true;
+    route.forEach((zi,k)=>bandTimers.push(setTimeout(()=>{const z=ZONES[zi];
+      document.querySelectorAll('.fz').forEach(f=>f.classList.remove('hot'));document.getElementById('fz'+zi).classList.add('hot');
+      guest.style.left=(z[2]+z[4]/2)+'%';guest.style.top=(z[3]+z[5]/2+4)+'%';
+      bandMsg.textContent=k?'Band seen in '+z[0].replace('&amp;','&')+': cameras tagging clips':'Band scanned at check-in';
+      if(k)reel.insertAdjacentHTML('beforeend',`<span>${z[1]} ${z[0]}</span>`);
+    },reduce?0:k*1500)));
+    bandTimers.push(setTimeout(()=>{document.querySelectorAll('.fz').forEach(f=>f.classList.remove('hot'));
+      reel.insertAdjacentHTML('beforeend','<span class="fin">✓ "My Day at Off The Wall" · 0:45 · sent to parent</span>');bandMsg.textContent='Visit over: personal video rendered';bandBtn.disabled=false},reduce?0:route.length*1500+400));
+  }
+  bandBtn.addEventListener('click',visit);
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){visit();o.disconnect()}}),{threshold:.35}).observe(fmap);
 
 })();
 </script>
