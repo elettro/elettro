@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#192368">
+<title>Off The Wall × Elettro | One Place. Every Location. Endless Content.</title>
+<meta name="claude:search" content="A pitch microsite in a trampoline-park brand style, white with navy, lime and sky blue. Visitors click through a live multi-camera mini-golf demo, a social media dashboard that filters posts by location, and a Dropbox-style folder where dropping a file shows what a brand knowledge base learns. Similar to an agency proposal landing page.">
+<meta name="description" content="A proposal from Elettro for Off The Wall Gamezone: Putt Putt MultiCam, Elettro OS for 4 locations and 11 social accounts, and a Smart Brand Knowledge Base fed from Dropbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Titillium+Web:wght@600;700;900&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#192368;      /* OTW primary text + buttons */
+  --deep:#082F7B;      /* OTW deep blue */
+  --royal:#3245CE;     /* OTW gradient blue */
+  --sky:#009DDC;       /* OTW sky blue */
+  --sky-hi:#00B6FF;    /* OTW bright blue */
+  --lime:#86C440;      /* OTW lime top bar + buttons */
+  --lime-hi:#A1D329;
+  --paper:#FFFFFF;
+  --mist:#F0F0F0;
+  --line:#E3E5EF;
+  --muted:#5B6390;
+  --r:18px;
+  --display:'Unbounded','Arial Black',Impact,sans-serif;
+  --btn:'Titillium Web','Arial Narrow',sans-serif;
+  --body:'Lexend',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:var(--body);color:var(--navy);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--sky-hi);outline-offset:3px}
+
+/* ---------- OTW-style top bar + header ---------- */
+.topbar{position:sticky;top:0;z-index:50;padding:10px 0 0;background:#fffffff2;backdrop-filter:blur(12px)}
+.pillbar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--lime);border-radius:14px;padding:6px 6px 6px 18px;font-size:13px;font-weight:500}
+.pillbar .loc{display:flex;gap:18px;flex-wrap:wrap}
+.pillbar .loc span:before{content:'📍';margin-right:6px}
+.pillbar a.cta{background:var(--navy);color:#fff;border-radius:10px;padding:8px 16px;font-family:var(--btn);font-weight:700;font-size:14px;white-space:nowrap}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:20px}
+.lockup{display:flex;align-items:center;gap:14px}
+.otw-mark{font-family:var(--display);font-weight:900;line-height:.82;letter-spacing:-.02em;font-size:22px;transform:rotate(-4deg)}
+.otw-mark b{color:var(--lime);display:block}
+.otw-mark i{font-style:normal;color:var(--sky);display:block}
+.otw-mark small{display:block;font-family:var(--btn);font-weight:900;color:var(--navy);font-size:11px;letter-spacing:.18em;margin-top:4px;transform:rotate(4deg)}
+.x{font-family:var(--btn);font-weight:900;color:var(--muted);font-size:18px}
+.lockup img{height:30px;width:auto}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:14px;font-weight:500}
+.nav ul a:hover{color:var(--sky)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--btn);font-weight:700;font-size:16px;border-radius:12px;padding:12px 22px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #19236822}
+.btn-lime{background:var(--lime);color:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-sky{background:var(--sky);color:#fff}
+.btn-ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;border-radius:22px;overflow:hidden;min-height:600px;display:flex;align-items:flex-end;color:#fff;
+  background:
+    radial-gradient(60% 70% at 85% 20%,#00B6FF66,transparent 60%),
+    radial-gradient(50% 60% at 10% 90%,#86C44055,transparent 60%),
+    linear-gradient(135deg,var(--navy) 0%,var(--deep) 45%,var(--royal) 100%)}
+.hero:before{content:'';position:absolute;inset:0;opacity:.18;
+  background-image:linear-gradient(#ffffff22 1px,transparent 1px),linear-gradient(90deg,#ffffff22 1px,transparent 1px);background-size:44px 44px;
+  mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.hero-inner{position:relative;z-index:2;padding:64px 56px;width:100%;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.kicker:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #86C44044;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #86C44000}}
+.hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(44px,7vw,104px);line-height:.92;letter-spacing:-.02em;margin:22px 0 22px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero h1 span{color:var(--sky-hi)}
+.hero p.lead{font-size:18px;font-weight:300;max-width:560px;color:#E6E9FF}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stat-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#ffffff14;border:1px solid #ffffff2a;border-radius:var(--r);padding:20px;backdrop-filter:blur(6px)}
+.stat b{display:block;font-family:var(--display);font-weight:900;font-size:46px;line-height:1;color:#fff}
+.stat b.l{color:var(--lime)}.stat b.s{color:var(--sky-hi)}
+.stat span{font-size:13px;color:#D6DBFF}
+
+/* ---------- 3-up feature cards (like OTW "Jump / Eat / Play") ---------- */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0 0}
+.tcard{border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s;background:#fff}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px #19236814}
+.tcard .tag{font-family:var(--btn);font-weight:900;font-size:13px;letter-spacing:.08em;color:var(--sky)}
+.tcard h3{font-family:var(--btn);font-weight:900;font-size:26px;text-transform:uppercase;line-height:1.05}
+.tcard p{font-size:14px;color:var(--muted)}
+.tcard .go{margin-top:auto;font-family:var(--btn);font-weight:700;color:var(--navy)}
+.tcard.l{border-top:6px solid var(--lime)}.tcard.s{border-top:6px solid var(--sky)}.tcard.n{border-top:6px solid var(--navy)}
+
+/* ---------- sections ---------- */
+section.block{padding:110px 0 30px}
+.eyebrow{font-family:var(--btn);font-weight:900;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);display:flex;align-items:center;gap:10px}
+.eyebrow .num{background:var(--navy);color:#fff;border-radius:8px;padding:2px 9px}
+h2.big{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(34px,4.6vw,64px);line-height:.98;letter-spacing:-.015em;margin:14px 0 18px}
+h2.big em{font-style:normal;color:var(--lime)}
+h2.big span{color:var(--sky)}
+.intro{font-size:18px;font-weight:300;max-width:760px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:46px}
+.points{list-style:none;display:grid;gap:14px}
+.points li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.points .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--mist)}
+.points li:nth-child(3n+1) .ic{background:#86C44026}.points li:nth-child(3n+2) .ic{background:#009DDC22}.points li:nth-child(3n) .ic{background:#19236814}
+.points h4{font-family:var(--btn);font-weight:900;font-size:19px;text-transform:uppercase;line-height:1.2}
+.points p{font-size:14px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:18px;border-left:3px solid var(--lime);padding-left:12px}
+
+/* ---------- MULTICAM demo ---------- */
+.mc{background:linear-gradient(160deg,var(--navy),var(--deep));border-radius:22px;padding:18px;color:#fff;box-shadow:0 30px 60px #19236833}
+.mc-top{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 14px;font-size:12px}
+.rec{display:flex;align-items:center;gap:8px;font-family:var(--btn);font-weight:700;letter-spacing:.1em}
+.rec:before{content:'';width:10px;height:10px;border-radius:50%;background:#ED1C24;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.mc-program{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0B1A4F}
+.mc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.cam{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#0B1A4F;cursor:pointer;border:2px solid transparent;transition:border-color .2s}
+.cam.on{border-color:var(--lime)}
+.cam .lbl,.mc-program .lbl{position:absolute;left:8px;top:6px;font-family:var(--btn);font-weight:900;font-size:11px;letter-spacing:.08em;background:#00000066;padding:2px 7px;border-radius:6px;z-index:3}
+.mc-program .lbl{background:var(--lime);color:var(--navy);font-size:13px;padding:4px 10px;left:12px;top:10px}
+.mc-program .tc{position:absolute;right:12px;top:10px;z-index:3;font-family:var(--btn);font-weight:700;font-size:13px;background:#00000066;padding:4px 10px;border-radius:6px}
+/* illustrated mini-golf hole, drawn per camera angle */
+.scene{position:absolute;inset:0;transition:transform .6s ease}
+.green{position:absolute;border-radius:40% 55% 45% 50%;background:radial-gradient(circle at 40% 40%,var(--lime-hi),var(--lime) 60%,#5E9A2A);}
+.wall{position:absolute;background:var(--sky);border-radius:6px;box-shadow:inset 0 -4px 0 #0077AA}
+.hole{position:absolute;width:6%;aspect-ratio:1;border-radius:50%;background:#071240;box-shadow:inset 0 2px 3px #000}
+.flag{position:absolute;width:2px;background:#fff}
+.flag:after{content:'';position:absolute;left:2px;top:0;border-left:14px solid #ED1C24;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.ball{position:absolute;width:3.2%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0006;animation:roll 4s ease-in-out infinite}
+@keyframes roll{0%{left:14%;top:72%}55%{left:52%;top:52%}85%,100%{left:73%;top:33%;transform:scale(.7);opacity:0}}
+.neon{position:absolute;inset:0;background:radial-gradient(40% 50% at 80% 10%,#00B6FF55,transparent),radial-gradient(40% 40% at 10% 0%,#3245CE77,transparent)}
+.player{position:absolute;bottom:0;width:16%;height:58%;}
+.player:before{content:'';position:absolute;left:30%;top:0;width:40%;aspect-ratio:1;border-radius:50%;background:#F2C9A0}
+.player:after{content:'';position:absolute;left:18%;top:26%;width:64%;height:74%;border-radius:40% 40% 8px 8px;background:var(--sky-hi)}
+.reaction{position:absolute;font-size:28px;animation:pop 4s infinite}
+@keyframes pop{0%,70%{transform:scale(0)}80%{transform:scale(1.3)}100%{transform:scale(1)}}
+.mc-timeline{margin-top:12px;background:#ffffff10;border-radius:12px;padding:10px 12px}
+.mc-timeline .row{display:flex;gap:3px;height:16px}
+.mc-timeline .seg{border-radius:4px;flex:1;opacity:.85}
+.mc-timeline .cap{display:flex;justify-content:space-between;font-size:11px;color:#C9D0FF;margin-top:6px}
+.c1{background:var(--lime)}.c2{background:var(--sky-hi)}.c3{background:#fff}.c4{background:var(--royal)}
+.mc-out{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chip{font-family:var(--btn);font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px;background:#ffffff18;border:1px solid #ffffff2a}
+.chip.ok{background:var(--lime);color:var(--navy);border-color:var(--lime)}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;counter-reset:s}
+.step{background:var(--mist);border-radius:var(--r);padding:22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);font-family:var(--display);font-weight:900;font-size:42px;color:var(--lime);line-height:1}
+.step h4{font-family:var(--btn);font-weight:900;text-transform:uppercase;font-size:18px;margin:10px 0 4px}
+.step p{font-size:13.5px;color:var(--muted)}
+
+/* ---------- ELETTRO OS dashboard ---------- */
+.os-shell{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px #19236822;overflow:hidden;margin-top:46px}
+.os-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--navy);color:#fff;flex-wrap:wrap}
+.os-bar .t{font-family:var(--btn);font-weight:900;letter-spacing:.06em;font-size:15px;display:flex;align-items:center;gap:10px}
+.os-bar .t i{font-style:normal;background:var(--lime);color:var(--navy);border-radius:6px;padding:1px 8px;font-size:12px}
+.auto{display:flex;align-items:center;gap:10px;font-size:13px}
+.switch{width:46px;height:26px;border-radius:99px;background:var(--lime);position:relative;border:0;cursor:pointer}
+.switch:after{content:'';position:absolute;top:3px;left:23px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.switch[aria-checked=false]{background:#6B739F}.switch[aria-checked=false]:after{left:3px}
+.os-body{display:grid;grid-template-columns:260px 1fr}
+.os-side{border-right:1px solid var(--line);padding:16px;background:#FAFBFF}
+.os-side h5{font-family:var(--btn);font-weight:900;font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:4px 0 10px}
+.locbtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;border-radius:12px;border:1px solid transparent;background:none;cursor:pointer;font:500 14px var(--body);color:var(--navy);text-align:left}
+.locbtn small{font-size:11px;color:var(--muted)}
+.locbtn .n{font-family:var(--btn);font-weight:900;background:var(--mist);border-radius:8px;padding:0 8px;font-size:13px}
+.locbtn.on{background:#fff;border-color:var(--line);box-shadow:0 4px 12px #1923680f}
+.locbtn.on .n{background:var(--lime)}
+.os-main{padding:18px}
+.os-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{font-family:var(--display);font-weight:900;font-size:26px;display:block;line-height:1.1}
+.kpi span{font-size:12px;color:var(--muted)}
+.accts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.acct{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:12.5px;transition:opacity .2s}
+.acct .dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 11px var(--btn)}
+.ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}.fb{background:#1877F2}.tt{background:#111}
+.acct.dim{opacity:.28}
+.queue{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{background:var(--mist);border-radius:12px;padding:8px;min-height:150px}
+.day h6{font:900 12px var(--btn);letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.post{border-radius:9px;padding:6px 8px;font-size:11px;line-height:1.3;margin-bottom:6px;background:#fff;border-left:4px solid var(--sky);box-shadow:0 2px 6px #19236810;animation:in .4s ease both}
+.post.l{border-left-color:var(--lime)}.post.n{border-left-color:var(--navy)}
+.post small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.os-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.os-foot b{color:var(--navy)}
+
+/* ---------- DROPBOX KB ---------- */
+.kb{display:grid;grid-template-columns:1fr 90px 1fr;gap:0;align-items:center;margin-top:46px}
+.panel{border-radius:22px;padding:20px;min-height:420px}
+.drop{background:#F5F8FF;border:1px solid var(--line)}
+.drop .hd{display:flex;align-items:center;gap:10px;font:900 15px var(--btn);margin-bottom:14px}
+.dbx{width:30px;height:30px;border-radius:8px;background:#0061FE;display:grid;place-items:center}
+.tree{list-style:none;font-size:13.5px}
+.tree li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px}
+.tree li.sub{padding-left:34px;color:var(--muted)}
+.tree li.new{background:#86C44022;animation:flash 2.4s infinite}
+@keyframes flash{50%{background:#86C44044}}
+.tree .badge{margin-left:auto;font:700 11px var(--btn);background:var(--lime);color:var(--navy);border-radius:999px;padding:1px 9px}
+.dropzone{margin-top:12px;border:2px dashed #B9C2E6;border-radius:14px;padding:16px;text-align:center;font-size:13px;color:var(--muted);transition:background .2s,border-color .2s;cursor:pointer}
+.dropzone.hot{background:#86C4401f;border-color:var(--lime);color:var(--navy)}
+.flow{display:flex;flex-direction:column;align-items:center;gap:6px}
+.flow i{display:block;width:44px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sky),var(--lime));background-size:200% 100%;animation:flowx 1.2s linear infinite}
+@keyframes flowx{to{background-position:-200% 0}}
+.brain{background:linear-gradient(150deg,var(--navy),var(--royal));color:#fff}
+.brain .hd{font:900 15px var(--btn);letter-spacing:.06em;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.brain .hd span{background:var(--lime);color:var(--navy);border-radius:6px;padding:1px 8px;font-size:12px}
+.facts{display:grid;gap:8px}
+.fact{background:#ffffff14;border:1px solid #ffffff24;border-radius:12px;padding:10px 12px;font-size:13px}
+.fact b{display:block;font:900 11px var(--btn);letter-spacing:.12em;color:var(--lime);text-transform:uppercase;margin-bottom:2px}
+.swatches{display:flex;gap:6px;margin-top:6px}
+.swatches i{width:28px;height:28px;border-radius:8px;border:2px solid #ffffff55}
+.ask{margin-top:12px;background:#fff;color:var(--navy);border-radius:14px;padding:12px;font-size:13px}
+.ask q{display:block;font-weight:600;quotes:none;margin-bottom:6px}
+.ask p{color:var(--muted);min-height:40px}
+
+/* ---------- why / proof ---------- */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.why div{border-radius:var(--r);padding:24px;background:var(--mist)}
+.why h4{font:900 20px var(--btn);text-transform:uppercase;margin-bottom:6px}
+.why p{font-size:14px;color:var(--muted)}
+
+/* ---------- CTA ---------- */
+.cta-band{margin:110px 0 0;border-radius:22px;background:var(--lime);padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.cta-band h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(32px,4vw,56px);line-height:.98}
+.cta-band p{font-size:16px;margin-top:12px}
+.cta-band .actions{display:flex;flex-direction:column;gap:10px}
+.cta-band .btn{justify-content:center;font-size:18px;padding:16px}
+footer{margin-top:40px;background:var(--navy);color:#C9D0FF;padding:40px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:26px;width:auto}
+footer a{color:#fff}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .hero-inner,.split,.cta-band{grid-template-columns:1fr}
+  .trio,.why{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .os-body{grid-template-columns:1fr}
+  .os-side{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .os-side h5{grid-column:1/-1}
+  .queue{grid-template-columns:repeat(3,1fr)}
+  .kb{grid-template-columns:1fr}
+  .flow{flex-direction:row;padding:14px 0;justify-content:center}
+  .flow i{transform:rotate(90deg)}
+  .nav ul{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .pillbar .loc span:nth-child(n+3){display:none}
+  .hero-inner{padding:36px 22px}
+  .os-kpis{grid-template-columns:1fr 1fr}
+  .queue{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .cta-band{padding:30px}
+  .mc-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="pillbar">
+      <div class="loc"><span>Kendall</span><span>Davie</span><span>Coconut Creek</span><span>Woodland Hills</span></div>
+      <a class="cta" href="#start">Book a walkthrough</a>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a class="lockup" href="#top" aria-label="Off The Wall and Elettro">
+        <span class="otw-mark" aria-hidden="true"><b>Off The</b><i>Wall</i><small>GAMEZONE</small></span>
+        <span class="x">×</span>
+        <img src="../../images/Elettro-logo-black.png" alt="Elettro">
+      </a>
+      <ul>
+        <li><a href="#multicam">Putt Putt MultiCam</a></li>
+        <li><a href="#os">Elettro OS</a></li>
+        <li><a href="#kb">Dropbox Brand Brain</a></li>
+        <li><a href="#start">Next steps</a></li>
+      </ul>
+      <a class="btn btn-lime" href="#start">Let's Play</a>
+    </nav>
+  </div>
+</div>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="kicker">A proposal for Off The Wall Gamezone</span>
+        <h1>Jump. Play.<br><em>Post.</em> <span>Repeat.</span></h1>
+        <p class="lead">Every putt, jump and high score at all four Off The Wall locations turned into content, posted to every account, on brand, without anyone on your team stopping to run social media.</p>
+        <div class="actions">
+          <a class="btn btn-lime" href="#multicam">See the MultiCam ›</a>
+          <a class="btn btn-ghost" href="#os" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff">How Elettro OS runs it</a>
+        </div>
+      </div>
+      <div class="stat-stack" aria-label="At a glance">
+        <div class="stat"><b class="l">4</b><span>locations, one control room</span></div>
+        <div class="stat"><b class="s">11</b><span>social accounts, posted on autopilot</span></div>
+        <div class="stat"><b>1</b><span>Dropbox folder feeding the whole brand</span></div>
+        <div class="stat"><b class="l">0</b><span>editors needed for the daily feed</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="trio">
+    <a class="tcard l" href="#multicam"><span class="tag">01 · CAPTURE</span><h3>Putt Putt MultiCam</h3><p>Fixed cameras around the course record every round from several angles and cut the best moments into shareable clips automatically.</p><span class="go">See it ›</span></a>
+    <a class="tcard s" href="#os"><span class="tag">02 · PUBLISH</span><h3>Elettro OS</h3><p>One dashboard for Kendall, Davie, Coconut Creek and Woodland Hills. Each location keeps its local voice; the brand stays one brand.</p><span class="go">See it ›</span></a>
+    <a class="tcard n" href="#kb"><span class="tag">03 · REMEMBER</span><h3>Smart Brand Brain</h3><p>Drop photos, menus, promos and logos into Dropbox like you already do. Elettro OS learns from them and uses them in every post.</p><span class="go">See it ›</span></a>
+  </div>
+
+  <!-- 01 MULTICAM -->
+  <section class="block reveal" id="multicam">
+    <div class="eyebrow"><span class="num">01</span> Capture</div>
+    <h2 class="big">Putt Putt <em>MultiCam</em></h2>
+    <p class="intro">Guests already film each other. MultiCam does it better: several fixed cameras watch a signature hole, sync every angle, and an AI director cuts the putt, the reaction and the celebration into a vertical clip, branded Off The Wall, ready for Reels and TikTok.</p>
+
+    <div class="split">
+      <div class="mc" aria-label="MultiCam demo: four camera angles cut into one clip">
+        <div class="mc-top"><span class="rec">LIVE · HOLE 7</span><span>Auto-director: <b id="mcMode">ON</b></span></div>
+        <div class="mc-program" id="program">
+          <span class="lbl" id="progLbl">CAM 1 · WIDE</span><span class="tc" id="tc">00:00:00</span>
+        </div>
+        <div class="mc-grid" id="cams"></div>
+        <div class="mc-timeline" aria-hidden="true">
+          <div class="row" id="tl"></div>
+          <div class="cap"><span>Auto edit · 0:15 vertical</span><span>4 angles synced</span></div>
+        </div>
+        <div class="mc-out">
+          <span class="chip ok">✓ OTW branded</span><span class="chip ok">✓ 9:16 Reels / TikTok</span><span class="chip">Guest QR: "Get your clip"</span><span class="chip">Sent to Elettro OS</span>
+        </div>
+      </div>
+
+      <ul class="points">
+        <li><span class="ic">🎥</span><div><h4>Every angle, no camera crew</h4><p>Cameras mounted around a signature hole (or the trampoline court, laser tag entry, the racing games) record every play. Click the angles on the left to see how a single shot looks from each one.</p></div></li>
+        <li><span class="ic">✂️</span><div><h4>An editor that never clocks out</h4><p>The clips sync on their own, the system picks the best angle second by second, adds the Off The Wall look and music, and outputs a finished clip.</p></div></li>
+        <li><span class="ic">📲</span><div><h4>Guests take it home</h4><p>A QR code at the hole lets families grab their own clip and share it, and every share tags Off The Wall. Approved clips also flow into your own feeds.</p></div></li>
+        <li><span class="ic">🎂</span><div><h4>Made for birthdays</h4><p>Add a "Birthday Highlight Reel" to party packages: the birthday kid's best moments, cut and delivered before the cake is done.</p></div></li>
+      </ul>
+    </div>
+    <p class="note">Concept for Off The Wall. MultiCam is Elettro's multi-camera capture and auto-edit system, now in development; we'd start with a pilot hole at one location and set placement and hardware after a site walk.</p>
+  </section>
+
+  <!-- 02 ELETTRO OS -->
+  <section class="block reveal" id="os">
+    <div class="eyebrow"><span class="num">02</span> Publish</div>
+    <h2 class="big">4 Locations. 11 Accounts.<br><span>One Elettro OS.</span></h2>
+    <p class="intro">Right now each location's feed depends on whoever has time that day. Elettro OS plans, writes, designs and posts for every account from one place, autonomously, using your real photos, promos and hours. You review when you want to and stay hands off when you don't.</p>
+
+    <div class="os-shell">
+      <div class="os-bar">
+        <span class="t">ELETTRO OS <i>Off The Wall Gamezone</i></span>
+        <span class="auto">Autopilot <button class="switch" id="auto" role="switch" aria-checked="true" aria-label="Autopilot"></button> <span id="autoTxt">posting on schedule</span></span>
+      </div>
+      <div class="os-body">
+        <div class="os-side" id="locs"><h5>Locations</h5></div>
+        <div class="os-main">
+          <div class="os-kpis">
+            <div class="kpi"><b id="kPosts">0</b><span>posts queued this week</span></div>
+            <div class="kpi"><b id="kAccts">11</b><span>accounts connected</span></div>
+            <div class="kpi"><b id="kHours">0</b><span>staff hours saved / wk (est.)</span></div>
+            <div class="kpi"><b id="kReview">0</b><span>waiting for your OK</span></div>
+          </div>
+          <div class="accts" id="accts" aria-label="Connected accounts"></div>
+          <div class="queue" id="queue" aria-label="This week's post queue"></div>
+        </div>
+      </div>
+      <div class="os-foot"><span>Pick a location on the left to filter. Turn Autopilot off to send every post to review first.</span><span>Brand rules from <b>Smart Brand Brain</b> · last sync <b id="sync">just now</b></span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><h4>Local and on brand</h4><p>Each location posts its own hours, events and deals, with one shared look and voice across the brand.</p></div>
+      <div class="step"><h4>Content that writes itself</h4><p>MultiCam clips, party photos, menu items and promos become captions, carousels and short videos on their own.</p></div>
+      <div class="step"><h4>Approve or autopilot</h4><p>Approve posts from your phone, or let trusted post types (hours, weekly deals, highlight clips) go out on their own.</p></div>
+      <div class="step"><h4>One report</h4><p>See what worked at every location in a single monthly report, and the system shifts toward what gets booked.</p></div>
+    </div>
+  </section>
+
+  <!-- 03 DROPBOX KB -->
+  <section class="block reveal" id="kb">
+    <div class="eyebrow"><span class="num">03</span> Remember</div>
+    <h2 class="big">The Smart Brand Brain,<br>fed by <span>Dropbox</span></h2>
+    <p class="intro">No new software for your managers to learn. They drop files into a shared Dropbox folder, exactly like today. Elettro OS reads every new file, files it, tags it, learns what it means for the brand, and starts using it in posts.</p>
+
+    <div class="kb">
+      <div class="panel drop">
+        <div class="hd"><span class="dbx" aria-hidden="true"><svg width="18" height="16" viewBox="0 0 43 40" fill="#fff"><path d="M12.5 0 0 8.1l8.6 6.9 12.6-7.8L12.5 0zM0 21.9l12.5 8.1 8.7-7.2-12.6-7.8L0 21.9zm21.2.9 8.7 7.2 12.5-8.1-8.6-6.9-12.6 7.8zm21.2-14.7L29.9 0l-8.7 7.2L33.8 15l8.6-6.9zM21.3 24.4l-8.8 7.2-3.7-2.4v2.7l12.5 7.5 12.5-7.5v-2.7l-3.7 2.4-8.8-7.2z"/></svg></span> Dropbox / Off The Wall Brand</div>
+        <ul class="tree" id="tree">
+          <li>📁 Logos &amp; Brand Guide</li>
+          <li>📁 Kendall</li>
+          <li class="sub">🖼️ party-room-saturday.jpg</li>
+          <li>📁 Davie</li>
+          <li>📁 Coconut Creek</li>
+          <li>📁 Woodland Hills</li>
+          <li>📁 Menus &amp; Pricing</li>
+          <li>📁 Promos</li>
+          <li class="new" id="newfile">📄 december-deals.pdf <span class="badge">NEW</span></li>
+        </ul>
+        <div class="dropzone" id="dz" tabindex="0" role="button">Drag any file here (or click) to see what the Brand Brain learns from it</div>
+      </div>
+      <div class="flow" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="panel brain">
+        <div class="hd">SMART BRAND BRAIN <span>LEARNING</span></div>
+        <div class="facts" id="facts">
+          <div class="fact"><b>Colors</b>Navy, lime and sky blue, the Off The Wall palette<div class="swatches"><i style="background:#192368"></i><i style="background:#86C440"></i><i style="background:#009DDC"></i><i style="background:#3245CE"></i><i style="background:#fff"></i></div></div>
+          <div class="fact"><b>Voice</b>Short, loud, all caps headlines. "Jump. Eat. Play!" Family first, with a grown-ups' night out after dark.</div>
+          <div class="fact"><b>Locations</b>Kendall · Davie · Coconut Creek · Woodland Hills, each with its own hours, events and contacts</div>
+          <div class="fact" id="learned"><b>Just learned</b>december-deals.pdf → 3 holiday offers, valid Dec 15–31, all FL locations</div>
+        </div>
+        <div class="ask">
+          <q>Ask the Brand Brain: "What should Davie post Friday night?"</q>
+          <p id="answer"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why">
+      <div><h4>Easy as Dropbox</h4><p>If your team can save a photo, they can feed the brand. No logins to a new tool, no upload forms.</p></div>
+      <div><h4>One source of truth</h4><p>The right logo, the current prices, this week's promo. Old files get retired so no location posts last month's deal.</p></div>
+      <div><h4>It gets smarter</h4><p>Every file, every approved post and every result teaches the system what Off The Wall sounds and looks like.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band reveal" id="start">
+    <div>
+      <h2>Ready to get<br>Off The Wall content<br>on autopilot?</h2>
+      <p>Next step: a 30-minute walkthrough of Elettro OS with your brand loaded in, plus a site walk to plan the MultiCam pilot hole.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-navy" href="https://elettro.com/contact/">Book the walkthrough</a>
+      <a class="btn btn-ghost" href="tel:+13104086687">Call Dean · 310-408-6687</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="../../images/Elettro-logo-white.png" alt="Elettro">
+    <span>Prepared for Off The Wall Gamezone by Elettro, Davie, FL · <a href="https://elettro.com/">elettro.com</a></span>
+    <span>Off The Wall names and colors belong to Off The Wall Gamezone, used here for this proposal only.</span>
+  </div>
+</footer>
+
+<script>
+(()=>{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- reveal on scroll ---------- */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ---------- MultiCam ---------- */
+  const angles=[
+    {name:'CAM 1 · WIDE',  t:'scale(1)'},
+    {name:'CAM 2 · CUP',   t:'scale(2.1) translate(-18%,14%)'},
+    {name:'CAM 3 · PLAYER',t:'scale(1.8) translate(26%,-6%)'},
+    {name:'CAM 4 · CROWD', t:'scale(1.5) translate(-4%,-22%) rotate(-3deg)'}
+  ];
+  const sceneHTML=`<div class="scene">
+    <div class="neon"></div>
+    <div class="green" style="left:6%;top:24%;width:86%;height:66%"></div>
+    <div class="wall" style="left:30%;top:45%;width:16%;height:7%;transform:rotate(-18deg)"></div>
+    <div class="wall" style="left:58%;top:64%;width:12%;height:6%;transform:rotate(14deg)"></div>
+    <div class="hole" style="left:72%;top:32%"></div>
+    <div class="flag" style="left:75%;top:12%;height:22%"></div>
+    <div class="ball"></div>
+    <div class="player" style="left:2%"></div>
+    <div class="player" style="left:84%;transform:scale(.8);transform-origin:bottom"></div>
+    <div class="reaction" style="left:82%;top:14%">🎉</div>
+  </div>`;
+  const program=document.getElementById('program'), progLbl=document.getElementById('progLbl'), cams=document.getElementById('cams');
+  program.insertAdjacentHTML('beforeend',sceneHTML);
+  const progScene=program.querySelector('.scene');
+  angles.forEach((a,i)=>{
+    const c=document.createElement('button');c.className='cam'+(i===0?' on':'');c.setAttribute('aria-label','Show '+a.name);
+    c.innerHTML=`<span class="lbl">${a.name}</span>`+sceneHTML;c.querySelector('.scene').style.transform=a.t;
+    c.addEventListener('click',()=>{manual=true;document.getElementById('mcMode').textContent='MANUAL';cut(i)});
+    cams.appendChild(c);
+  });
+  let cur=0, manual=false;
+  function cut(i){cur=i;progScene.style.transform=angles[i].t;progLbl.textContent=angles[i].name;
+    [...cams.children].forEach((c,j)=>c.classList.toggle('on',j===i));}
+  const tl=document.getElementById('tl');const seq=[0,2,2,0,1,1,1,3,3,2,0,1,3,3,0,2];
+  seq.forEach(s=>{const d=document.createElement('div');d.className='seg c'+(s+1);tl.appendChild(d)});
+  let step=0, t0=Date.now();
+  if(!reduce) setInterval(()=>{ if(!manual){cut(seq[step%seq.length]);step++;} },1000);
+  setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);document.getElementById('tc').textContent='00:'+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
+
+  /* ---------- Elettro OS ---------- */
+  const L=[
+    {id:'all',name:'All locations',sub:'Off The Wall Gamezone'},
+    {id:'ken',name:'Kendall',sub:'Miami, FL'},
+    {id:'dav',name:'Davie',sub:'Davie, FL'},
+    {id:'coc',name:'Coconut Creek',sub:'Coconut Creek, FL'},
+    {id:'wh', name:'Woodland Hills',sub:'Los Angeles, CA'}
+  ];
+  // 11 accounts (illustrative split)
+  const A=[['ken','ig'],['ken','fb'],['ken','tt'],['dav','ig'],['dav','fb'],['dav','tt'],['coc','ig'],['coc','fb'],['coc','tt'],['wh','ig'],['wh','fb']];
+  const label={ig:'Instagram',fb:'Facebook',tt:'TikTok'}, short={ig:'IG',fb:'f',tt:'♪'};
+  const P=[
+    ['ken','Mon','MultiCam: Hole-in-one of the week 🏆','Reel · IG + TikTok','l'],
+    ['dav','Mon','Monday jump hour deal','Story · IG','s'],
+    ['coc','Tue','Field trip season is open','Carousel · FB','n'],
+    ['wh','Tue','Laser tag squad night','Reel · IG','s'],
+    ['ken','Wed','Birthday highlight reel (approved by parent)','Reel · IG','l'],
+    ['dav','Wed','New racing game just landed 🏎️','Short · TikTok','s'],
+    ['coc','Thu','Pizza + jump combo','Post · IG + FB','n'],
+    ['wh','Thu','Weekend hours','Post · FB','s'],
+    ['dav','Fri','Grown-ups night: cocktails + arcade','Reel · IG','l'],
+    ['ken','Fri','Friday night hours + DJ','Story · IG','s'],
+    ['coc','Sat','MultiCam: best reactions of the week','Reel · TikTok','l'],
+    ['wh','Sat','Party rooms still open today','Post · IG','n'],
+    ['ken','Sun','Family Sunday deal','Post · FB','s'],
+    ['dav','Sun','Week in clips','Carousel · IG + FB','l'],
+    ['coc','Sun','Next week at Coconut Creek','Story · IG','n']
+  ];
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  let loc='all', auto=true;
+  const locs=document.getElementById('locs'), accts=document.getElementById('accts'), queue=document.getElementById('queue');
+  L.forEach(l=>{
+    const n=l.id==='all'?A.length:A.filter(a=>a[0]===l.id).length;
+    const b=document.createElement('button');b.className='locbtn'+(l.id==='all'?' on':'');b.dataset.id=l.id;
+    b.innerHTML=`<span>${l.name}<br><small>${l.sub}</small></span><span class="n">${n}</span>`;
+    b.addEventListener('click',()=>{loc=l.id;[...locs.querySelectorAll('.locbtn')].forEach(x=>x.classList.toggle('on',x===b));render()});
+    locs.appendChild(b);
+  });
+  const nm=id=>L.find(l=>l.id===id).name;
+  function render(){
+    accts.innerHTML=A.map(([l,p])=>`<span class="acct${loc!=='all'&&loc!==l?' dim':''}"><span class="dot ${p}">${short[p]}</span>${nm(l)} · ${label[p]}</span>`).join('');
+    const ps=P.filter(p=>loc==='all'||p[0]===loc);
+    queue.innerHTML=days.map(d=>`<div class="day"><h6>${d.toUpperCase()}</h6>${ps.filter(p=>p[1]===d).map((p,i)=>`<div class="post ${p[4]}" style="animation-delay:${i*80}ms">${p[2]}<small>${nm(p[0])} · ${p[3]}${auto?'':' · ⏳ needs OK'}</small></div>`).join('')}</div>`).join('');
+    count('kPosts',ps.length);
+    count('kAccts',loc==='all'?A.length:A.filter(a=>a[0]===loc).length);
+    count('kHours',Math.round(ps.length*0.75));
+    count('kReview',auto?0:ps.length);
+  }
+  function count(id,to){const el=document.getElementById(id);const from=+el.textContent||0;if(reduce){el.textContent=to;return}
+    const t=performance.now();(function f(n){const k=Math.min(1,(n-t)/500);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)})(t)}
+  const sw=document.getElementById('auto');
+  sw.addEventListener('click',()=>{auto=!auto;sw.setAttribute('aria-checked',auto);document.getElementById('autoTxt').textContent=auto?'posting on schedule':'every post waits for review';render()});
+  render();
+
+  /* ---------- Dropbox Brand Brain ---------- */
+  const answer=document.getElementById('answer');
+  const ans='Post the Grown-ups Night reel from Davie at 6 PM: cocktails + arcade, navy and lime frame, and pin the December deal. Stories at 8 PM with this week\'s MultiCam reactions.';
+  let typed=false;
+  function type(txt){answer.textContent='';let i=0;if(reduce){answer.textContent=txt;return}
+    const iv=setInterval(()=>{answer.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(iv)},18)}
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!typed){typed=true;type(ans);o.disconnect()}}),{threshold:.4}).observe(answer);
+
+  const dz=document.getElementById('dz'), tree=document.getElementById('tree'), learned=document.getElementById('learned');
+  const guess=(name)=>{
+    const n=name.toLowerCase();
+    if(/\.(jpe?g|png|webp|heic|gif)$/.test(n))return 'photo → tagged by location and attraction, added to next week\'s post pool';
+    if(/\.(mp4|mov|m4v)$/.test(n))return 'video → cut into a 9:16 short and a 15-second Story';
+    if(/menu|price/.test(n))return 'menu/pricing → updates prices used in every caption';
+    if(/logo|brand|guide/.test(n))return 'brand asset → becomes the official version; older copies retired';
+    return 'document → summarized, dates and offers pulled into the posting calendar';
+  };
+  function addFile(name){
+    document.getElementById('newfile')?.classList.remove('new');
+    const li=document.createElement('li');li.className='new';li.innerHTML=`📄 ${name.replace(/[<>&]/g,'')} <span class="badge">NEW</span>`;
+    tree.appendChild(li);
+    learned.innerHTML=`<b>Just learned</b>${name.replace(/[<>&]/g,'')} → ${guess(name)}`;
+    document.getElementById('sync').textContent='just now';
+  }
+  ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('hot')}));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('hot')}));
+  dz.addEventListener('drop',e=>{[...(e.dataTransfer?.files||[])].slice(0,3).forEach(f=>addFile(f.name))});
+  const samples=['coconut-creek-trampoline-court.jpg','davie-menu-2027.pdf','birthday-reel-kendall.mp4','OTW-logo-primary.png'];let si=0;
+  const demo=()=>addFile(samples[si++%samples.length]);
+  dz.addEventListener('click',demo);dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();demo()}});
+})();
+</script>
+</body>
+</html>
