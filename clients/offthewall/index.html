@@ -559,6 +559,28 @@ html.dm-remote #dremote{display:flex;flex-direction:column;gap:12px;height:100dv
 .sbx-slot{margin:110px auto 0;max-width:1200px;border-radius:var(--r);overflow:hidden}
 .sbx-slot:empty{display:none}
 .sbx-slot:not(:empty) ~ #radio{margin-top:18px}
+
+/* ---------- JUMP (live Jump Meter) ---------- */
+.nav-jump{color:var(--navy);background:var(--lime);border-radius:999px;padding:4px 12px !important}
+.jm{display:grid;grid-template-columns:minmax(220px,330px) 1fr;gap:48px;align-items:center;margin-top:40px}
+.jm-phone{position:relative;border-radius:34px;padding:10px;background:var(--navy);box-shadow:0 30px 60px #19236840}
+.jm-phone video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:26px;background:#0B1A4F}
+.jm-live{position:absolute;left:22px;top:22px;background:var(--lime);color:var(--navy);font-family:var(--btn);font-weight:900;font-size:12px;letter-spacing:.1em;border-radius:999px;padding:5px 11px}
+.jm-steps{list-style:none;display:grid;gap:16px;margin:0 0 26px;padding:0;counter-reset:jm}
+.jm-steps li{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;counter-increment:jm}
+.jm-steps li:before{content:counter(jm);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--btn);font-weight:900;font-size:20px;background:#86C44033;color:var(--navy)}
+.jm-steps h4{font-family:var(--btn);font-weight:900;font-size:19px;text-transform:uppercase;line-height:1.2;margin:2px 0 2px}
+.jm-steps p{font-size:15px;color:var(--muted);margin:0}
+.jm-try{display:flex;flex-wrap:wrap;align-items:center;gap:22px;background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff;border-radius:var(--r);padding:22px 24px}
+.jm-try .btn{font-size:19px;padding:16px 26px;box-shadow:0 10px 26px #86C44055}
+.jm-try .btn:hover{transform:translateY(-2px)}
+.jm-try small{display:block;font-size:13px;color:#C9D0FF;margin-top:8px}
+.jm-qr{display:flex;align-items:center;gap:12px;margin-left:auto;font-size:13px;color:#C9D0FF;max-width:230px}
+.jm-qr img{width:92px;height:92px;border-radius:10px;background:#fff;padding:6px;flex:none}
+.jm-screens{margin-top:46px}
+.jm-screens img{width:100%;height:auto;border-radius:var(--r);box-shadow:0 20px 44px #19236826;display:block}
+.jm-screens figcaption{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+@media (max-width:860px){.jm{grid-template-columns:1fr}.jm-phone{max-width:300px;margin:0 auto}.jm-qr{display:none}}
 </style>
 <script>(function(){var q=new URLSearchParams(location.search);window.OTW_MODE=q.get('c')?'remote':(q.get('mini')==='1'?'mini':'display');document.documentElement.classList.add('dm-'+window.OTW_MODE);})();</script>
 </head>
@@ -599,6 +621,7 @@ html.dm-remote #dremote{display:flex;flex-direction:column;gap:12px;height:100dv
         <li><a href="#shop">Shop</a></li>
         <li><a href="#otwreef">Reef</a></li>
         <li><a href="#ar">AR</a></li>
+        <li><a href="#jump" class="nav-jump">JUMP</a></li>
       </ul>
       <a class="btn btn-lime" href="#start">Let's Play</a>
     </nav>
@@ -1255,6 +1278,40 @@ html.rf-lock{overflow:hidden}
   items.forEach(function (b) { b.addEventListener('click', function () { stage.dataset.user = '1'; }); });
 })();
 </script>
+
+  <!-- JUMP: the live Jump Meter -->
+  <section class="block reveal" id="jump">
+    <div class="eyebrow"><span class="num">09</span> Try it now</div>
+    <h2 class="big">Jump <em>Meter</em> <span>is live</span></h2>
+    <p class="intro">This one isn't a concept. Jump Meter is a working lens you can try on your phone right now. Point the camera at someone on a trampoline, and it reads every jump live: an estimate of how high they went, how long they hung in the air, the jump count and their best. One tap turns the best jump into a slow-motion Off The Wall clip that's ready to post. It runs in the phone's browser, so there's no app to download and no fixed cameras to install.</p>
+
+    <div class="jm">
+      <div class="jm-phone">
+        <video src="jump-meter/jump-meter-clip.mp4" poster="jump-meter/jump-meter-clip-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sample Jump Meter clip: a jumper in slow motion with the height and hang time on screen and the Off The Wall frame"></video>
+        <span class="jm-live">SAMPLE CLIP</span>
+      </div>
+      <div>
+        <ol class="jm-steps">
+          <li><div><h4>Point</h4><p>Stand at the edge of the court and aim the phone at your jumper, head to feet in the frame.</p></div></li>
+          <li><div><h4>Jump</h4><p>A live tag floats over them with height and hang time on every jump, plus the jump count and their best so far.</p></div></li>
+          <li><div><h4>Save &amp; share</h4><p>Tap <b>Save my best jump</b> for a slow-motion clip with the stats and the Off The Wall frame built in. Save it to the camera roll or share it straight to Instagram, TikTok or a text.</p></div></li>
+        </ol>
+        <div class="jm-try">
+          <div>
+            <a class="btn btn-lime" href="https://jump.elettro.com/?utm_source=otw-microsite&amp;utm_medium=button" target="_blank" rel="noopener">Try Jump Meter ›</a>
+            <small>Open it on your phone at <b>jump.elettro.com</b>. Find someone to jump!</small>
+          </div>
+          <div class="jm-qr"><img src="jump-meter/jump-qr.svg" alt="QR code that opens jump.elettro.com"><span>On a computer? Scan this with your phone's camera to open it there.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <figure class="jm-screens">
+      <img src="jump-meter/jump-meter-screens.jpg" alt="Three Jump Meter screens: ready to jump, a live height and hang time tag over a jumper in the air, and the finished slow-motion clip" loading="lazy" width="1950" height="844">
+      <figcaption>Jump Meter on a test video: ready, in the air, and the finished clip.</figcaption>
+    </figure>
+    <p class="note">Working prototype built for Off The Wall. Height and hang time are estimates from the phone's camera, labelled that way on screen. The video stays on the guest's phone until they choose to share it. For the parks, it can carry each location's tag and also live inside the Off The Wall Radio app.</p>
+  </section>
 
   <!-- CTA -->
   <section class="cta-band reveal" id="start">
