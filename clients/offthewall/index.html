@@ -156,6 +156,9 @@ h2.big span{color:var(--sky)}
 .mcvid h3 em{font-style:normal;color:var(--lime)}
 .mcvid p{font-size:15px;color:var(--muted);margin-top:12px;max-width:520px}
 .mcvid ol{margin:14px 0 0 20px;font-size:14.5px;display:grid;gap:6px}
+.mcvid.rev{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+.mcvid.rev video{order:2}
+@media (max-width:760px){.mcvid.rev{grid-template-columns:1fr}.mcvid.rev video{order:0}}
 @media (max-width:760px){.mcvid{grid-template-columns:1fr;padding:16px}.mcvid video{max-width:340px;margin:0 auto}}
 /* claw cam pilot */
 .claw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center;margin-top:24px;border:2px solid var(--navy);border-radius:22px;padding:28px;position:relative;overflow:hidden}
@@ -500,6 +503,55 @@ html.dm-remote #dremote{display:flex;flex-direction:column;gap:12px;height:100dv
   .mc-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* ---- 08 AR ---- */
+#ar{background:linear-gradient(180deg,#fff 0%,#F4F8FF 100%)}
+.arv{display:grid;grid-template-columns:1.45fr 1fr;gap:26px;margin-top:34px;align-items:start}
+.ar-stage{position:relative;border-radius:var(--r);overflow:hidden;background:var(--navy);aspect-ratio:1200/896;box-shadow:0 24px 50px #19236833}
+.ar-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;transform:scale(1.03)}
+.ar-stage img.on{opacity:1;animation:arzoom 9s ease-out forwards}
+@keyframes arzoom{from{transform:scale(1.03)}to{transform:scale(1.09)}}
+.ar-stage:after{content:'';position:absolute;left:0;right:0;height:22%;top:-22%;background:linear-gradient(180deg,transparent,#86C44033,transparent);animation:arscan 3.6s linear infinite;pointer-events:none}
+@keyframes arscan{to{top:100%}}
+.ar-ring{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;border:3px solid var(--lime);box-shadow:0 0 18px var(--lime);animation:arpulse 1.8s ease-out infinite;transition:left .5s,top .5s;z-index:2}
+@keyframes arpulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.ar-chip{position:absolute;z-index:3;background:#fff;color:var(--navy);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:500;line-height:1.25;max-width:230px;box-shadow:0 10px 24px #08132f55;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.ar-chip.on{opacity:1;transform:none}
+.ar-chip small{display:block;font-family:var(--btn);font-weight:900;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+.ar-chip.share{background:var(--lime)}
+.ar-chip.share small{color:var(--navy)}
+.ar-badge{position:absolute;left:14px;top:14px;z-index:3;background:#08132fcc;color:#fff;border-radius:999px;padding:6px 12px;font-family:var(--btn);font-weight:700;font-size:13px;letter-spacing:.06em}
+.ar-badge b{color:var(--lime)}
+.ar-list{display:flex;flex-direction:column;gap:10px}
+.ar-item{display:block;width:100%;text-align:left;border:0;cursor:pointer;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:inset 0 0 0 2px var(--line);font:inherit;color:var(--navy);transition:box-shadow .2s,transform .2s}
+.ar-item:hover{transform:translateX(3px)}
+.ar-item.on{box-shadow:inset 0 0 0 3px var(--lime),0 12px 26px #19236818}
+.ar-item h4{font-family:var(--btn);font-weight:900;font-size:19px;margin:0 0 4px;display:flex;justify-content:space-between;gap:10px}
+.ar-item h4 span{font-size:12px;letter-spacing:.1em;color:var(--sky);text-transform:uppercase}
+.ar-item p{margin:0;font-size:14px;color:var(--muted);display:none}
+.ar-item.on p{display:block}
+.ar-item .pay{display:none;margin-top:10px;font-size:13px;background:#86C4401f;border-radius:10px;padding:8px 10px;color:var(--navy)}
+.ar-item.on .pay{display:block}
+.ar-item .pay b{font-family:var(--btn);font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:12px;color:#4d8a17;margin-right:6px}
+.ar-loop{margin-top:40px;background:var(--navy);color:#fff;border-radius:var(--r);padding:28px}
+.ar-loop h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(20px,2.2vw,28px);margin:0 0 6px}
+.ar-loop h3 em{font-style:normal;color:var(--lime)}
+.ar-loop>p{margin:0 0 20px;color:#C9D0FF;max-width:760px}
+.ar-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:ars}
+.ar-steps div{background:#ffffff12;border-radius:14px;padding:14px;position:relative}
+.ar-steps div:before{counter-increment:ars;content:counter(ars);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lime);color:var(--navy);font-family:var(--btn);font-weight:900;margin-bottom:8px}
+.ar-steps h5{margin:0 0 4px;font-family:var(--btn);font-weight:900;font-size:16px}
+.ar-steps p{margin:0;font-size:13px;color:#C9D0FF}
+.ar-gets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.ar-gets div{border:2px solid var(--lime);border-radius:14px;padding:12px 14px;font-size:13px;color:#E6E9FF}
+.ar-gets b{display:block;color:var(--lime);font-family:var(--btn);font-weight:900;font-size:15px}
+.ar-where{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.ar-where div{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:inset 0 0 0 2px var(--line)}
+.ar-where h5{margin:0 0 4px;font-family:var(--btn);font-weight:900;font-size:18px}
+.ar-where p{margin:0;font-size:14px;color:var(--muted)}
+.ar-where code{font-family:inherit;font-weight:600;color:var(--sky)}
+@media (max-width:980px){.arv{grid-template-columns:1fr}.ar-steps{grid-template-columns:1fr 1fr}.ar-gets{grid-template-columns:1fr 1fr}.ar-where{grid-template-columns:1fr}}
+@media (max-width:560px){.ar-chip{font-size:11px;max-width:150px;padding:6px 9px}.ar-steps,.ar-gets{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ar-stage img.on,.ar-stage:after,.ar-ring{animation:none}}
 </style>
 <script>(function(){var q=new URLSearchParams(location.search);window.OTW_MODE=q.get('c')?'remote':(q.get('mini')==='1'?'mini':'display');document.documentElement.classList.add('dm-'+window.OTW_MODE);})();</script>
 </head>
@@ -539,6 +591,7 @@ html.dm-remote #dremote{display:flex;flex-direction:column;gap:12px;height:100dv
         <li><a href="#customs">Customs</a></li>
         <li><a href="#shop">Shop</a></li>
         <li><a href="#otwreef">Reef</a></li>
+        <li><a href="#ar">AR</a></li>
       </ul>
       <a class="btn btn-lime" href="#start">Let's Play</a>
     </nav>
@@ -611,6 +664,16 @@ html.dm-remote #dremote{display:flex;flex-direction:column;gap:12px;height:100dv
         <h3>Watch how it <em>works</em></h3>
         <p>A 76-second explainer: cameras around the hole film every putt, the system edits the best moment automatically, and the guest walks away with a clip worth posting.</p>
         <ol><li>Cameras capture every angle of the shot</li><li>The edit happens on its own, no one at a keyboard</li><li>Guests get their clip and share it, tagging Off The Wall</li><li>Play, post, come back</li></ol>
+      </div>
+    </div>
+    <div class="mcvid rev">
+      <video controls playsinline preload="metadata" poster="multicam-glowgolf-poster.jpg" aria-label="Explainer video: MultiCam for glow mini golf">
+        <source src="multicam-glowgolf.mp4" type="video/mp4">
+      </video>
+      <div>
+        <h3>Glow golf with its own <em>camera crew</em></h3>
+        <p>An 85-second walkthrough of a full round under the black lights: the family starts on their phone, every hole films itself, and the round ends with videos they want to post.</p>
+        <ol><li>Start the round on a phone and scan the sign at each hole</li><li>Tee, top and cup angles land next to the score, hole by hole</li><li>A great hole is one tap from a post, venue tag already on it</li><li>After the round: recap, best shots, blooper reel, group vs group</li><li>Off The Wall sets the style once, and today's aces play on the big screen</li></ol>
       </div>
     </div>
     <div class="claw" id="clawcam">
@@ -1100,6 +1163,89 @@ html.rf-lock{overflow:hidden}
 })();
 </script>
 
+  <!-- 08 AR -->
+  <section class="block reveal" id="ar">
+    <div class="eyebrow"><span class="num">08</span> See more</div>
+    <h2 class="big">Off The Wall <em>AR</em> <span>Lenses</span></h2>
+    <p class="intro">Point a phone at the party table, the claw machine, the trampoline court or the mural, and the building comes alive. The rule behind every lens: when we ask guests to pick up their phone, it ends in a captured Off The Wall moment that's ready to share. The guest gets a better memory. Off The Wall gets tagged posts from every location, every day.</p>
+
+    <div class="arv">
+      <div class="ar-stage" id="arStage" aria-live="polite">
+        <img src="ar/ar-party.jpg" alt="A parent points a phone at a party table and sees a 3D birthday cake with lit candles on the screen" class="on" data-k="0">
+        <img src="ar/ar-claw.jpg" alt="A phone held up to a claw machine shows a 3D plush prize floating in a glowing ring" data-k="1" loading="lazy">
+        <img src="ar/ar-jump.jpg" alt="A mom films her son on a trampoline while an AR arc traces his jump and a floating scoreboard shows his stats" data-k="2" loading="lazy">
+        <img src="ar/ar-mural.jpg" alt="Two kids take a selfie at a graffiti mural while neon cartoon characters burst out of the wall around them" data-k="3" loading="lazy">
+        <div class="ar-badge" id="arBadge"><b>●</b> LENS LIVE</div>
+        <div class="ar-ring" id="arRing"></div>
+        <div class="ar-chip" id="arC1"></div>
+        <div class="ar-chip share" id="arC2"></div>
+      </div>
+      <div class="ar-list" id="arList" role="tablist" aria-label="AR lens ideas">
+        <button class="ar-item on" type="button" role="tab" aria-selected="true" data-k="0"><h4>Birthday Table Lens <span>Party</span></h4><p>A QR on the party table tent drops a 3D cake with the birthday kid's name on the real table. Kids blow and the candles go out, while the phone records a 10-second clip with their Customs birthday song.</p><div class="pay"><b>Payoff</b>The clip lands in the party reel and the room TV montage, and shares with the Off The Wall location tag.</div></button>
+        <button class="ar-item" type="button" role="tab" aria-selected="false" data-k="1"><h4>Prize Preview <span>Arcade</span></h4><p>Scan the claw machine or the prize counter to see the top prizes spin in 3D, with how many tickets each one takes and a "ship it home" button from Shop Off The Wall.</p><div class="pay"><b>Payoff</b>Turns ticket counting into a reason to play again, and a win becomes a shareable reveal clip.</div></button>
+        <button class="ar-item" type="button" role="tab" aria-selected="false" data-k="2"><h4>Jump Meter <span>Court</span></h4><p>Parents aim at the court and the lens traces each jump with an arc and an estimated height and air time. The best jump saves on its own as a slow-motion clip with a stat card.</p><div class="pay"><b>Payoff</b>A story-ready "Personal best at Off The Wall Kendall" clip that kids will want to post.</div></button>
+        <button class="ar-item" type="button" role="tab" aria-selected="false" data-k="3"><h4>Mural Selfie Lens <span>Lobby</span></h4><p>The lobby mural's characters jump out of the wall around the guests for a selfie or a short loop, framed in Off The Wall colors. New characters drop each month.</p><div class="pay"><b>Payoff</b>The selfie spot every visit ends at, and a monthly reason to come back and post again.</div></button>
+      </div>
+    </div>
+
+    <div class="ar-loop">
+      <h3>Every lens ends in a <em>share</em></h3>
+      <p>No lens is a dead end. Each one follows the same five steps, so the fun on the phone turns into reach for Off The Wall.</p>
+      <div class="ar-steps">
+        <div><h5>Scan</h5><p>A marked spot or QR in the building opens the lens. No hunting through menus.</p></div>
+        <div><h5>Play</h5><p>A few seconds of magic tied to that spot: cake, prize, jump or mural.</p></div>
+        <div><h5>Capture</h5><p>The lens records the moment by itself, so nobody misses it.</p></div>
+        <div><h5>Brand</h5><p>Off The Wall frame, location tag and hashtag are baked into the clip.</p></div>
+        <div><h5>Share</h5><p>One tap to Instagram, TikTok, Snapchat or a text to grandma.</p></div>
+      </div>
+      <div class="ar-gets">
+        <div><b>Tagged posts</b>Every share carries the location and handle of the park it came from.</div>
+        <div><b>Content for Elettro OS</b>Guests who opt in let their clips feed the 11 accounts' queue.</div>
+        <div><b>Opt-in contacts</b>Saving a clip by text or email can ask for permission to stay in touch.</div>
+        <div><b>Real numbers</b>Scans, captures and shares per lens and per location, every week.</div>
+      </div>
+    </div>
+
+    <div class="ar-where">
+      <div><h5>Inside the Off The Wall Radio app</h5><p>Full lenses with the phone's native AR, for the best tracking on the court and at the party table. Lives in the AR tab next to the jukebox.</p></div>
+      <div><h5>WebAR, no download</h5><p>Scan a QR and the lens opens in the phone's browser at an address like <code>ar.offthewallgamezone.com</code>. Best for first-time guests and party families.</p></div>
+    </div>
+    <p class="note">Concept for Off The Wall. The pictures are concept renders made for this proposal, not photos of a finished product. Elettro builds AR for client apps and for the web today.</p>
+  </section>
+
+<script>
+(function () {
+  var S = [
+    { r: [52, 60], c1: [57, 30, 'Lens', '3D cake with the kid’s name, right on the table'], c2: [6, 78, 'Auto-captured', '10s candle clip with the birthday song'] },
+    { r: [58, 42], c1: [5, 8, 'Lens', 'Top prizes in 3D with ticket prices'], c2: [60, 74, 'Share or ship', 'Win reveal clip, or ship it home from the Shop'] },
+    { r: [47, 28], c1: [6, 8, 'Lens', 'Jump arc, estimated height and air time'], c2: [55, 72, 'Auto-captured', 'Best jump in slow motion with a stat card'] },
+    { r: [66, 32], c1: [56, 6, 'Lens', 'Mural characters burst out of the wall'], c2: [6, 80, 'Ready to post', 'Framed selfie loop with the location tag'] }
+  ];
+  var stage = document.getElementById('arStage'); if (!stage) return;
+  var imgs = stage.querySelectorAll('img'), items = document.querySelectorAll('#arList .ar-item');
+  var ring = document.getElementById('arRing'), c1 = document.getElementById('arC1'), c2 = document.getElementById('arC2');
+  var cur = 0, timer = null;
+  function chip(el, d) { el.classList.remove('on'); el.style.left = d[0] + '%'; el.style.top = d[1] + '%'; el.innerHTML = '<small>' + d[2] + '</small>' + d[3]; }
+  function show(k, user) {
+    cur = k; var s = S[k];
+    imgs.forEach(function (im, i) { im.classList.toggle('on', i === k); });
+    items.forEach(function (b, i) { b.classList.toggle('on', i === k); b.setAttribute('aria-selected', i === k ? 'true' : 'false'); });
+    ring.style.left = s.r[0] + '%'; ring.style.top = s.r[1] + '%';
+    chip(c1, s.c1); chip(c2, s.c2);
+    setTimeout(function () { c1.classList.add('on'); }, 500);
+    setTimeout(function () { c2.classList.add('on'); }, 1300);
+    if (user) { clearInterval(timer); timer = null; }
+  }
+  items.forEach(function (b, i) { b.addEventListener('click', function () { show(i, true); }); });
+  show(0);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
+    if (en[0].isIntersecting) { if (!timer && !stage.dataset.user) timer = setInterval(function () { show((cur + 1) % S.length); }, 6500); }
+    else { clearInterval(timer); timer = null; }
+  }).observe(stage);
+  items.forEach(function (b) { b.addEventListener('click', function () { stage.dataset.user = '1'; }); });
+})();
+</script>
+
   <!-- CTA -->
   <section class="cta-band reveal" id="start">
     <div>
@@ -1477,7 +1623,7 @@ requestAnimationFrame(frame);
   var MODE = window.OTW_MODE, PREFIX = "elettro-otw-site-", q = new URLSearchParams(location.search), target = q.get("c");
   function $(id) { return document.getElementById(id); }
   function hit(t) { try { fetch("https://abacus.jasoncameron.dev/hit/elettro-com/remote-otw-site-" + t, { cache: "no-store", keepalive: true }).catch(function () {}); } catch (e) {} }
-  var SECS = [["Top", "#top"], ["MultiCam", "#multicam"], ["Elettro OS", "#os"], ["Brand Brain", "#kb"], ["Radio", "#radio"], ["Customs", "#customs"], ["Shop", "#shop"], ["Reef", "#otwreef"], ["Next steps", "#start"], ["End", "footer"]];
+  var SECS = [["Top", "#top"], ["MultiCam", "#multicam"], ["Elettro OS", "#os"], ["Brand Brain", "#kb"], ["Radio", "#radio"], ["Customs", "#customs"], ["Shop", "#shop"], ["Reef", "#otwreef"], ["AR", "#ar"], ["Next steps", "#start"], ["End", "footer"]];
   function jump(w, y) { try { w.scrollTo({ top: y, behavior: "instant" }); } catch (e) { w.scrollTo(0, y); } }
   function maxS() { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
 
