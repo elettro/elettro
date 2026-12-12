@@ -1690,7 +1690,7 @@ requestAnimationFrame(frame);
   var MODE = window.OTW_MODE, PREFIX = "elettro-otw-site-", q = new URLSearchParams(location.search), target = q.get("c");
   function $(id) { return document.getElementById(id); }
   function hit(t) { try { fetch("https://abacus.jasoncameron.dev/hit/elettro-com/remote-otw-site-" + t, { cache: "no-store", keepalive: true }).catch(function () {}); } catch (e) {} }
-  var SECS = [["Top", "#top"], ["MultiCam", "#multicam"], ["Elettro OS", "#os"], ["Brand Brain", "#kb"], ["Radio", "#radio"], ["Customs", "#customs"], ["Shop", "#shop"], ["Reef", "#otwreef"], ["AR", "#ar"], ["Next steps", "#start"], ["End", "footer"]];
+  var SECS = [["Top", "#top"], ["MultiCam", "#multicam"], ["Elettro OS", "#os"], ["Brand Brain", "#kb"], ["Radio", "#radio"], ["Customs", "#customs"], ["Shop", "#shop"], ["Reef", "#otwreef"], ["AR", "#ar"], ["Jump", "#jump"], ["Next steps", "#start"], ["End", "footer"]];
   function jump(w, y) { try { w.scrollTo({ top: y, behavior: "instant" }); } catch (e) { w.scrollTo(0, y); } }
   function maxS() { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
 
