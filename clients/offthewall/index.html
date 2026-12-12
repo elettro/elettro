@@ -321,6 +321,31 @@ footer a{color:#fff}
 .flowline h5{font:900 16px var(--btn);text-transform:uppercase;margin:4px 0}
 .flowline p{font-size:13px;color:var(--muted)}
 .flowline div:nth-child(3){background:#86C44026}
+/* sound library intake */
+.lib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:40px;align-items:start;background:var(--mist);border-radius:22px;padding:28px}
+.lib h3{font:900 clamp(24px,3vw,36px)/1 var(--display);text-transform:uppercase}
+.lib h3 em{font-style:normal;color:var(--sky)}
+.lib p{font-size:15px;color:var(--muted);margin-top:12px}
+.seep{display:grid;gap:8px;margin-top:16px}
+.seep div{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:10px 12px;font-size:13.5px}
+.seep b{font:900 13px var(--btn);color:var(--navy);text-transform:uppercase;min-width:84px}
+.intake{background:#fff;border-radius:18px;padding:20px;box-shadow:0 20px 40px #1923681a;display:grid;gap:12px}
+.intake .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.intake .hd b{font:900 18px var(--btn);text-transform:uppercase}
+.intake .hd small{font:700 11px var(--btn);background:#FFCB05;border-radius:999px;padding:2px 10px}
+.intake .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.intake label{display:grid;gap:4px;font:700 12px var(--btn);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.intake input[type=text],.intake input[type=email],.intake select{font:400 16px var(--body);color:var(--navy);border:2px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;text-transform:none;letter-spacing:0}
+.intake input:focus,.intake select:focus{border-color:var(--lime);outline:none}
+.intake fieldset{border:2px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:7px}
+.intake legend{font:900 12px var(--btn);letter-spacing:.06em;text-transform:uppercase;padding:0 6px;color:var(--navy)}
+.intake .ck{display:flex;gap:9px;align-items:flex-start;font:400 14px var(--body);color:var(--navy);text-transform:none;letter-spacing:0}
+.intake .ck input{width:18px;height:18px;margin-top:2px;accent-color:var(--lime);flex:none}
+.intake .file{border:2px dashed #B9C2E6;border-radius:12px;padding:10px;font:400 13px var(--body);text-transform:none;letter-spacing:0;color:var(--muted)}
+.intake .done{display:none;background:#86C44026;border-radius:12px;padding:12px;font-size:13.5px}
+.intake .done.on{display:block}
+.intake .done b{font:900 14px var(--btn);text-transform:uppercase;display:block}
+@media (max-width:1000px){.lib{grid-template-columns:1fr;padding:18px}.intake .row{grid-template-columns:1fr}}
 @media (max-width:1000px){.app-grid{grid-template-columns:1fr 1fr}.cust{grid-template-columns:1fr}.flowline{grid-template-columns:1fr 1fr}.band{padding:36px 18px 24px}.room-wrap{aspect-ratio:4/5}}
 @media (max-width:640px){.app-grid,.lic,.flowline{grid-template-columns:1fr}}
 /* shop */
@@ -399,6 +424,7 @@ footer a{color:#fff}
         <li><a href="#os">Elettro OS</a></li>
         <li><a href="#kb">Dropbox Brand Brain</a></li>
         <li><a href="#radio">OTW Radio</a></li>
+        <li><a href="#library">Sound Library</a></li>
         <li><a href="#customs">Customs</a></li>
         <li><a href="#shop">Shop</a></li>
       </ul>
@@ -582,7 +608,39 @@ footer a{color:#fff}
       <div><h4>Original &amp; public domain <small class="easy">EASIEST</small></h4><p>Music Off The Wall can own outright, with no royalties on every play.</p><ul><li>"Happy Birthday to You" has been in the public domain in the US since a 2016 court settlement, so custom versions are fair game</li><li>Off The Wall theme songs and party tracks produced by Elettro's Stashbox team</li></ul></div>
       <div><h4>Famous songs in the app <small class="hard">HARDEST</small></h4><p>Streaming famous recordings to guests at home needs deals with the record labels and publishers. That's the hardest path.</p><ul><li>Partner with a licensed music provider or service instead of licensing songs one by one</li><li>Start the app with cleared music, and add famous catalog once a partner deal is in place</li></ul></div>
     </div>
-    <p class="note">These are options to explore, not legal advice. We'd confirm the plan with a music licensing attorney before launch.</p>
+    <div class="lib" id="library">
+      <div>
+        <h3>The Off The Wall <em>Sound Library</em></h3>
+        <p>The music in the building is loud, so it ends up in every video filmed there, MultiCam clips included. If that music comes from Off The Wall's own licensed library, the videos are covered too. Artists get their songs played at four locations and heard in every clip that gets shared. Off The Wall gets music it can use everywhere, without big-label licensing for every video.</p>
+        <div class="seep">
+          <div><b>Venue</b>Library songs play on the floor and in the party rooms.</div>
+          <div><b>Videos</b>The same songs can sit under MultiCam clips, party reels and social posts, because the artist licensed them for that.</div>
+          <div><b>Radio</b>Optional: the songs also stream in the Off The Wall Radio app.</div>
+          <div><b>Artists</b>Credit in the app and on clips, exposure to every family that walks in, and terms set in a written agreement.</div>
+        </div>
+      </div>
+      <form class="intake" id="intake" novalidate>
+        <div class="hd"><b>Artist intake</b><small>DEMO FORM · NOTHING IS SENT</small></div>
+        <div class="row">
+          <label>Artist or band<input type="text" id="iArtist" value="" placeholder="Stage name" autocomplete="off"></label>
+          <label>Email<input type="email" id="iEmail" placeholder="you@example.com" autocomplete="off"></label>
+        </div>
+        <div class="row">
+          <label>Song title<input type="text" id="iSong" placeholder="Song name" autocomplete="off"></label>
+          <label>Vibe<select id="iVibe"><option>Birthday / party</option><option>Jump hour energy</option><option>Arcade / retro</option><option>Grown-ups night</option><option>Latin</option><option>Hip hop</option></select></label>
+        </div>
+        <fieldset><legend>I grant Off The Wall a non-exclusive license to</legend>
+          <label class="ck"><input type="checkbox" id="g1" checked>Play this song at Off The Wall locations</label>
+          <label class="ck"><input type="checkbox" id="g2" checked>Use it as background music in MultiCam videos, party reels and social posts</label>
+          <label class="ck"><input type="checkbox" id="g3">Stream it in the Off The Wall Radio app</label>
+        </fieldset>
+        <label class="ck"><input type="checkbox" id="own">I own or control the recording and the songwriting rights, or I have permission from everyone who does</label>
+        <label>Song file<span class="file"><input type="file" id="iFile" accept="audio/*"> MP3 or WAV</span></label>
+        <button class="btn btn-lime" type="submit" style="justify-content:center">Submit my song</button>
+        <div class="done" id="done" aria-live="polite"></div>
+      </form>
+    </div>
+    <p class="note">These are options to explore, not legal advice. The Sound Library agreement, and how it works alongside the venue's performing rights licenses, would be drafted with a music licensing attorney before launch.</p>
   </section>
 
   <!-- 05 CUSTOMS -->
@@ -858,6 +916,17 @@ footer a{color:#fff}
   }
   function add(){cart++;cartBtn.textContent='Cart · '+cart}
   drawShop();
+
+
+  /* ---------- Sound Library intake (demo only) ---------- */
+  const form=document.getElementById('intake'), done=document.getElementById('done');
+  form.addEventListener('submit',e=>{e.preventDefault();
+    const v=id=>document.getElementById(id), esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+    if(!v('own').checked){done.innerHTML='<b>One more thing</b>Please confirm you own or control the rights to this song.';done.classList.add('on');return}
+    const uses=[['g1','venue play'],['g2','video backgrounds'],['g3','Radio app']].filter(([id])=>v(id).checked).map(x=>x[1]);
+    const song=v('iSong').value.trim()||'Untitled', artist=v('iArtist').value.trim()||'New artist', f=v('iFile').files[0];
+    done.innerHTML=`<b>Demo: here's what we'd receive</b>"${esc(song)}" by ${esc(artist)} · ${esc(v('iVibe').value)} · licensed for ${esc(uses.join(', ')||'nothing yet')}${f?' · file '+esc(f.name):''}. In the real form, this goes to review and then to a written agreement.`;
+    done.classList.add('on');});
 
 })();
 </script>
