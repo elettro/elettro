@@ -1,0 +1,89 @@
+/*
+  Elettro One-Sheet Library: the single list behind elettro.com/blog.
+
+  To add a one-sheet, copy one entry in SHEETS below and change it:
+    id          short unique name, lowercase with dashes
+    title       what the sheet is called
+    collection  one or more collection ids from COLLECTIONS
+    image       preview image (JPG or PNG), path from the site root
+    pdf         optional, downloadable PDF
+    page        optional, a web page for the sheet (for example one built from /blog/template/)
+    date        YYYY-MM-DD, newest sheets show first
+    summary     one sentence for the card
+
+  To add a whole new collection, add it to COLLECTIONS and copy any
+  folder like /blog/os/ to /blog/<new-id>/, changing the id in its HTML.
+*/
+window.ELETTRO_LIBRARY = {
+  COLLECTIONS: [
+    { id: "os", name: "Elettro OS", color: "#2efd7c",
+      tagline: "Autonomous social publishing and the content engine behind it.",
+      link: { href: "/mall/social/room/", label: "Social Media Room" } },
+    { id: "multicam", name: "Elettro MultiCam", color: "#81ecff",
+      tagline: "Every phone in the room, cut into one multi-cam video.",
+      link: { href: "/multicam/", label: "MultiCam page" } },
+    { id: "ar", name: "Elettro AR", color: "#a18eff",
+      tagline: "Augmented reality that opens in the camera, no app to install.",
+      link: { href: "/ar/", label: "AR page" } },
+    { id: "web-dev", name: "Elettro Web Dev", color: "#ffd24a",
+      tagline: "Websites, web apps and mobile builds.",
+      link: { href: "/web-design/", label: "Web design page" } },
+    { id: "mall", name: "Elettro Mall", color: "#ff7a6b",
+      tagline: "Elettro Street: the rooms, storefronts and experiences in the Mall.",
+      link: { href: "/mall/", label: "Visit the Mall" } },
+    { id: "seo-aio", name: "SEO / AIO Reports", color: "#25f4ee",
+      tagline: "Search and AI-answer visibility scorecards and optimization reports.",
+      link: { href: "/seo-aio/", label: "SEO and AIO services" } },
+    { id: "niches", name: "Business Solutions for Niches", color: "#e1306c",
+      tagline: "Packaged Elettro solutions for specific industries.",
+      link: { href: "/industries/", label: "Industries we serve" } }
+  ],
+
+  SHEETS: [
+    // Elettro MultiCam
+    { id: "multicam-overview", title: "MultiCam Overview", collection: ["multicam"],
+      image: "/multicam/sheets/multicam-overview.jpg", pdf: "/multicam/sheets/elettro-multicam-multicam-overview.pdf",
+      date: "2026-11-02", summary: "What Elettro MultiCam is and why every phone in the room becomes a camera." },
+    { id: "multicam-how-it-works", title: "How MultiCam Works", collection: ["multicam"],
+      image: "/multicam/sheets/how-it-works.jpg", pdf: "/multicam/sheets/elettro-multicam-how-it-works.pdf",
+      date: "2026-11-02", summary: "The capture, sync and edit flow, step by step." },
+    { id: "multicam-live-shows", title: "MultiCam for Live Shows", collection: ["multicam"],
+      image: "/multicam/sheets/live-shows.jpg", pdf: "/multicam/sheets/elettro-multicam-live-shows.pdf",
+      date: "2026-11-02", summary: "Concerts and events filmed from the crowd's own phones." },
+    { id: "multicam-race-teams", title: "MultiCam for Race Teams and Charity Runs", collection: ["multicam", "niches"],
+      image: "/multicam/sheets/race-teams.jpg", pdf: "/multicam/sheets/elettro-multicam-race-teams.pdf",
+      date: "2026-11-02", summary: "100 phones on the course, one team story for marathons and charity runs." },
+    { id: "multicam-live-build", title: "MultiCam Live Build", collection: ["multicam"],
+      image: "/multicam/sheets/live-build.jpg", pdf: "/multicam/sheets/elettro-multicam-live-build.pdf",
+      date: "2026-11-02", summary: "What a live MultiCam build looks like on the day." },
+
+    // Elettro AR
+    { id: "ar-competitive-landscape", title: "AR Competitive Landscape", collection: ["ar"],
+      image: "/mall/ar/room/img/ar-01.jpg", date: "2026-10-15",
+      summary: "Where Elettro AR sits against other augmented reality options." },
+    { id: "ar-premium-visual-standard", title: "Premium Visual Standard System", collection: ["ar"],
+      image: "/mall/ar/room/img/ar-02.jpg", date: "2026-10-15",
+      summary: "The visual quality bar for every Elettro AR experience." },
+
+    // Elettro OS
+    { id: "os-social-publishing-system", title: "Social Publishing System", collection: ["os"], image: "/mall/social/room/img/os-01.jpg", date: "2026-10-01", summary: "The Elettro OS social publishing system at a glance." },
+    { id: "os-2000-post-race", title: "The 2,000 Post Race", collection: ["os"], image: "/mall/social/room/img/os-02.jpg", date: "2026-10-01", summary: "Why publishing volume wins, and how Elettro OS gets there." },
+    { id: "os-social-momentum", title: "Social Media Momentum", collection: ["os"], image: "/mall/social/room/img/os-04.jpg", date: "2026-10-01", summary: "Building momentum with consistent automated posting." },
+    { id: "os-brand-everywhere", title: "Your Brand Everywhere", collection: ["os"], image: "/mall/social/room/img/os-05.jpg", date: "2026-10-01", summary: "One brand, published across every channel." },
+    { id: "os-automated-content", title: "Automated Social Content", collection: ["os"], image: "/mall/social/room/img/os-06.jpg", date: "2026-10-01", summary: "Content produced and scheduled without the busywork." },
+    { id: "os-always-on-growth", title: "Always On Brand Growth", collection: ["os"], image: "/mall/social/room/img/os-07.jpg", date: "2026-10-01", summary: "Growth that keeps running while you run the business." },
+    { id: "os-content-consistency", title: "Content Into Consistency", collection: ["os"], image: "/mall/social/room/img/os-08.jpg", date: "2026-10-01", summary: "Turning raw content into a steady publishing rhythm." },
+    { id: "os-growth-autopilot", title: "Social Media Growth on Autopilot", collection: ["os"], image: "/mall/social/room/img/os-09.jpg", date: "2026-10-01", summary: "Hands-off social growth with Elettro OS." },
+    { id: "os-stashbox-live", title: "Social Publishing: Stashbox Live", collection: ["os"], image: "/mall/social/room/img/os-10.jpg", date: "2026-10-01", summary: "Elettro OS publishing in action for Stashbox Live." },
+    { id: "os-luxury-automation", title: "Luxury Social Media Automation", collection: ["os"], image: "/mall/social/room/img/os-11.jpg", date: "2026-10-01", summary: "Automation tuned for premium and luxury brands." },
+    { id: "os-publishing-recipe", title: "Autonomous Publishing Recipe", collection: ["os"], image: "/mall/social/room/img/os-12.jpg", date: "2026-10-01", summary: "The ingredients of autonomous publishing." },
+    { id: "os-marketing-intelligence", title: "Marketing Intelligence Poster", collection: ["os"], image: "/mall/social/room/img/os-13.jpg", date: "2026-10-01", summary: "The data and intelligence layer behind Elettro OS." },
+    { id: "os-content-system", title: "Content System Infographic", collection: ["os"], image: "/mall/social/room/img/os-14.jpg", date: "2026-10-01", summary: "How the Elettro content system fits together." },
+    { id: "os-smarter-onesheet", title: "Elettro Smarter One-Sheet", collection: ["os"], image: "/mall/social/room/img/os-15.jpg", date: "2026-10-01", summary: "Working smarter with Elettro OS." },
+    { id: "os-hotels", title: "Elettro for Hotels", collection: ["os", "niches"], image: "/mall/social/room/img/os-16.jpg", date: "2026-10-01", summary: "Social publishing and guest marketing for hotels." },
+    { id: "os-restaurants", title: "Elettro for Restaurants", collection: ["os", "niches"], image: "/mall/social/room/img/os-17.jpg", date: "2026-10-01", summary: "Always-on social content for restaurants." },
+    { id: "os-social-engine", title: "Social Engine", collection: ["os"], image: "/mall/social/room/img/os-18.jpg", date: "2026-10-01", summary: "The Elettro OS social engine module." },
+    { id: "os-neon-dashboard", title: "Neon Tropical Social Dashboard", collection: ["os"], image: "/mall/social/room/img/os-19.jpg", date: "2026-10-01", summary: "The social dashboard, neon tropical edition." },
+    { id: "os-stashbox-dashboard", title: "Stashbox Tropical Social Dashboard", collection: ["os"], image: "/mall/social/room/img/os-20.jpg", date: "2026-10-01", summary: "The Stashbox social media dashboard." }
+  ]
+};

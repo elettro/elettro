@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- One-sheet template. Copy this folder to /blog/<collection>/<sheet-name>/, replace every [bracketed] part,
+     then add the sheet to /blog/assets/sheets.js with page: "/blog/<collection>/<sheet-name>/".
+     Print to PDF at Letter size for the downloadable version. -->
+<title>[Sheet title] | Elettro One-Sheet</title>
+<meta name="description" content="[One sentence on what this sheet covers.]">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060914;--panel:#0d1326;--ink:#eef3ff;--dim:#a3aac4;--line:#1d2a4a;--accent:#81ecff}
+*{box-sizing:border-box}
+body{margin:0;background:#02040a;color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.5}
+.page{width:8.5in;min-height:11in;margin:24px auto;padding:.55in;background:radial-gradient(40rem 20rem at 0 0,rgba(129,236,255,.16),transparent 60%),var(--bg);display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;margin:0;line-height:1}
+.mast{display:flex;justify-content:space-between;align-items:center;font-family:"Barlow Condensed";letter-spacing:.2em;font-weight:800;font-size:18px}
+.mast span{color:var(--accent);font-size:13px;letter-spacing:.16em}
+h1{font-size:64px}
+.lede{font-size:18px;color:var(--dim);max-width:6in;margin:0}
+.hero-img{aspect-ratio:16/8;border-radius:14px;border:1px solid var(--line);background:var(--panel) center/cover;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}
+.box h3{font-size:22px;color:var(--accent);margin-bottom:6px}
+.box p{margin:0;font-size:13px;color:var(--dim)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
+.nums b{display:block;font-family:"Barlow Condensed";font-size:44px;color:var(--accent)}
+.nums span{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim)}
+.cta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+.cta strong{font-family:"Barlow Condensed";font-size:26px}
+@media print{body{background:none}.page{margin:0;box-shadow:none}@page{size:letter;margin:0}}
+@media (max-width:860px){.page{width:auto;min-height:0;margin:0}.cols,.nums{grid-template-columns:1fr}h1{font-size:44px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="mast">ELETTRO <span>[COLLECTION, e.g. ELETTRO OS]</span></div>
+  <div>
+    <h1>[Big headline for the sheet]</h1>
+    <p class="lede">[Two sentences on the problem and how Elettro solves it.]</p>
+  </div>
+  <div class="hero-img" style="background-image:url('')">[Hero image: set background-image above]</div>
+  <div class="cols">
+    <div class="box"><h3>[Benefit one]</h3><p>[One or two lines.]</p></div>
+    <div class="box"><h3>[Benefit two]</h3><p>[One or two lines.]</p></div>
+    <div class="box"><h3>[Benefit three]</h3><p>[One or two lines.]</p></div>
+  </div>
+  <div class="nums">
+    <div><b>[00]</b><span>[Metric]</span></div>
+    <div><b>[00%]</b><span>[Metric]</span></div>
+    <div><b>[00x]</b><span>[Metric]</span></div>
+  </div>
+  <div class="cta"><strong>[Call to action]</strong><span>elettro.com · [phone or email]</span></div>
+</div>
+</body>
+</html>
