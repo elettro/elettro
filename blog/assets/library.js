@@ -20,7 +20,7 @@
     var list = sheets.filter(function (s) { return inCol(s, c.id); }), n = list.length;
     var thumbs = n ? '<div class="thumbs">' + list.slice(0, 4).map(function (s) { return '<img loading="lazy" src="' + esc(s.image) + '" alt="">'; }).join("") + "</div>"
                    : '<div class="empty">Ready for its first one-sheet</div>';
-    return '<a class="col-card" style="--c:' + c.color + '" href="/blog/' + c.id + '/"><span class="count">' + n + " sheet" + (n === 1 ? "" : "s") + "</span><h3>" + esc(c.name) + "</h3><p>" + esc(c.tagline) + "</p>" + thumbs + "</a>";
+    return '<article class="col-card" style="--c:' + c.color + '"><a class="col-browse" href="/blog/' + c.id + '/"><span class="count">' + n + " sheet" + (n === 1 ? "" : "s") + "</span><h3>" + esc(c.name) + "</h3><p>" + esc(c.tagline) + "</p>" + thumbs + '</a><div class="col-actions"><a class="btn" href="/blog/' + c.id + '/">Browse sheets</a>' + (c.link ? '<a class="btn col-cta" href="' + esc(c.link.href) + '">' + esc(c.link.label) + ' &rarr;</a>' : '') + '</div></article>';
   }).join("");
 
   var stats = document.getElementById("stats");
@@ -37,21 +37,22 @@
 
   // Sheet grid
   var grid = document.getElementById("sheets"), visible = [];
-  function card(s, i) {
+  function card(s, i, isLatest) {
+    var openAttr = isLatest ? 'data-open-latest' : 'data-open';
     var first = byId[current] || byId[[].concat(s.collection)[0]] || {};
-    var acts = '<button class="btn primary" data-open="' + i + '">View</button>';
+    var acts = '<button class="btn primary" ' + openAttr + '="' + i + '">View</button>';
     if (s.pdf) acts += '<a class="btn" href="' + esc(s.pdf) + '" download>PDF</a>';
     if (s.page) acts += '<a class="btn" href="' + esc(s.page) + '">Page</a>';
-    return '<article class="sheet" style="--c:' + (first.color || "") + '" id="' + esc(s.id) + '">' +
-      '<button class="thumb" data-open="' + i + '" aria-label="View ' + esc(s.title) + '"><img loading="lazy" src="' + esc(s.image) + '" alt="' + esc(s.title) + '"></button>' +
+    return '<article class="sheet" style="--c:' + (first.color || "") + '" id="' + (isLatest ? "latest-" : "") + esc(s.id) + '">' +
+      '<button class="thumb" ' + openAttr + '="' + i + '" aria-label="View ' + esc(s.title) + '"><img loading="lazy" src="' + esc(s.image) + '" alt="' + esc(s.title) + '"></button>' +
       '<div class="body">' + (current ? "" : '<a class="tag" href="/blog/' + first.id + '/">' + esc(first.name) + "</a>") +
       "<h3>" + esc(s.title) + "</h3><p>" + esc(s.summary) + '</p><div class="actions">' + acts + "</div></div></article>";
   }
   function render(filter) {
     visible = sheets.filter(function (s) { return (!current || inCol(s, current)) && (!filter || inCol(s, filter)); });
     if (!grid) return;
-    grid.innerHTML = visible.length ? visible.map(card).join("") :
-      '<div class="empty-state" style="grid-column:1/-1"><h3>No one-sheets here yet</h3><p>Add one to <code>/blog/assets/sheets.js</code> with collection "' + esc(current) + '" and it appears here and on the hub.</p></div>';
+    grid.innerHTML = visible.length ? visible.map(function (s, i) { return card(s, i, false); }).join("") :
+      '<div class="empty-state" style="grid-column:1/-1"><h3>No one-sheets here yet</h3><p>Check back for new one-sheets.</p></div>';
   }
   var filters = document.getElementById("filters");
   if (filters) {
@@ -66,23 +67,47 @@
   }
   render("");
 
+  // Latest carousel uses the same sorted registry and independent lightbox list.
+  var latest = sheets.slice(0, 12), track = document.getElementById("latest");
+  if (track) {
+    track.innerHTML = latest.map(function (s, i) { return card(s, i, true); }).join("");
+    var prev = document.getElementById("latest-prev"), next = document.getElementById("latest-next");
+    function syncArrows() {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    }
+    function advance(direction) {
+      var first = track.querySelector(".sheet");
+      if (!first) return;
+      var step = first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || "0");
+      var perView = Math.max(1, Math.floor((track.clientWidth + 2) / step));
+      track.scrollBy({ left: direction * step * perView, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    }
+    prev.addEventListener("click", function () { advance(-1); });
+    next.addEventListener("click", function () { advance(1); });
+    track.addEventListener("scroll", syncArrows, { passive: true });
+    window.addEventListener("resize", syncArrows);
+    syncArrows();
+  }
+
   // Lightbox
   var lb = document.createElement("div"); lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
   lb.innerHTML = '<div class="lb-bar"><h3></h3><span class="lb-acts"></span><button class="btn" data-close>Close &times;</button></div>' +
     '<div class="lb-stage"><button class="lb-nav lb-prev" aria-label="Previous">&lsaquo;</button><img alt=""><button class="lb-nav lb-next" aria-label="Next">&rsaquo;</button></div>';
   document.body.appendChild(lb);
-  var idx = 0, lastFocus = null;
+  var idx = 0, lastFocus = null, activeSheets = visible;
   function show(i) {
-    idx = (i + visible.length) % visible.length; var s = visible[idx];
+    idx = (i + activeSheets.length) % activeSheets.length; var s = activeSheets[idx];
     lb.querySelector("h3").textContent = s.title;
     var img = lb.querySelector("img"); img.src = s.image; img.alt = s.title;
     lb.querySelector(".lb-acts").innerHTML = (s.pdf ? '<a class="btn primary" href="' + esc(s.pdf) + '" download>Download PDF</a> ' : "") +
       (s.page ? '<a class="btn" href="' + esc(s.page) + '">Open page</a> ' : "") + '<a class="btn" href="' + esc(s.image) + '" target="_blank" rel="noopener">Full size</a>';
     if (history.replaceState) history.replaceState(null, "", "#" + s.id);
   }
-  function open(i) { lastFocus = document.activeElement; lb.classList.add("open"); document.body.style.overflow = "hidden"; show(i); lb.querySelector("[data-close]").focus(); }
+  function open(i, source) { activeSheets = source || visible; if (!activeSheets.length) return; lastFocus = document.activeElement; lb.classList.add("open"); document.body.style.overflow = "hidden"; show(i); lb.querySelector("[data-close]").focus(); }
   function close() { lb.classList.remove("open"); document.body.style.overflow = ""; if (history.replaceState) history.replaceState(null, "", location.pathname); if (lastFocus) lastFocus.focus(); }
   document.addEventListener("click", function (e) {
+    var latestOpen = e.target.closest("[data-open-latest]"); if (latestOpen) { open(+latestOpen.getAttribute("data-open-latest"), latest); return; }
     var o = e.target.closest("[data-open]"); if (o) { open(+o.getAttribute("data-open")); return; }
     if (!lb.classList.contains("open")) return;
     if (e.target.closest("[data-close]") || e.target.classList.contains("lb-stage")) close();
