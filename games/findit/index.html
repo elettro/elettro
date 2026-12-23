@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Find It | A hidden object game by Elettro</title>
+<meta name="description" content="Ten things are hiding in a hand-drawn city. Find them all, then catch the Elettro flag. Free to play on your phone or computer.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://elettro.com/games/findit/">
+<meta name="theme-color" content="#c4476f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elettro">
+<meta property="og:title" content="Find It | A hidden object game by Elettro">
+<meta property="og:description" content="Ten things are hiding in this city. How fast can you find them?">
+<meta property="og:url" content="https://elettro.com/games/findit/">
+<meta property="og:image" content="https://elettro.com/games/findit/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Londrina+Solid:wght@400;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/city.webp" type="image/webp">
+</head>
+<body>
+<main id="game">
+  <div id="stage">
+    <canvas id="city" tabindex="0" role="application" aria-label="Hand-drawn city. Arrow keys move, plus and minus zoom, Enter checks the spot under the cross."></canvas>
+
+    <header id="bar">
+      <a href="/" id="logo"><img src="/images/Elettro-logo-black.png" alt="Elettro home" width="92" height="42"></a>
+      <div id="hud" hidden>
+        <span id="count">0 of 10</span>
+        <span id="time" role="timer" aria-label="Time">0:00</span>
+        <button type="button" id="hint">Hint</button>
+      </div>
+    </header>
+
+    <section id="sky" aria-live="polite">
+      <div id="intro">
+        <h1>Find It</h1>
+        <p>Ten things are hiding in this city. Tap each one when you spot it.</p>
+        <button type="button" class="go" id="start" disabled>Drawing the city</button>
+      </div>
+      <div id="won" hidden>
+        <h2 tabindex="-1">Found it all</h2>
+        <p id="result"></p>
+        <div id="offer" hidden></div>
+        <div class="acts"><button type="button" class="go" id="again">Play again</button><button type="button" id="share">Share</button></div>
+        <p id="makes"></p>
+      </div>
+    </section>
+
+    <p id="say" role="status"></p>
+    <div id="zoom" hidden><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="out" aria-label="Zoom out">&minus;</button></div>
+  </div>
+
+  <section id="tray" aria-label="Things to find"><ul id="list"></ul></section>
+</main>
+<noscript><p style="padding:2rem">Find It needs JavaScript turned on to play.</p></noscript>
+<script type="module" src="game.js"></script>
+</body>
+</html>
