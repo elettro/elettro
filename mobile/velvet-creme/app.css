@@ -131,6 +131,9 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:#2b141099}
   .qr{margin-top:28px;padding:12px;background:#fff;border-radius:12px}
   #app{width:390px;height:min(844px,calc(100dvh - 48px));border-radius:44px;box-shadow:0 0 0 10px var(--ink),0 34px 60px #3a060f99;transform:translateZ(0)}
   .intro h1{font-size:44px}.bags .b2{height:min(72%,226px)}.bags .b1{height:min(94%,374px)}
+  /* ?preview: phone only, for the thumbnail on /mobile/ */
+  html:has(.preview),.preview{overflow:clip}
+  .preview{grid-template-columns:auto;align-items:start;padding-top:14px}.preview .desk{display:none}.preview #app{height:715px}
   .sheet{width:390px;inset:auto auto var(--y,0) var(--x,0);margin:0;border-radius:22px 22px 44px 44px;padding-bottom:26px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
