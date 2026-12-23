@@ -85,7 +85,7 @@ addEventListener('keydown', e => {
   if (route !== 'slide' || $('dialog[open]') || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
   e.preventDefault(); jump(cur + (e.key === 'ArrowRight' ? 1 : -1), true);
 });
-$$('#size button').forEach(b => b.onclick = () => { view = b.dataset.z; slides.forEach(place); paint(); });
+$$('#size button').forEach(b => b.onclick = () => { view = b.dataset.z; track.classList.add('sizing'); slides.forEach(place); setTimeout(() => track.classList.remove('sizing'), 400); paint(); });
 $$('.verdict button').forEach(b => b.onclick = () => {
   const id = ALL[cur], m = mark(id), k = m.decision === b.dataset.k ? null : b.dataset.k;
   S.marks[id] = { ...m, decision: k }; save(); paint(); if (k === 'edit' && !m.note.trim()) openNote();
