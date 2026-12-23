@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Velvet Creme coffee bags | Mobile review app</title>
+<meta name="description" content="Swipe through all 54 Velvet Creme coffee bag designs, mark the ones you like and send your notes.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#c8243c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Velvet Creme">
+<link rel="icon" href="d/fav.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside class="desk">
+  <img src="d/logo-white.png" alt="Velvet Creme Doughnut &amp; Coffee Company" width="1000" height="291">
+  <p class="desk-h">Coffee bag review, made for your phone</p>
+  <p>All 54 designs are in the app on the right. Use it here, or scan the code to open it on your phone.</p>
+  <img class="qr" src="qr.svg" alt="QR code for elettro.com/mobile/velvet-creme" width="132" height="132">
+</aside>
+
+<div id="app">
+  <section class="screen" id="s-home" aria-label="Welcome">
+    <div class="awning" aria-hidden="true"></div>
+    <img class="logo" src="d/logo-white.png" alt="Velvet Creme Doughnut &amp; Coffee Company" width="1000" height="291">
+    <div class="bags"><img class="b2" src="d/cut-awning.webp" alt="" width="1500" height="1006"><img class="b1" src="d/cut-velvet.webp" alt="" width="620" height="1099"></div>
+    <div class="intro">
+      <h1>Your coffee, bagged 22 ways</h1>
+      <p>Swipe through the designs, mark the ones you like and tell us what to change.</p>
+      <button class="btn white" id="start" type="button">Start looking</button>
+      <a class="quiet" href="#/menu">See the whole menu</a>
+    </div>
+  </section>
+
+  <section class="screen" id="s-menu" aria-labelledby="menu-h" hidden>
+    <header class="head"><h1 id="menu-h">The menu</h1><p id="menu-count" role="status"></p></header>
+    <div class="chips" id="filters" role="group" aria-label="Show">
+      <button type="button" data-f="all" aria-pressed="true">All 22</button>
+      <button type="button" data-f="new" aria-pressed="false">Not finished</button>
+      <button type="button" data-f="picked" aria-pressed="false">Picked</button>
+    </div>
+    <ul class="menu scroll" id="menu"></ul>
+  </section>
+
+  <section class="screen" id="s-slide" aria-label="Designs" hidden>
+    <h1 class="sr">Designs</h1>
+    <div class="stagewrap">
+      <div class="track" id="track" tabindex="0" role="group" aria-label="Design slides. Swipe or use the arrow keys."></div>
+      <div class="bar"><i id="fill"></i></div>
+      <p class="pos" id="pos"></p>
+      <button class="round" id="open-zoom" type="button" aria-label="Enlarge this design"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+      <button class="round prev" id="prev" type="button" aria-label="Previous design"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="round next" id="next" type="button" aria-label="Next design"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="size" id="size" role="group" aria-label="Bag size">
+        <button type="button" data-z="both">Both</button><button type="button" data-z="0">12 oz</button><button type="button" data-z="1">2 lb</button>
+      </div>
+    </div>
+    <div class="info">
+      <div class="row"><h2 id="title"></h2><div class="vers" id="vers" role="group" aria-label="Versions"></div></div>
+      <p id="line"></p>
+      <div class="verdict" role="group" aria-label="Your answer">
+        <button type="button" data-k="no" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Not this one</button>
+        <button type="button" data-k="edit" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>With changes</button>
+        <button type="button" data-k="yes" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L19 7"/></svg>Approve</button>
+      </div>
+      <button class="note" id="open-note" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg><span id="note-text"></span></button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-picks" aria-labelledby="picks-h" hidden>
+    <header class="head"><h1 id="picks-h">My picks</h1><p id="picks-count"></p></header>
+    <div class="scroll" id="picks"></div>
+    <div class="foot" id="picks-foot"><a class="btn" href="#/finish">Finish my review</a></div>
+  </section>
+
+  <section class="screen" id="s-finish" aria-labelledby="fin-h" hidden>
+    <header class="head"><a class="back" href="#/picks">My picks</a><h1 id="fin-h">Finish my review</h1></header>
+    <form class="scroll form" id="form" novalidate>
+      <p id="fin-sum"></p>
+      <label for="nm">Your name</label><input id="nm" maxlength="120" autocomplete="name" aria-describedby="err">
+      <label for="nt">Anything else you'd like to see? (optional)</label><textarea id="nt" rows="4" maxlength="4000"></textarea>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="go" type="submit">Make my approval document</button>
+      <small>These are concept images. Final text, colors and certification marks are confirmed before anything is printed.</small>
+    </form>
+  </section>
+
+  <section class="screen" id="s-doc" aria-labelledby="doc-h" hidden>
+    <header class="head"><a class="back" href="#/finish">Edit my review</a><h1 id="doc-h">Ready to send</h1><p id="doc-msg" role="status"></p></header>
+    <div class="scroll"><article class="doc" id="art"></article></div>
+    <div class="foot two"><button class="btn" id="share" type="button">Share the PDF</button><button class="btn line" id="copy" type="button">Copy as text</button></div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="App">
+    <a href="#/menu" data-t="menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</a>
+    <a href="#/slide" data-t="slide"><svg viewBox="0 0 24 24"><path d="M7 3h10l1 18H6zM7 7h10"/></svg>Designs</a>
+    <a href="#/picks" data-t="picks"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>My picks<b id="badge" hidden></b></a>
+  </nav>
+
+  <dialog class="sheet" id="note" aria-labelledby="note-h">
+    <h2 id="note-h"></h2>
+    <div class="chips" id="quick" role="group" aria-label="Quick notes"><button type="button">Bigger logo</button><button type="button">Different color</button><button type="button">Keep it simpler</button></div>
+    <label class="sr" for="ta">Changes or comments</label>
+    <textarea id="ta" rows="4" maxlength="2000" placeholder="For example: make the logo bigger"></textarea>
+    <button class="btn" id="note-done" type="button">Done</button>
+  </dialog>
+
+  <dialog class="zoom" id="zoom" aria-label="Large view">
+    <div id="pan"><img id="zi" alt="" draggable="false"></div>
+    <p id="zt"></p><button class="round" id="zc" type="button" aria-label="Close large view"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
+</div>
+<noscript>This review needs JavaScript turned on.</noscript>
+<script src="designs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
