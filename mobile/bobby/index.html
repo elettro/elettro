@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bobby × Rompe | Mobile review app</title>
+<meta name="description" content="Watch the Rompe videos, play the songs, mark your favorites and send your notes.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#171a15">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rompe Review">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside class="desk">
+  <p class="brand">ROMPE <span>×</span> ELETTRO</p>
+  <p class="desk-h">Creative review, made for your phone</p>
+  <p>Every video and song is in the app on the right. Use it here, or scan the code to open it on your phone.</p>
+  <img class="qr" src="qr.svg" alt="QR code for elettro.com/mobile/bobby" width="132" height="132">
+  <p><a href="/clients/bobby/">Open the full gallery</a></p>
+</aside>
+
+<div id="app">
+  <section class="screen" id="s-home" aria-label="Welcome">
+    <p class="brand">ROMPE <span>×</span> ELETTRO</p>
+    <div class="cans" aria-hidden="true"><img class="c1" src="img/mojito.webp" alt=""><img class="c3" src="img/pina.webp" alt=""><img class="c2" src="img/limoncito.webp" alt=""></div>
+    <div class="intro">
+      <h1>Stay thirsty<br>for <span>life.</span></h1>
+      <p>Press play, mark your favorites and tell us what to change.</p>
+      <button class="btn" id="start" type="button">Start watching</button>
+      <a class="quiet" href="#/menu">See every collection</a>
+    </div>
+  </section>
+
+  <section class="screen" id="s-menu" aria-labelledby="menu-h" hidden>
+    <header class="head"><h1 id="menu-h">Collections</h1><p id="menu-count" role="status"></p></header>
+    <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="Find a title or number" aria-label="Find a title or number" autocomplete="off" enterkeyhint="search"></div>
+    <div class="chips" id="filters" role="group" aria-label="Show">
+      <button type="button" data-f="all" aria-pressed="true">Collections</button>
+      <button type="button" data-f="songs" aria-pressed="false">Songs</button>
+      <button type="button" data-f="new" aria-pressed="false">Needs review</button>
+    </div>
+    <div class="scroll dark" id="menu"></div>
+  </section>
+
+  <section class="screen" id="s-set" aria-labelledby="set-h" hidden>
+    <header class="head"><a class="back" href="#/menu">Collections</a><h1 id="set-h"></h1><p id="set-count"></p></header>
+    <div class="scroll dark" id="set"></div>
+  </section>
+
+  <section class="screen" id="s-slide" aria-label="Watch" hidden>
+    <h1 class="sr">Watch and listen</h1>
+    <div class="stagewrap" id="stage">
+      <div class="track" id="track" tabindex="0" role="group" aria-label="Videos and songs. Swipe or use the arrow keys."></div>
+      <div class="bar"><i id="fill"></i></div>
+      <a class="pos" id="pos"></a>
+      <button class="big" id="big" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button>
+      <p class="fail" id="fail" role="status" hidden></p>
+      <button class="round prev" id="prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="round next" id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="ctl">
+      <button id="pp" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path id="pp-i" d="M8 5l11 7-11 7z"/></svg></button>
+      <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position">
+      <span id="time">0:00</span>
+      <button id="full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+    </div>
+    <div class="info">
+      <h2 id="title"></h2>
+      <p id="line"></p>
+      <div class="verdict" role="group" aria-label="Your decision">
+        <button type="button" data-k="hold" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>On hold</button>
+        <button type="button" data-k="changes" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>Changes</button>
+        <button type="button" data-k="approved" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L19 7"/></svg>Approve</button>
+      </div>
+      <div class="two-up">
+        <button class="note" id="open-note" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg><span id="note-text"></span></button>
+        <button class="more" id="open-more" type="button">Details</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-picks" aria-labelledby="picks-h" hidden>
+    <header class="head"><h1 id="picks-h">My picks</h1><p id="picks-count"></p></header>
+    <div class="scroll" id="picks"></div>
+    <div class="foot" id="picks-foot"><a class="btn" href="#/finish">Finish my review</a></div>
+  </section>
+
+  <section class="screen" id="s-finish" aria-labelledby="fin-h" hidden>
+    <header class="head"><a class="back" href="#/picks">My picks</a><h1 id="fin-h">Finish my review</h1></header>
+    <form class="scroll form" id="form" novalidate>
+      <p id="fin-sum"></p>
+      <label for="nm">Your name</label><input id="nm" maxlength="120" autocomplete="name" aria-describedby="err">
+      <label for="nt">Anything else you'd like to see? (optional)</label><textarea id="nt" rows="4" maxlength="4000"></textarea>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="go" type="submit">Make my review document</button>
+      <small>Nothing is sent automatically. You share the document yourself on the next screen.</small>
+    </form>
+  </section>
+
+  <section class="screen" id="s-doc" aria-labelledby="doc-h" hidden>
+    <header class="head"><a class="back" href="#/finish">Edit my review</a><h1 id="doc-h">Ready to send</h1><p id="doc-msg" role="status"></p></header>
+    <div class="scroll"><article class="doc" id="art"></article></div>
+    <div class="foot two"><button class="btn" id="share" type="button">Share the PDF</button><button class="btn line" id="copy" type="button">Copy as text</button></div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="App">
+    <a href="#/menu" data-t="menu"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Collections</a>
+    <a href="#/slide" data-t="slide"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM10.5 9l4 3-4 3z"/></svg>Watch</a>
+    <a href="#/picks" data-t="picks"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L20 6"/></svg>My picks<b id="badge" hidden></b></a>
+  </nav>
+
+  <dialog class="sheet" id="note" aria-labelledby="note-h">
+    <h2 id="note-h"></h2>
+    <div class="chips" id="quick" role="group" aria-label="Quick notes"></div>
+    <label class="sr" for="ta">Changes or comments</label>
+    <textarea id="ta" rows="4" maxlength="2000" placeholder="What works? What should change?"></textarea>
+    <button class="btn" id="note-done" type="button">Done</button>
+  </dialog>
+
+  <dialog class="sheet" id="more" aria-labelledby="more-h">
+    <h2 id="more-h"></h2>
+    <dl id="more-dl"></dl>
+    <div id="more-links"></div>
+    <button class="btn" id="more-done" type="button">Done</button>
+  </dialog>
+</div>
+<noscript>This review needs JavaScript turned on.</noscript>
+<script src="app.js"></script>
+</body>
+</html>
