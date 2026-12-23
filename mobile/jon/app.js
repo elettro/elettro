@@ -141,6 +141,11 @@ function go() {
   if (r === 'videos') { const n = VIDEOS.findIndex(v => v.id === id); if (n >= 0) cur = n; place(); arrive(); if (n < 0) here(); }
   else $('#s-' + r).scrollTop = PARENT[r] ? 0 : tops[r] || 0;
 }
+// Inside the phone frame on /jon, links to other pages replace the whole page, not just the frame.
+if (self !== top) {
+  document.documentElement.classList.add('framed');
+  document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (a && a.target !== '_blank' && !a.getAttribute('href').startsWith('#')) a.target = '_top'; }, true);
+}
 drawShows($('#next'), upcoming().slice(0, 3));
 addEventListener('hashchange', go); go();
 })();
