@@ -30,11 +30,16 @@
     <canvas id="city" tabindex="0" role="application" aria-label="Hand-drawn city. Arrow keys move, plus and minus zoom, Enter checks the spot under the cross."></canvas>
 
     <header id="bar">
-      <a href="/" id="logo"><img src="/images/Elettro-logo-black.png" alt="Elettro home" width="92" height="42"></a>
-      <div id="hud" hidden>
-        <span id="count">0 of 10</span>
-        <span id="time" role="timer" aria-label="Time">0:00</span>
-        <button type="button" id="hint">Hint</button>
+      <a href="/games/" target="_blank" rel="noopener" id="logo"><img src="/images/Elettro-logo-black.png" alt="Elettro games, opens in a new tab" width="92" height="42"></a>
+      <div id="tools">
+        <div id="hud" hidden>
+          <span id="count">0 of 10</span>
+          <span id="time" role="timer" aria-label="Time">0:00</span>
+          <button type="button" id="hint">Hint</button>
+        </div>
+        <button type="button" id="music" aria-pressed="false" aria-label="Music" title="Turn music on">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5v5.2h3.8l5 4.3V5.2l-5 4.3z" fill="currentColor"/><path class="off" d="M16.2 9.3l5 5.4M21.2 9.3l-5 5.4"/><path class="on" d="M16 9.2q2 2.8 0 5.6M18.8 6.6q4 5.4 0 10.8"/></svg>
+        </button>
       </div>
     </header>
 

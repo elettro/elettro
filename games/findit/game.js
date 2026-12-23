@@ -1,4 +1,5 @@
 import { OFFER, HIDDEN, DRAWN, SPOTS } from "./data.js";
+import { setupMusic } from "./music.js";
 
 const W = 1536, H = 768, SIZE = 26, HINT_COST = 15;
 const FLAG = { x: 403, y: 158, w: 60, h: 32, pole: 431 };
@@ -302,7 +303,6 @@ setInterval(() => {
 
 function begin() {
   if (!city) return boot();
-  document.body.classList.add("playing");   // a stray tap on the logo should not end the game
   mode = "play"; lastTick = performance.now();
   $("intro").hidden = $("won").hidden = true;
   $("hud").hidden = $("zoom").hidden = false;
@@ -366,7 +366,6 @@ function hint() {
 }
 
 function win() {
-  document.body.classList.remove("playing");
   mode = "won"; pulse = null;
   hud();
   const now = performance.now(), secs = Math.floor(elapsed / 1000);
@@ -510,4 +509,5 @@ $("out").addEventListener("click", () => zoomAt(vw / 2, vh / 2, 1 / 1.5));
 
 new ResizeObserver(resize).observe(stage);
 showOffer();
+setupMusic($("music"), say);
 boot();
