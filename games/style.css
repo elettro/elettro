@@ -1,0 +1,80 @@
+:root{--ink:#2a2326;--gut:clamp(18px,5vw,84px)}
+*{box-sizing:border-box;margin:0}
+body{background:#fdfdfd;color:var(--ink);font:400 18px/1.45 Karla,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid #1c6f96;outline-offset:3px}
+
+header{position:relative;z-index:2;display:flex;align-items:center;gap:18px;padding:max(16px,env(safe-area-inset-top)) var(--gut) 0}
+.logo img{height:48px;width:auto;mix-blend-mode:multiply}
+h1{font:900 46px/1 "Londrina Solid",Impact,sans-serif}
+header p{margin-left:auto}
+
+.game{position:relative;isolation:isolate;overflow:hidden}
+.art{width:100%;height:100%;object-fit:cover}
+.game picture{position:absolute;inset:0;z-index:-1}
+.edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(26px,4vw,60px);display:block}
+.panel h2{line-height:.95;text-wrap:balance}
+.panel p{margin-top:14px}
+.panel .who{font-weight:700}
+.panel .how{font-size:15px;margin-top:12px}
+.panel .how+.how{margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;text-decoration:none;line-height:1.1;white-space:nowrap}
+
+/* Find It: ink on paper */
+.findit{height:min(50vw,900px);margin-top:-34px}
+.findit .art{object-position:50% 100%}
+.findit .panel{position:absolute;right:var(--gut);top:clamp(44px,5vw,80px);width:min(31vw,440px)}
+.findit h2{font:900 clamp(64px,8.6vw,140px)/.85 "Londrina Solid",Impact,sans-serif}
+.findit .btn{margin-top:18px;font:400 25px/1 "Londrina Solid",Impact,sans-serif;background:#f3ea4b;border:2.5px solid var(--ink);border-radius:14px 5px 12px 6px/6px 13px 5px 14px}
+.findit .btn:hover{background:#6fbfde}
+
+/* Both reefs: art full width, panel to one side */
+.reef,.deep{min-height:min(56.25vw,960px);display:flex;align-items:center;padding:clamp(48px,6vw,96px) var(--gut)}
+.reef .panel,.deep .panel{width:min(100%,490px);padding:clamp(24px,2.6vw,36px)}
+.reef{background:#18a8e8;font-family:Fredoka,system-ui,sans-serif;font-weight:500}
+.reef .panel{background:#fff;color:#0b2a5b;border:6px solid #ffd23f;border-radius:34px}
+.reef h2{font-size:clamp(40px,4.4vw,60px);font-weight:700;color:#d61f7c}
+.reef .btn{border-radius:99px;font-weight:700;font-size:18px;padding-inline:18px;color:#0b2a5b;border:3px solid #ffb11f}
+.reef .btn:hover{background:#ffe27a}
+.reef .screen{background:#ffc931}
+.deep{background:#04263c;justify-content:flex-end;font-family:Manrope,system-ui,sans-serif;font-weight:500;font-size:17px;color:#eaf6fb}
+.deep .art{-webkit-mask:linear-gradient(transparent,#000 24%);mask:linear-gradient(transparent,#000 24%)}
+.deep .panel{background:rgba(3,22,36,.88);border:1px solid rgba(190,235,255,.28);border-radius:20px}
+.deep h2{font-size:clamp(42px,4.6vw,64px);font-weight:800;letter-spacing:-.035em}
+.deep .who{font-weight:800;color:#e8c987}
+.deep .btn{border-radius:99px;font-weight:800;font-size:16px;border:2px solid #e8c987;color:#e8c987}
+.deep .screen,.deep .btn:hover{background:#e8c987;color:#04263c}
+.deep .btn:hover{background:#fff3d6}
+.deep :focus-visible,footer :focus-visible{outline-color:#fff}
+
+footer{background:#0b0f16;color:#dbe7ee;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;padding:34px var(--gut) max(34px,env(safe-area-inset-bottom))}
+footer a{font-weight:700;text-underline-offset:4px}
+
+@media (max-width:1100px){.findit .panel{top:40px}.findit .panel p{font-size:16px;margin-top:9px}}
+@media (max-width:900px) and (min-width:761px){.findit{display:flex;flex-direction:column;height:auto;margin-top:0}.findit picture{position:static;display:block;margin-top:-36px}.findit .art{height:auto}.findit .panel{position:relative;order:-1;top:auto;right:auto;width:auto;max-width:620px;padding:26px var(--gut) 0}}
+
+@media (max-width:760px){
+  header{flex-wrap:wrap;gap:4px 14px}
+  header p{margin:0;width:100%}
+  h1{font-size:40px}
+  .logo img{height:42px}
+  .game{display:block;padding:0;height:auto;min-height:0;margin:0}
+  .game picture{position:static;display:block}
+  .game .art{height:auto}
+  .findit{display:flex;flex-direction:column}
+  .findit .panel{position:static;order:-1;width:auto;padding:26px var(--gut) 0}
+  .findit h2{font-size:92px}
+  .findit picture{margin-top:-8px}
+  .reef .panel,.deep .panel{position:relative;width:auto;margin:-22vw var(--gut) 0}
+  .reef{background:#f0a848;padding-bottom:64px}
+  .deep{padding-bottom:40px}
+  .btn{width:100%}
+}
+/* On a phone, joining is the likelier move, so that button takes the solid color. */
+@media (max-width:760px) and (pointer:coarse){
+  .acts{flex-direction:column-reverse}
+  .reef .join{background:#ffc931}.reef .screen{background:none}
+  .deep .join{background:#e8c987;color:#04263c}.deep .screen{background:none;color:#e8c987}
+}
