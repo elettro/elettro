@@ -49,7 +49,7 @@ const firstFrameObserver = typeof IntersectionObserver !== 'undefined' ? new Int
   }
 }, { rootMargin: '350px 0px' }) : null;
 function prepareOpeningFrame(player, wrap, item) {
-  if (item.poster) { player.poster = item.poster; player.src = item.src; return; }
+  if (item.poster) { player.poster = item.poster; player.preload = 'none'; player.src = item.src; wrap.classList.add('static-poster'); return; }
   wrap.append(el('div', 'first-frame-preview', '▶'));
   player.preload = 'none';
   player.src = item.src + (item.src.includes('#') ? '' : '#t=0.08');
@@ -66,7 +66,7 @@ function prepareOpeningFrame(player, wrap, item) {
   else player.preload = 'metadata';
 }
 function render(item) {
-  const article = el('article', item.type === 'audio' ? 'audio-card' : 'media-card'); article.id = item.id; article.dataset.itemId = item.id;
+  const article = el('article', item.type === 'audio' ? 'audio-card' : 'media-card'); article.id = item.id; article.dataset.itemId = item.id; if (item.projectBatch) article.classList.add('dec22-card'); if (item.role) article.dataset.role = item.role;
   if (item.type === 'audio') {
     article.append(el('div', 'audio-icon', '♫'));
     const body = el('div', 'audio-main'); body.append(el('span', 'track-id', `${item.id} / ORIGINAL MUSIC`), el('h3', '', item.title));
@@ -76,12 +76,28 @@ function render(item) {
     const wrap = el('div', 'player-wrap'); const player = el('video'); player.controls = true; player.playsInline = true; prepareOpeningFrame(player, wrap, item); player.setAttribute('aria-label', `${item.id}: ${item.title}`); player.addEventListener('play', () => pauseOthers(player));
     player.append(el('p', '', 'Your browser does not support this video.'));
     wrap.append(player, el('span', 'video-ref', item.id)); if (item.duration) wrap.append(el('span', 'duration', duration(item.duration)));
-    const body = el('div', 'card-body'); body.append(el('h3', 'card-title', item.title));
+    const body = el('div', 'card-body'); if (item.role === 'reference') body.append(el('span', 'card-role reference-role', 'REFERENCE')); else if (item.role === 'final') body.append(el('span', 'card-role final-role', 'FINAL CUT')); body.append(el('h3', 'card-title', item.title));
     const folder = (item.sourcePath || '').split('/').slice(1, -1).join(' / '); body.append(el('p', 'source-folder', folder || (item.section === 'fun' ? 'Just for Fun / Finished cut' : 'Rompe / Brand film'))); if (item.reviewHighlight) { const feature = el('a', 'feature-great-one', item.reviewHighlight + ' ↗'); feature.href = item.sourceUrl; feature.target = '_blank'; feature.rel = 'noopener noreferrer'; feature.title = item.note || item.title; body.append(feature); article.classList.add('featured-clip'); }
-    const original = el('a', 'dropbox-link', 'Open in Dropbox ↗'); original.href = item.sourceUrl; original.target = '_blank'; original.rel = 'noopener'; body.append(original); if (item.inspirationUrl) { const inspiration = el('a', 'dropbox-link', 'View inspiration ↗'); inspiration.href = item.inspirationUrl; inspiration.target = '_blank'; inspiration.rel = 'noopener noreferrer'; body.append(inspiration); } addFileDetail(body, item); addReview(body, item); article.append(wrap, body); document.querySelector(`[data-section="${item.section}"]`).append(article);
+    const original = el('a', 'dropbox-link', 'Open in Dropbox ↗'); original.href = item.sourceUrl; original.target = '_blank'; original.rel = 'noopener'; body.append(original); if (item.inspirationUrl) { const inspiration = el('a', 'dropbox-link', 'View inspiration ↗'); inspiration.href = item.inspirationUrl; inspiration.target = '_blank'; inspiration.rel = 'noopener noreferrer'; body.append(inspiration); } addFileDetail(body, item); addReview(body, item); article.append(wrap, body); const target = item.projectBatch && item.role === 'reference' ? document.querySelector(`[data-project-ref="${item.section}"]`) : document.querySelector(`[data-section="${item.section}"]`); target.append(article);
   }
 }
-const COLLECTION_LABELS = { fun: 'Just for Fun', rompe: 'Rompe', limoncito: 'Limoncito', 'mojito-magico': 'Mojito Mágico', 'pop-that-pina': 'Pop That Piña' };
+const PROJECT_GROUPS = [{"id":"dec22-bam-bam","label":"Bam Bam Viral","refs":"Reference videos","cuts":"Numbered gallery","refCount":2,"cutCount":10},{"id":"dec22-husband-wife","label":"Husband Dumb Wife Smart","cuts":"","refCount":0,"cutCount":2},{"id":"dec22-sexy-dj","label":"Sexy DJ Rave","refs":"Reference video","cuts":"Numbered gallery","refCount":1,"cutCount":29},{"id":"dec22-spanish-rap","label":"Spanish Rap Viral","refs":"Reference videos","cuts":"Finalized 45-second video","refCount":3,"cutCount":1}];
+const PROJECT_LABELS = Object.fromEntries(PROJECT_GROUPS.map(g => [g.id, g.label]));
+const COLLECTION_LABELS = { ...PROJECT_LABELS, fun: 'Just for Fun', rompe: 'Rompe', limoncito: 'Limoncito', 'mojito-magico': 'Mojito Mágico', 'pop-that-pina': 'Pop That Piña' };
+function appendProjectCards(container, list, group) {
+  const project = el('section', 'dated-project'); project.dataset.projectGroup = group.id;
+  const heading = el('h4', 'project-heading', group.label); heading.append(el('span', 'project-count', list.length + ' videos')); project.append(heading);
+  const refs = list.filter(i => i.role === 'reference');
+  const cuts = list.filter(i => i.role !== 'reference');
+  for (const [subset, label, extraClass] of [[refs, group.refs, ' reference-grid'], [cuts, group.cuts, group.id === 'dec22-spanish-rap' ? ' final-grid' : '']]) {
+    if (!subset.length) continue;
+    if (label) project.append(el('h5', 'project-subheading', label));
+    const grid = el('div', 'media-grid' + extraClass);
+    for (const item of subset) { const card = document.getElementById(item.id); if (card) grid.append(card); }
+    project.append(grid);
+  }
+  container.append(project);
+}
 let viewMode = 'collections'; let origins = [];
 const FORMATS = [['video', 'Videos'], ['audio', 'Songs'], ['image', 'Images']];
 const VIEW_HASH = { collections: '#collections', newest: '#newest', format: '#format' };
@@ -97,14 +113,20 @@ function setView(mode, scroll = true) {
     origins = [...document.querySelectorAll('[data-item-id]')].map(card => ({ card, parent: card.parentElement }));
     const byNewest = [...items].sort((x, y) => (y.added || '0000-00-00').localeCompare(x.added || '0000-00-00'));
     const buckets = mode === 'newest'
-      ? [...new Set(items.map(i => i.added || '0000-00-00'))].sort().reverse().map(date => ({ label: date === '0000-00-00' ? 'Earlier' : prettyDate(date), list: items.filter(i => (i.added || '0000-00-00') === date) }))
+      ? [...new Set(items.map(i => i.added || '0000-00-00'))].sort().reverse().map(date => ({ label: date === '2026-12-22' && items.some(i => i.projectBatch === '2026-12-22-23') ? 'December 22–23, 2026' : date === '0000-00-00' ? 'Earlier' : prettyDate(date), list: items.filter(i => (i.added || '0000-00-00') === date) }))
       : FORMATS.map(([type, label]) => ({ label, list: byNewest.filter(i => i.type === type) }));
     for (const { label, list } of buckets) {
       if (!list.length) continue;
       const block = el('div', 'date-group-block'); const audioGrid = el('div', 'audio-grid'); const mediaGrid = el('div', 'media-grid');
-      block.append(el('h3', 'date-group', label), audioGrid, mediaGrid);
+      block.append(el('h3', 'date-group', label));
       block.firstChild.append(el('span', '', `${list.length} item${list.length === 1 ? '' : 's'}`));
-      for (const item of list) {
+      const grouped = mode === 'newest' ? list.filter(i => i.projectBatch === '2026-12-22-23') : [];
+      if (grouped.length) for (const group of PROJECT_GROUPS) {
+        const projectItems = grouped.filter(i => i.section === group.id);
+        if (projectItems.length) appendProjectCards(block, projectItems, group);
+      }
+      block.append(audioGrid, mediaGrid);
+      for (const item of list.filter(i => !grouped.includes(i))) {
         const card = document.getElementById(item.id); if (!card) continue;
         const holder = card.querySelector('.card-body, .audio-main'); if (holder) holder.prepend(el('span', 'collection-tag', COLLECTION_LABELS[item.section] || item.section));
         (item.type === 'audio' ? audioGrid : mediaGrid).append(card);
@@ -148,7 +170,7 @@ function applyFilters() {
   document.getElementById('visible-count').textContent = `${visible} of ${items.length} items`;
   for (const section of document.querySelectorAll('.collection:not(.pina):not(.feature-row):not(#newest-view)')) { const sectionItems = section.querySelectorAll('[data-item-id]'); section.hidden = sectionItems.length > 0 && [...sectionItems].every(n => n.hidden); }
   document.getElementById('pop-that-pina').hidden = Boolean(query) || status !== 'all';
-  for (const block of document.querySelectorAll('.date-group-block')) block.hidden = [...block.querySelectorAll('[data-item-id]')].every(n => n.hidden);
+  for (const block of document.querySelectorAll('.date-group-block, .dated-project')) block.hidden = [...block.querySelectorAll('[data-item-id]')].every(n => n.hidden);
 }
 function updateSummary() {
   const values = items.map(item => current(item.id)); const approved = values.filter(v => v.status === 'approved').length; const changes = values.filter(v => v.status === 'changes').length; const hold = values.filter(v => v.status === 'hold').length; const notes = values.filter(v => v.notes.trim()).length;
