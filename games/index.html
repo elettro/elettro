@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Games | Play in your browser | Elettro</title>
+<meta name="description" content="Games by Elettro that play in your browser. Hunt through a hand-drawn city in Find It, or turn phones into controllers for Bal Harbour Reef and Deep Reef on the big screen.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://elettro.com/games/">
+<meta name="theme-color" content="#fdfdfd">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elettro">
+<meta property="og:title" content="Games by Elettro">
+<meta property="og:description" content="Play in your browser. No app, no account.">
+<meta property="og:url" content="https://elettro.com/games/">
+<meta property="og:image" content="https://elettro.com/games/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Karla:wght@400;700&family=Londrina+Solid:wght@400;900&family=Manrope:wght@500;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Elettro Games","url":"https://elettro.com/games/","mainEntity":{"@type":"ItemList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Find It","url":"https://elettro.com/games/findit/"},
+{"@type":"ListItem","position":2,"name":"Bal Harbour Reef","url":"https://elettro.com/remote/reef/"},
+{"@type":"ListItem","position":3,"name":"Deep Reef","url":"https://elettro.com/remote/reef2/"}]}}
+</script>
+</head>
+<body>
+<header>
+  <a href="/" class="logo"><img src="/images/Elettro-logo-black.png" alt="Elettro home" width="105" height="48"></a>
+  <h1>Games</h1>
+  <p>Play in your browser. No app, no account.</p>
+</header>
+
+<!-- The page is one drop: city, then the reef under it, then the deep. To add a game, add a <section class="game"> in that order. -->
+<main>
+  <section class="game findit" aria-labelledby="t-findit">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/city-phone.webp" width="1000" height="1092">
+      <img class="art" src="img/city.webp" width="2400" height="1200" alt="A crowded hand-drawn city with tiny people on the rooftops." fetchpriority="high">
+    </picture>
+    <div class="panel">
+      <h2 id="t-findit">Find It</h2>
+      <p>Ten things are hiding in this city. Spot them all, then catch the Elettro flag. The hiding spots change every time.</p>
+      <p class="who">One player, on a phone or computer</p>
+      <a class="btn" href="/games/findit/">Play Find It</a>
+    </div>
+    <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 26C120 4 210 8 330 24S560 46 690 26 930 2 1040 18s120 16 160 8V60H0Z"/><path fill="#8ff4fb" d="M0 36C120 14 210 18 330 34S560 56 690 36 930 12 1040 28s120 16 160 8V60H0Z"/></svg>
+  </section>
+
+  <section class="game reef" aria-labelledby="t-reef">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/reef-phone.webp" width="960" height="1080">
+      <img class="art" src="img/reef.webp" width="2400" height="1350" alt="A bright cartoon reef where players swim as octopuses, seahorses and pufferfish with their names overhead." loading="lazy">
+    </picture>
+    <div class="panel">
+      <h2 id="t-reef">Bal Harbour Reef</h2>
+      <p>A giant aquarium for kids. Everyone picks a sea buddy and steers it from a phone, collecting pearls until the whole reef throws a party.</p>
+      <p class="who">Up to 12 players, one big screen, a phone each</p>
+      <div class="acts"><a class="btn screen" href="/remote/reef/">Open on this screen</a><a class="btn join" href="/remote/reef/play.html">Join with a code</a></div>
+      <p class="how">Open it on a TV or computer, then scan its code with your phone.</p>
+      <p class="how">Concept preview. Not affiliated with Bal Harbour Shops.</p>
+    </div>
+    <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#04263c" d="M0 30C160 50 260 6 440 22S700 54 860 34 1100 8 1200 26V60H0Z"/></svg>
+  </section>
+
+  <section class="game deep" aria-labelledby="t-deep">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/deep-phone.webp" width="960" height="1080">
+      <img class="art" src="img/deep.webp" width="2400" height="1350" alt="A darker, realistic reef with a shark and a barracuda closing in on smaller fish." loading="lazy">
+    </picture>
+    <div class="panel">
+      <h2 id="t-deep">Deep Reef</h2>
+      <p>The food chain, for teens and adults. Eat plankton, grow, and hide in the anemones when the shark comes through. Top score after two and a half minutes wins.</p>
+      <p class="who">Up to 12 players, one big screen, a phone each</p>
+      <div class="acts"><a class="btn screen" href="/remote/reef2/">Open on this screen</a><a class="btn join" href="/remote/reef2/play.html">Join with a code</a></div>
+      <p class="how">Open it on a TV or computer, then scan its code with your phone.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Want a game like these on your own screen? <a href="/contact/">Talk to Elettro</a></p>
+  <p><a href="/remote/">See Elettro Remote</a></p>
+</footer>
+</body>
+</html>

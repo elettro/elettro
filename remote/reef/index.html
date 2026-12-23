@@ -92,6 +92,7 @@
   <svg id="sndIcon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><g id="sndWaves" style="display:none"><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></g><path id="sndX" d="M17 9l5 6m0-6l-5 6"/></svg>
 </button>
 <a id="back" class="hud pill" href="/remote/">&larr; Back</a>
+<script>if (document.referrer.replace(/index\.html$/, '') === location.origin + '/games/') document.getElementById('back').href = '/games/';</script>
 <div id="toasts" class="hud"></div>
 
 <div id="steps" class="hud pill">

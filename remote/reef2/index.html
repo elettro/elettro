@@ -98,6 +98,7 @@ html{font-size:calc(var(--u)*2.7)}
 <div id="toasts" class="hud"></div>
 <button id="snd" class="hud pill" aria-label="Sound" title="Sound (S)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><g id="sW" style="display:none"><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></g><path id="sX" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 <a id="back" class="hud pill" href="/remote/">&larr; Back</a>
+<script>if (document.referrer.replace(/index\.html$/, '') === location.origin + '/games/') document.getElementById('back').href = '/games/';</script>
 <div id="steps" class="hud pill"><div><em>1</em>Scan the code<small>Escanea el código</small></div><div><em>2</em>Pick your fish<small>Elige tu pez</small></div><div><em>3</em>Eat. Grow. Survive.<small>Come. Crece. Sobrevive.</small></div></div>
 <div id="join" class="hud big"><div class="jt">SCAN TO DIVE IN</div><div class="jt2">Escanea para entrar</div><div id="qr"></div><div class="jc"><span>CODE</span><b id="code">····</b></div><div class="ju" id="jurl"></div></div>
 <div id="note" class="hud pill"></div>
