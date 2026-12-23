@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jon | Stoopid and Marley mobile app</title>
+<meta name="description" content="Everything built for Slightly Stoopid and Stephen Marley, made for your phone.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e0d0c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jon">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Pirata+One&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside class="desk">
+  <p class="brand">JON<span>.</span></p>
+  <p class="desk-h">Stoopid and Marley, in your pocket</p>
+  <p>Use the app here, or scan the code to open it on your phone.</p>
+  <img class="qr" src="qr.svg" alt="QR code for elettro.com/mobile/jon" width="132" height="132">
+  <p><a href="/jon/">Open the full Jon page</a></p>
+</aside>
+
+<div id="app">
+  <main id="main">
+  <section class="screen" id="s-home" aria-label="Home" hidden>
+    <header class="top"><h1 class="brand">JON<span>.</span></h1><a class="full" href="/jon/">Open the full page</a></header>
+    <div class="film" id="film">
+      <img src="img/film.webp" alt="Elettro MultiCam film artwork with three stage cameras" width="832" height="468">
+      <button type="button" id="film-play"><i class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i><span><b>From the stage to the fans</b>Watch the film, 3:06</span></button>
+    </div>
+    <p class="fail" id="film-fail" role="status" hidden>The film is not loading here. <a target="_blank" rel="noopener" id="film-link">Open it in Dropbox</a></p>
+
+    <div class="duo">
+      <a class="poster stoopid" href="#/artist/stoopid"><img src="img/band.webp" alt=""><b>Slightly<br>Stoopid</b></a>
+      <a class="poster marley" href="#/artist/marley"><img src="img/marley.webp" alt=""><b>Stephen<br>Marley</b></a>
+    </div>
+
+    <section class="block"><h2>Next on the road</h2><div class="shows" id="next"></div></section>
+
+    <a class="arcall" href="#/ar"><svg class="reticle" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 18V4h14M46 4h14v14M60 46v14H46M18 60H4V46M32 22v20M22 32h20"/></svg><span><b>Must try: Elettro AR</b>Point your phone at a picture and it comes alive.</span></a>
+
+    <section class="block"><h2>New for Silverback</h2>
+      <a class="concept" href="/jon/silverback/"><img src="img/silverback.webp" alt="" loading="lazy"><span><b>Silverback website</b>The site, reimagined</span></a>
+      <a class="concept" href="/jon/mobile/"><img src="/jon/mobile/img/cover.jpg" alt="" loading="lazy"><span><b>Silverback fan app</b>Tickets, merch, radio and AR in 12 screens</span></a>
+    </section>
+
+    <section class="block"><h2>Your tools</h2><div class="rows">
+      <a href="https://os.elettro.com" target="_blank" rel="noopener"><span><b>Elettro OS</b>Assets, folders and publishing</span></a>
+      <a href="/dash/"><span><b>Dashboard</b>Watch every channel line up</span></a>
+      <a href="https://stashbox.com/radio/" target="_blank" rel="noopener"><span><b>Stashbox Radio</b>Reggae originals on the air</span></a>
+    </div></section>
+    <p class="legal">Drafts and proofs built for Jon. Not approved by the artists or their stores. Artwork belongs to Slightly Stoopid, Stephen Marley and their store operators.</p>
+  </section>
+
+  <section class="screen feed-screen" id="s-videos" aria-labelledby="v-title" hidden>
+    <div class="feed" id="feed" tabindex="0" role="group" aria-label="Videos. Swipe up or use the arrow keys."></div>
+    <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="sound-x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    <div class="vinfo">
+      <div class="vline"><h1 id="v-title"></h1><span id="v-pos"></span></div>
+      <p id="v-sub"></p>
+      <div class="acts">
+        <button type="button" id="v-cap">Caption</button>
+        <button type="button" id="v-share">Share</button>
+        <a id="v-link" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-artist" aria-labelledby="a-name" hidden>
+    <div class="seg" role="group" aria-label="Artist"><a href="#/artist/stoopid" data-a="stoopid">Slightly Stoopid</a><a href="#/artist/marley" data-a="marley">Stephen Marley</a></div>
+    <div class="cover"><img id="a-img" alt=""><div><h1 id="a-name"></h1><p id="a-line"></p></div></div>
+    <section class="block"><h2>Shows</h2><div class="shows" id="a-shows"></div></section>
+    <section class="block"><h2>Videos</h2><div class="reel" id="a-vids"></div></section>
+    <section class="block"><h2>Merch</h2><div class="reel" id="a-merch"></div></section>
+    <section class="block"><h2>Ready to post</h2><div class="rows" id="a-kits"></div></section>
+  </section>
+
+  <section class="screen" id="s-show" aria-labelledby="show-h" hidden>
+    <header class="top big"><h1 id="show-h">At the show</h1><p>Three things you can put in front of a crowd or a promoter.</p></header>
+    <a class="tech t-mc" href="#/multicam"><img src="/jon/img/multicam-silverback-fan-window.jpg" alt="" loading="lazy"><span><b>MultiCam</b>Fan clips on the big screen, between your live cameras.</span></a>
+    <a class="tech t-ar" href="#/ar"><svg class="reticle" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 18V4h14M46 4h14v14M60 46v14H46M18 60H4V46M32 22v20M22 32h20"/></svg><span><b>Elettro AR</b>Posters, tickets and merch that come alive on a phone.</span></a>
+    <a class="tech t-rm" href="#/remote"><svg class="handset" viewBox="0 0 60 100" aria-hidden="true"><rect x="3" y="3" width="54" height="94" rx="10"/><path d="M30 24v52M20 34l10-10 10 10M20 66l10 10 10-10"/></svg><span><b>Phone remote</b>Run the presentation from your hand.</span></a>
+  </section>
+
+  <section class="screen" id="s-multicam" aria-labelledby="mc-h" hidden>
+    <a class="back" href="#/show">At the show</a>
+    <header class="top big"><h1 id="mc-h">A fan window on the big screen</h1><p>The crowd scans a QR and posts. A moderator approves. Your screen director throws to the Fan window between live cameras, like any other source.</p></header>
+    <button class="sheet-btn" type="button" data-sheet="plan"><img src="/jon/img/multicam-silverback-fan-window.jpg" alt="" loading="lazy"><span><b>Live screen plan</b>One page for your screen director. Tap to read.</span></button>
+    <a class="sheet-btn" href="#/videos/party"><img src="img/party.webp" alt="" loading="lazy"><span><b>Party walkthrough</b>MultiCam at a Slightly Stoopid themed birthday.</span></a>
+    <section class="block"><h2>What Silverback gets</h2><dl class="facts">
+      <div><dt>Plugs into any rig</dt><dd>A free SDI input on Ross, Barco E2 or ATEM, or over the network as NDI or a vMix, OBS or Resolume web input.</dd></div>
+      <div><dt>Two people, in tandem</dt><dd>The director cuts the show as usual. The moderator clears the queue and lines up what is next.</dd></div>
+      <div><dt>Safe at scale</dt><dd>Every post is approved before it airs. Take off and Blackout are one click away, and fan clips stay silent.</dd></div>
+      <div><dt>After the show</dt><dd>Approved posts become a multi-cam fan recap and reels for socials.</dd></div>
+    </dl></section>
+    <section class="block"><h2>How fans join</h2><ol class="steps">
+      <li><b>Scan.</b> A QR on the screen, posters and tickets. No app, no login.</li>
+      <li><b>Sync.</b> Every clip lands on its song and second.</li>
+      <li><b>Make it.</b> Music video, shorts or a tour promo.</li>
+    </ol></section>
+    <button class="sheet-btn" type="button" data-sheet="one"><img src="/jon/img/multicam-reggae-onesheet.jpg" alt="" loading="lazy"><span><b>Fan one sheet</b>Thousands of fans filming, your show from every angle.</span></button>
+    <div class="pad"><a class="btn" href="/multicam/">Explore Elettro MultiCam</a></div>
+  </section>
+
+  <section class="screen" id="s-ar" aria-labelledby="ar-h" hidden>
+    <a class="back" href="#/show">At the show</a>
+    <header class="top big"><h1 id="ar-h">Point your phone at it</h1><p>Aim at an image, a poster or a screen and the content comes alive. You need this phone and a computer.</p></header>
+    <ol class="steps">
+      <li><b>On your computer,</b> open elettro.com/ar. <button class="mini" type="button" data-send="https://elettro.com/ar/" data-t="Elettro AR triggers">Send me the link</button></li>
+      <li><b>On this phone,</b> open the AR camera with the button below.</li>
+      <li><b>Point at every trigger</b> on the computer screen.</li>
+      <li><b>Think bigger.</b> Picture this managed across all of your bands and their posters, tickets and merch.</li>
+    </ol>
+    <div class="pad"><a class="btn gold" href="https://ar.elettro.com" target="_blank" rel="noopener">Open the AR camera</a></div>
+  </section>
+
+  <section class="screen" id="s-remote" aria-labelledby="rm-h" hidden>
+    <a class="back" href="#/show">At the show</a>
+    <header class="top big"><h1 id="rm-h">The control is in your hand</h1><p>Put the site, tour visuals and merch on a big screen, then scroll it from your phone.</p></header>
+    <div class="rig" aria-hidden="true"><div class="tv"><img src="img/banner.webp" alt=""></div><svg class="handset" viewBox="0 0 60 100"><rect x="3" y="3" width="54" height="94" rx="10"/><path d="M30 24v52M20 34l10-10 10 10M20 66l10 10 10-10"/></svg></div>
+    <ol class="steps">
+      <li><b>On a computer,</b> open elettro.com/jon. <button class="mini" type="button" data-send="https://elettro.com/jon/" data-t="Jon hub">Send me the link</button></li>
+      <li><b>Click Phone Remote</b> in the bottom corner. A QR code appears.</li>
+      <li><b>Scan it</b> with this phone's camera, then swipe to scroll the big screen.</li>
+    </ol>
+    <section class="block"><h2>Where it helps</h2><dl class="facts">
+      <div><dt>Promoter pitches</dt><dd>Move through tour dates, venue concepts and clips from anywhere in the room.</dd></div>
+      <div><dt>Merch and VIP previews</dt><dd>Keep the full-size artwork on screen while you walk partners through it.</dd></div>
+      <div><dt>Backstage and on tour</dt><dd>Run a tour briefing without touching the laptop.</dd></div>
+    </dl></section>
+  </section>
+  </main>
+
+  <nav class="tabs" aria-label="App">
+    <a href="#/home" data-t="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+    <a href="#/videos" data-t="videos"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM10.5 9l4 3-4 3z"/></svg>Videos</a>
+    <a href="#/artist" data-t="artist"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0a3 3 0 0 1 6 0M20 16a3 3 0 1 1-6 0a3 3 0 0 1 6 0"/></svg>Artists</a>
+    <a href="#/show" data-t="show"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>At the show</a>
+  </nav>
+
+  <dialog class="sheet" id="cap" aria-labelledby="cap-h">
+    <h2 id="cap-h">Caption</h2>
+    <p class="warn" id="cap-warn"></p>
+    <div class="seg" role="group" aria-label="Platform"><button type="button" data-c="ig" aria-pressed="true">Instagram / TikTok</button><button type="button" data-c="fb" aria-pressed="false">Facebook</button></div>
+    <pre id="cap-t" tabindex="0"></pre>
+    <button class="btn" id="cap-copy" type="button">Copy caption</button>
+    <button class="btn line" type="button" data-close>Close</button>
+  </dialog>
+
+  <dialog class="reader" id="reader" aria-labelledby="rd-h">
+    <header><h2 id="rd-h"></h2><button type="button" data-close>Close</button></header>
+    <div class="page" id="rd-page" tabindex="0"><button type="button" id="rd-zoom" aria-label="Zoom in"><img id="rd-img" alt=""></button></div>
+    <footer><p>Tap the page to zoom</p><a class="btn" id="rd-pdf" target="_blank" rel="noopener">Open the PDF</a></footer>
+  </dialog>
+  <p class="toast" id="toast" role="status"></p>
+</div>
+<noscript>This app needs JavaScript turned on.</noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
