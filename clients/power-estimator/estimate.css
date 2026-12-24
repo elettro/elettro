@@ -1,0 +1,219 @@
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format("woff2")}
+body{background:#07382a}
+.site-header{position:relative}
+.est{--lit:0;--day:1;--cloud:0;--storm:0;--light:calc(var(--day)*(1 - var(--cloud)*.3 - var(--storm)*.3));--shine:calc(var(--day)*(1 - var(--cloud)*.7 - var(--storm)*.3));--ground:#07382a;--glow:#ffd46b;--cream:#fff6dc;--soft:#b9d6c8;--edge:#2b6a54;
+  position:relative;overflow:hidden;background:var(--ground);color:var(--cream);font-family:Poppins,system-ui,sans-serif;font-weight:500;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.est button,.est input,.sheet button{font:inherit;color:inherit}
+.est :focus-visible,.sheet :focus-visible{outline:3px solid #aee56b;outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.est [hidden]{display:none!important}
+
+/* ---------- scene ---------- */
+.stage{position:relative;background:linear-gradient(#03201a 0%,#06382b 48%,#14694a 82%,#4d9a52 100%)}
+.sky{position:absolute;inset:0;width:100%;height:100%}
+/* shooting stars: each crosses in about a second, then waits out its cycle; .slow is the comet */
+.comets{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.comets i{position:absolute;top:5%;left:92%;width:96px;height:2px;border-radius:2px;background:linear-gradient(90deg,#f6ffe6,rgba(196,236,146,.45) 22%,transparent);opacity:0;animation:shoot 9s 2.2s linear infinite}
+.comets i:nth-child(2){top:20%;left:62%;width:70px;animation-duration:14s;animation-delay:6.5s}
+.comets i:nth-child(3){top:2%;left:48%;width:120px;animation-duration:19s;animation-delay:11s}
+.comets .slow{top:14%;left:104%;width:170px;height:3px;animation:comet 31s 4s linear infinite}
+.comets .slow:before{content:"";position:absolute;left:-3px;top:-2px;width:7px;height:7px;border-radius:50%;background:#f6ffe6;box-shadow:0 0 10px 3px rgba(196,236,146,.6)}
+@keyframes shoot{0%{opacity:0;transform:rotate(-26deg) translateX(0)}2%{opacity:.85}8%{opacity:.6}11%,100%{opacity:0;transform:rotate(-26deg) translateX(-380px)}}
+@keyframes comet{0%{opacity:0;transform:rotate(-9deg) translateX(0)}3%{opacity:.6}20%{opacity:.5}26%,100%{opacity:0;transform:rotate(-9deg) translateX(-1100px)}}
+/* --day runs slowly from 1 (midday) to 0 (night) and back, see estimate.js */
+.day-sky,.dusk,.heaven{position:absolute;inset:0}
+.day-sky{background:linear-gradient(#0e5c90 0%,#1a75ab 36%,#59b1d6 66%,#c9ebee 90%);opacity:var(--day);transition:opacity .6s linear}
+.overcast{position:absolute;inset:0;background:linear-gradient(#44596a 0%,#587080 36%,#90a5ad 70%,#c3cfcf 92%);opacity:calc(var(--day)*var(--cloud)*.92);transition:opacity .6s linear}
+/* storm days: --storm goes 0 to 1 along with the clouds */
+.gloom{position:absolute;inset:0;background:linear-gradient(#1d2b36 0%,#2c3f4b 40%,#52666e 74%,#7c8f92 94%);opacity:calc(var(--day)*var(--storm)*.9);transition:opacity .6s linear}
+.rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:calc((var(--storm) - .25)*1.2);transition:opacity .6s linear;-webkit-mask-image:linear-gradient(transparent 16%,#000 34%,#000 86%,transparent);mask-image:linear-gradient(transparent 16%,#000 34%,#000 86%,transparent)}
+.rain i{position:absolute;inset:-180px -60px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='180'%3E%3Cg stroke='%23dcecf2' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M20 12l-4 22M74 40l-4 22M104 96l-4 22M44 104l-4 22M12 140l-3 18M86 148l-3 18'/%3E%3C/g%3E%3C/svg%3E");opacity:.75;animation:rain .62s linear infinite}
+.rain i+i{background-size:84px 126px;opacity:.4;animation:rain2 .7s linear infinite}
+@keyframes rain{to{transform:translate(-33px,180px)}}
+@keyframes rain2{to{transform:translate(-23px,126px)}}
+/* two soft flickers every 12 seconds, well under the three-flashes-a-second safety limit */
+.lightning{position:absolute;inset:0;pointer-events:none;opacity:calc((var(--storm) - .5)*2)}
+.lightning i{position:absolute;inset:0;background:linear-gradient(#cfe0f5,rgba(207,224,245,.35) 70%,transparent);opacity:0;animation:flash 12s 3s linear infinite}
+.lightning svg{position:absolute;left:9%;top:34%;width:19%;max-width:104px;opacity:0;animation:bolt 12s 3s linear infinite}
+.lightning path{fill:#fff7c9}
+@keyframes flash{0%,100%{opacity:0}1%{opacity:.5}3%{opacity:.08}6%{opacity:.1}7%{opacity:.34}12%{opacity:0}}
+@keyframes bolt{0%{opacity:0}1%,3%{opacity:1}6%{opacity:.35}7%{opacity:.8}11%,100%{opacity:0}}
+/* --at is the cloudiness at which this cloud starts to show, so half-cloudy days get fewer clouds */
+.clouds{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.clouds svg{position:absolute;left:0;top:var(--y);width:var(--w);height:auto;opacity:calc((var(--cloud) - var(--at))*3.5);transition:opacity .6s linear;animation:drift var(--t) var(--d) linear infinite}
+.clouds path{fill:color-mix(in oklab,color-mix(in oklab,#5b6c75 calc(var(--storm)*100%),#eef4f5) calc(var(--day)*100%),#1c3d3a);transition:fill .6s linear}
+.clouds path+path{fill:color-mix(in oklab,color-mix(in oklab,#42525b calc(var(--storm)*100%),#c3d0d6) calc(var(--day)*100%),#163330)}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 60px))}}
+.dusk{background:linear-gradient(transparent 34%,rgba(240,138,75,.6) 66%,#ffc56e 88%);opacity:calc(var(--day)*(1 - var(--day))*3.4*(1 - var(--cloud)*.7));transition:opacity .6s linear}
+.sky,.comets{opacity:calc((1 - var(--day)*1.7)*(1 - var(--cloud)*.6));transition:opacity .6s linear}
+.land-day{opacity:var(--light);transition:opacity .6s linear}
+/* keeps the low sun's glow off the controls below */
+.heaven{clip-path:inset(0 -600px)}
+.heaven b{opacity:calc(1 - var(--cloud)*.8);transition:opacity .6s linear;position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff3b8;box-shadow:0 0 0 9px rgba(255,236,150,.28),0 0 0 22px rgba(255,236,150,.14),0 0 70px 26px rgba(255,226,120,.5);will-change:transform}
+.land{position:absolute;left:0;bottom:-1px;width:100%;height:104px}
+.stage-in{position:relative;padding-top:22px}
+.intro{padding:0 20px;text-align:center}
+.intro h1{margin:0 auto;max-width:13em;font-size:clamp(27px,7.6vw,34px);font-weight:700;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.intro p{text-shadow:0 1px 8px rgba(3,32,26,.5);margin:8px 0 0;color:#e9f5ea;font-size:15px}
+.scene{position:relative;width:min(100%,430px);margin:0 auto}
+.scene>svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* the German town sign is the postcode field */
+.sign{isolation:isolate;position:absolute;left:2%;top:55%;width:31%;min-width:112px;padding:7px 6px 8px;border-radius:8px;background:#ffd21f;color:#17140a;text-align:center;box-shadow:inset 0 0 0 2px #ffd21f,inset 0 0 0 4px #17140a}
+.sign:before,.sign:after{content:"";position:absolute;top:100%;width:5px;height:46px;background:#93a39b;z-index:-1}
+.sign:before{left:18%}.sign:after{right:18%}
+.sign label{display:block;font-size:11px;line-height:1.5}
+.sign input{display:block;width:calc(100% - 12px);height:36px;margin:1px auto 3px;padding:0;border:0;border-radius:5px;background:#fff3b0;text-align:center;font-size:21px;font-weight:700;letter-spacing:.04em}
+.sign input::placeholder{color:#8a7a35;opacity:1;font-weight:500}
+.sign output{display:block;min-height:17px;font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+.sign.ok output{font-weight:700;font-size:13px}
+.sign.bad{animation:shake .4s}
+.sign.wait{animation:beckon 2.6s 2.4s ease-in-out 3}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@keyframes beckon{50%{transform:rotate(-3deg) scale(1.05)}}
+
+/* house drawing: surfaces warm up as --lit goes from 0 to 1 */
+#house *{transition:fill .5s,opacity .4s}
+.wall{fill:color-mix(in oklab,#fff0c9 max(var(--lit)*62% + 20%,var(--light)*90%),#0f4c3a)}
+.wall2{fill:color-mix(in oklab,#ffe2a8 max(var(--lit)*62% + 11%,var(--light)*86%),#0c4131)}
+.roof{fill:color-mix(in oklab,#c65f3c max(var(--lit)*50% + 38%,var(--light)*96%),#0a2c26)}
+.roofline{fill:none;stroke:#062119;stroke-opacity:.28;stroke-width:1.5}
+.trim{fill:color-mix(in oklab,#fff max(var(--lit)*60% + 25%,var(--light)*96%),#12513f)}
+.wall3{fill:color-mix(in oklab,#d9d3b4 calc(var(--day)*78%),#1b5442)}
+.glass{fill:color-mix(in oklab,#5d94a8 calc(var(--day)*70%),#0a2f28)}.win.on .glass{fill:var(--glow)}
+.halo{opacity:0}.win.on .halo{opacity:calc(.75 - var(--light)*.55)}
+.person{transform:translateY(40px);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .2s!important}
+.win.on .person{transform:none;opacity:1}
+.win.on .glass{animation:flick .45s}
+@keyframes flick{0%,30%{fill:#0a2f28}15%,45%{fill:#e9b84d}}
+.hit{fill:transparent;cursor:pointer}
+.ghost{opacity:0}.next .ghost,.thing:not(.on) .ghost{opacity:1}
+.ghost .dash{fill:none;stroke:#cfe9b0;stroke-width:1.6;stroke-dasharray:4 4;opacity:.75}
+.plus{fill:#91cf31}.plusline{stroke:#053c2b;stroke-width:2.4;stroke-linecap:round}
+.real{opacity:0;transform:translateY(8px) scale(.94);transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .2s!important}
+.thing.on .real{opacity:1;transform:none}
+.for-flat,[data-home=flat] .for-house{display:none}
+[data-home=flat] .for-flat{display:inline}
+/* the balcony panel only works while the sun is up */
+.cell{fill:color-mix(in oklab,#2f86dc calc(var(--shine)*80%),#123a6b)}
+.power{opacity:calc((var(--shine) - .12)*1.3);pointer-events:none}
+.power path{fill:none;stroke:#ff9d0a;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 60;stroke-dashoffset:10}
+.power .aura{transform-box:fill-box;transform-origin:center}
+.thing.on .power path{animation:radiate 2.6s linear infinite}
+.thing.on .power path:nth-of-type(even){animation-delay:-1.3s}
+.thing.on .power .aura{animation:aura 2.6s ease-in-out infinite}
+@keyframes radiate{0%{stroke-dashoffset:10;stroke-opacity:0}25%,60%{stroke-opacity:1}100%{stroke-dashoffset:-32;stroke-opacity:0}}
+@keyframes aura{0%,100%{transform:scale(.86);opacity:.7}50%{transform:scale(1.1);opacity:1}}
+.cable{fill:none;stroke-linecap:round}
+.pulse{stroke-dasharray:10 34;animation:flow var(--flow,1.6s) linear infinite}
+@keyframes flow{to{stroke-dashoffset:-88}}
+.fan{transform-box:fill-box;transform-origin:center;animation:spin 1.4s linear infinite;animation-play-state:paused}
+.thing.on .fan{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* cool air: dashes run down each stream while the flap swings */
+.air{pointer-events:none;fill:none;stroke:#a9e8fb;stroke-width:2.6;stroke-linecap:round}
+.air path{opacity:0;stroke-dasharray:11 13}
+.thing.on .air path{animation:blow 1.1s linear infinite,gust 3.3s ease-in-out infinite}
+.air path:nth-child(2){animation-delay:-.7s,-.8s!important}.air path:nth-child(3){animation-delay:-.3s,-1.7s!important}.air path:nth-child(4){animation-delay:-.9s,-2.5s!important}
+@keyframes blow{to{stroke-dashoffset:-24}}
+@keyframes gust{0%,100%{opacity:.45;transform:translateX(-3px)}50%{opacity:1;transform:translateX(3px)}}
+.flap{transform-box:fill-box;transform-origin:50% 50%}
+.thing.on .flap{animation:flap 3.3s ease-in-out infinite}
+@keyframes flap{50%{transform:translateY(2px) scaleX(.9)}}
+.steam circle{opacity:0}
+.thing.on .steam circle{animation:steam 2.7s infinite ease-out}
+.steam circle:nth-child(2){animation-delay:.9s!important}.steam circle:nth-child(3){animation-delay:1.8s!important}
+@keyframes steam{0%{opacity:0;transform:none}20%{opacity:.7}100%{opacity:0;transform:translate(9px,-36px)}}
+
+/* ---------- controls ---------- */
+.panel{position:relative;width:min(100%,520px);margin:auto;padding:14px 16px 26px}
+.meter{display:grid;justify-items:center;gap:2px}
+.meter-read{display:flex;align-items:center;gap:10px;min-height:50px}
+.drums{display:flex;gap:3px;padding:4px;border-radius:9px;background:#021611}
+.drum{width:29px;height:42px;overflow:hidden;border-radius:5px;background:linear-gradient(#0b2720,#24463c 50%,#0b2720)}
+.drum i{display:block;height:420px;transition:transform .7s cubic-bezier(.3,1.15,.5,1)}
+.drum i,.drum b{font-style:normal}
+.drum b{display:block;height:42px;line-height:43px;text-align:center;font-size:27px;font-weight:700}
+.drum.lead b{opacity:.32}
+.unit{color:var(--soft);font-size:15px}
+.link{min-height:44px;padding:0 12px;border:0;background:none;color:#c4ec92!important;font-size:14px!important;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.own{display:flex;gap:6px}
+.own input{width:112px;height:50px;border:2px solid #91cf31;border-radius:9px;background:#021611;text-align:center;font-size:23px;font-weight:700}
+.own input::placeholder{color:#7fa393;opacity:1}
+.own button{height:50px;padding:0 16px;border:0;border-radius:9px;background:var(--cream);color:#053c2b!important;font-weight:700;cursor:pointer}
+.own-msg{margin:0 0 6px;font-size:13px;color:var(--soft);text-align:center}.own-msg:empty{display:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.seg{min-width:0;margin:0;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr}
+.seg legend,.people>span{display:block;padding:0;margin-bottom:6px;font-size:14px;color:var(--soft)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;height:50px;border:1.5px solid var(--edge);font-size:16px}
+.seg label:first-of-type span{border-radius:12px 0 0 12px;border-right:0}.seg label:last-of-type span{border-radius:0 12px 12px 0}
+.seg input:checked+span{background:var(--cream);border-color:var(--cream);color:#053c2b;font-weight:700}
+.seg input:focus-visible+span{outline:3px solid #aee56b;outline-offset:3px}
+.stepper{display:grid;grid-template-columns:50px 1fr 50px;align-items:center;height:50px;border:1.5px solid var(--edge);border-radius:12px;overflow:hidden}
+.stepper button{height:100%;border:0;background:#0f4b39;font-size:25px;line-height:1;cursor:pointer}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper output{text-align:center;font-size:21px;font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.tile{display:flex;align-items:center;gap:10px;min-height:62px;padding:8px 11px;border:1.5px solid var(--edge);border-radius:12px;background:none;text-align:left;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tile svg{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-size:14px;font-weight:700;line-height:1.2}
+.tile small{display:block;margin-top:2px;font-size:12.5px;color:var(--soft);transition:color .25s}
+.tile[aria-pressed=true]{background:var(--glow);border-color:var(--glow);color:#0c2f24}
+.tile[aria-pressed=true] small{color:#4d4214}
+.tile:disabled{opacity:.6;cursor:default}
+.tile:last-child:nth-child(odd){grid-column:1/-1}
+.bill{margin-top:16px;border-top:1.5px solid var(--edge)}
+.bill summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;font-size:15px;cursor:pointer;list-style:none}
+.bill summary::-webkit-details-marker{display:none}
+.bill summary:after{content:"+";font-size:23px}.bill[open] summary:after{content:"−"}
+.bill table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.bill td{padding:6px 0}.bill td+td{text-align:right;white-space:nowrap}
+.bill tr.sum td{border-top:1.5px solid var(--edge);font-weight:700}
+.bill p{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:var(--soft)}.bill .src{font-size:12.5px}
+
+.bar{position:fixed;z-index:15;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--cream);color:#0c2f24}
+.price strong{display:block;font-size:31px;font-weight:700;line-height:1.05;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price small{font-size:14px;font-weight:500;letter-spacing:0}
+.tag{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:5px;background:#ffd21f;color:#17140a;font-size:12px;font-weight:700}
+.cta{display:grid;place-items:center;min-height:54px;padding:0 18px;border:0;border-radius:14px;background:#91cf31;color:#053c2b!important;font-family:Poppins,system-ui,sans-serif!important;font-size:16px!important;font-weight:700!important;text-decoration:none;cursor:pointer}
+.cta:hover{background:#a3dd46}.cta:active{transform:translateY(1px)}
+
+/* ---------- quote sheet ---------- */
+.sheet{width:min(100%,520px);max-width:none;margin:auto auto 0;padding:26px 20px calc(24px + env(safe-area-inset-bottom));border:0;border-radius:22px 22px 0 0;background:var(--cream,#fff6dc);color:#0c2f24;font-family:Poppins,system-ui,sans-serif;font-weight:500}
+.sheet[open]{animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.sheet::backdrop{background:rgba(2,22,17,.72)}
+.sheet h2{margin:0 44px 8px 0;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.sheet p{margin:0;font-size:15px;line-height:1.5}
+.sheet .x{position:absolute;top:14px;right:12px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer}
+.sheet dl{margin:16px 0}
+.sheet dl div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1.5px solid #dccf9f}
+.sheet dt{font-size:14px}.sheet dt i{display:block;font-style:normal;font-size:12.5px;color:#54695f}
+.sheet dd{margin:0;text-align:right;font-size:20px;font-weight:700}
+.sheet dd small{display:block;font-size:13px;font-weight:500}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.alt a{display:grid;place-items:center;min-height:50px;border:1.5px solid #0c2f24;border-radius:14px;font-size:14px;text-decoration:none}
+.sheet .fine{font-size:13px;color:#54695f}
+
+/* ---------- desktop ---------- */
+@media(min-width:900px){
+  .est{display:grid;grid-template-columns:minmax(0,1fr) 440px;padding:0}
+  .stage{grid-area:1/1/2/3;min-height:max(720px,calc(100svh - 80px));display:flex}
+  .stage-in{display:flex;flex-direction:column;justify-content:space-between;width:calc(100% - 470px);padding:44px 0 26px}
+  .intro h1{font-size:clamp(38px,4vw,58px)}.intro p{font-size:18px;margin-top:12px}
+  .land{height:190px}
+  .clouds svg{width:calc(var(--w)*1.7)}
+  .heaven{right:470px}
+  .heaven b{width:76px;height:76px;margin:-38px}
+  .scene{width:min(94%,calc((100svh - 340px)*1.147),720px);min-width:430px}
+  .sign{width:29%}
+  .sign input{height:44px;font-size:27px}.sign label,.sign output{font-size:13px}.sign.ok output{font-size:16px}.sign:before,.sign:after{height:70px}
+  .panel{grid-area:1/2;align-self:center;margin:28px 32px 28px 0;width:auto;padding:22px;border-radius:24px;background:#052c22}
+  .bar{position:static;margin:18px -22px -22px;padding:18px 22px;border-radius:0 0 24px 24px}
+  .sheet{margin:auto;border-radius:22px}
+}
+@media(max-width:350px){.cta{padding:0 12px;font-size:14px!important}.price strong{font-size:26px}.tile{padding:8px}.stepper{grid-template-columns:44px 1fr 44px}}
+@media(prefers-reduced-motion:reduce){.est *,.sheet{animation:none!important;transition:none!important}.air path{opacity:.8}.rain,.lightning{display:none}.power path{stroke-dashoffset:-8}.clouds svg{transform:translateX(var(--x))}}
