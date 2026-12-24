@@ -1,10 +1,16 @@
 (function () {
   var L = window.ELETTRO_LIBRARY;
-  var cols = L.COLLECTIONS, sheets = L.SHEETS.slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+  var cols = L.COLLECTIONS, sheets = L.SHEETS.slice().sort(function (a, b) { return (b.added || b.date || "").localeCompare(a.added || a.date || "") || (b.date || "").localeCompare(a.date || ""); });
   var byId = {}; cols.forEach(function (c) { byId[c.id] = c; });
   var current = document.body.getAttribute("data-collection") || "";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]; }); }
+  function sheetDate(s) {
+    var date = s.added || s.date;
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return "";
+    var label = new Date(date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    return '<time class="sheet-date" datetime="' + esc(date) + '"' + (s.added && s.date && s.date !== date ? ' title="Original sheet date: ' + esc(s.date) + '"' : '') + '>' + (s.added ? "Added " : "Sheet date: ") + esc(label) + '</time>';
+  }
   function inCol(s, id) { return [].concat(s.collection).indexOf(id) > -1; }
   function countFor(id) { return sheets.filter(function (s) { return inCol(s, id); }).length; }
 
@@ -46,7 +52,7 @@
     return '<article class="sheet" style="--c:' + (first.color || "") + '" id="' + (isLatest ? "latest-" : "") + esc(s.id) + '">' +
       '<button class="thumb" ' + openAttr + '="' + i + '" aria-label="View ' + esc(s.title) + '"><img loading="lazy" src="' + esc(s.image) + '" alt="' + esc(s.title) + '"></button>' +
       '<div class="body">' + (current ? "" : '<a class="tag" href="/blog/' + first.id + '/">' + esc(first.name) + "</a>") +
-      "<h3>" + esc(s.title) + "</h3><p>" + esc(s.summary) + '</p><div class="actions">' + acts + "</div></div></article>";
+      "<h3>" + esc(s.title) + "</h3>" + sheetDate(s) + "<p>" + esc(s.summary) + '</p><div class="actions">' + acts + "</div></div></article>";
   }
   function render(filter) {
     visible = sheets.filter(function (s) { return (!current || inCol(s, current)) && (!filter || inCol(s, filter)); });

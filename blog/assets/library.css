@@ -93,3 +93,5 @@ section{padding:26px 0}
 @media(max-width:640px){.hub-hero{padding-top:26px}.hub-hero h1{font-size:clamp(38px,8vw,52px)}.latest-track{grid-auto-columns:71%;gap:12px}.latest-track .sheet h3{font-size:21px}.latest-track .sheet p{display:block}.latest-section .sec-head{flex-wrap:nowrap}}
 @media(prefers-reduced-motion:reduce){.col-card,.sheet .thumb img,.carousel-arrow{transition:none}}
 @media print{.latest-section{display:none}}
+
+.sheet .sheet-date{color:var(--dim);font-size:12px;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}

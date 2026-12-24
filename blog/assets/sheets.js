@@ -8,7 +8,8 @@
     image       preview image (JPG or PNG), path from the site root
     pdf         optional, downloadable PDF
     page        optional, a web page for the sheet (for example one built from /blog/template/)
-    date        YYYY-MM-DD, newest sheets show first
+    date        YYYY-MM-DD, original sheet date
+    added       YYYY-MM-DD, date added to this library; newest additions show first
     summary     one sentence for the card
 
   To add a whole new collection, add it to COLLECTIONS and copy any
@@ -44,62 +45,62 @@ window.ELETTRO_LIBRARY = {
 
   SHEETS: [
     // Stashbox Radio - existing published one-sheets from stashbox.com/radio/blog/.
-    {"id":"stashbox-radio-1","title":"Social Factory YouTube","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Social%20Factory%20YouTube.png","date":"2026-08-09","summary":"A Stashbox Radio one-sheet focused on the Social Factory workflow for YouTube content creation and publishing."},
-    {"id":"stashbox-radio-2","title":"Social Factory Process","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Social%20Factory-process.png","date":"2026-08-09","summary":"A visual one-sheet explaining the Stashbox Radio Social Factory process from content selection through finished social output."},
-    {"id":"stashbox-radio-3","title":"Stashbox Radio One-Sheet · July 2026 · 1","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox%20Radio%20-%20OneSheet-July2026%20%281%29.png","date":"2026-08-09","summary":"A July 2026 Stashbox Radio platform one-sheet covering the ecosystem, capabilities and current product direction."},
-    {"id":"stashbox-radio-4","title":"Stashbox Radio One-Sheet · July 2026 · 3","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox%20Radio%20-%20OneSheet-July2026%20%283%29.png","date":"2026-08-09","summary":"A July 2026 Stashbox Radio one-sheet documenting the growing radio, visual, audience and commerce platform."},
-    {"id":"stashbox-radio-5","title":"Stashbox Radio One-Sheet · July 2026 · 4","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox%20Radio%20-%20OneSheet-July2026%20%284%29.png","date":"2026-08-09","summary":"A July 2026 platform explainer highlighting Stashbox Radio features, workflows and ecosystem value."},
-    {"id":"stashbox-radio-6","title":"Stashbox Radio One-Sheet · July 2026 · 5","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox%20Radio%20-%20OneSheet-July2026%20%285%29.png","date":"2026-08-09","summary":"A July 2026 Stashbox Radio visual summary of platform capabilities and connected content operations."},
-    {"id":"stashbox-radio-7","title":"Stashbox Radio One-Sheet · July 2026 · 6","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox%20Radio%20-%20OneSheet-July2026%20%286%29.png","date":"2026-08-09","summary":"A July 2026 Stashbox Radio one-sheet presenting the platform ecosystem and its connected media capabilities."},
-    {"id":"stashbox-radio-8","title":"Stashbox Radio One-Sheet · July 2026 · Addendum","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox%20Radio%20-%20OneSheet-July2026%20--%20add%20.png","date":"2026-08-09","summary":"An additional July 2026 Stashbox Radio one-sheet expanding the platform story and feature set."},
-    {"id":"stashbox-radio-9","title":"How to Use the Stashbox Custom GPT","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox_Custom_GPT_How_To_Use_One_Sheet.png","date":"2026-08-09","summary":"A practical one-sheet explaining how to use the Stashbox Custom GPT as an interface to the Stashbox Radio ecosystem."},
-    {"id":"stashbox-radio-10","title":"One Song. Six Professional Profile Image Styles","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/STASHBOX_Six_Profile_Image_Styles_Client_Explainer_page_1.jpg","date":"2026-08-09","summary":"A client value explainer showing how one song graphic becomes six purpose-built profile image formats for major screens, feeds, players and campaigns."},
-    {"id":"stashbox-radio-11","title":"Stashbox Social Factory: Build & Launch a Campaign","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox_Social_Factory_Campaign_Instructions_One_Sheet_page_1.jpg","date":"2026-08-09","summary":"A six-step Social Factory guide from building a campaign and creating draft jobs through rendering, review, approval and YouTube publishing or scheduling."},
+    {"id":"stashbox-radio-1","title":"Social Factory YouTube","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Social%20Factory%20YouTube.png","date":"2026-08-09","added":"2026-12-22","summary":"A Stashbox Radio one-sheet focused on the Social Factory workflow for YouTube content creation and publishing."},
+    {"id":"stashbox-radio-2","title":"Social Factory Process","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Social%20Factory-process.png","date":"2026-08-09","added":"2026-12-22","summary":"A visual one-sheet explaining the Stashbox Radio Social Factory process from content selection through finished social output."},
+    {"id":"stashbox-radio-3","title":"Stashbox Radio One-Sheet · July 2026 · 1","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox%20Radio%20-%20OneSheet-July2026%20%281%29.png","date":"2026-08-09","added":"2026-12-22","summary":"A July 2026 Stashbox Radio platform one-sheet covering the ecosystem, capabilities and current product direction."},
+    {"id":"stashbox-radio-4","title":"Stashbox Radio One-Sheet · July 2026 · 3","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox%20Radio%20-%20OneSheet-July2026%20%283%29.png","date":"2026-08-09","added":"2026-12-22","summary":"A July 2026 Stashbox Radio one-sheet documenting the growing radio, visual, audience and commerce platform."},
+    {"id":"stashbox-radio-5","title":"Stashbox Radio One-Sheet · July 2026 · 4","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox%20Radio%20-%20OneSheet-July2026%20%284%29.png","date":"2026-08-09","added":"2026-12-22","summary":"A July 2026 platform explainer highlighting Stashbox Radio features, workflows and ecosystem value."},
+    {"id":"stashbox-radio-6","title":"Stashbox Radio One-Sheet · July 2026 · 5","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox%20Radio%20-%20OneSheet-July2026%20%285%29.png","date":"2026-08-09","added":"2026-12-22","summary":"A July 2026 Stashbox Radio visual summary of platform capabilities and connected content operations."},
+    {"id":"stashbox-radio-7","title":"Stashbox Radio One-Sheet · July 2026 · 6","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox%20Radio%20-%20OneSheet-July2026%20%286%29.png","date":"2026-08-09","added":"2026-12-22","summary":"A July 2026 Stashbox Radio one-sheet presenting the platform ecosystem and its connected media capabilities."},
+    {"id":"stashbox-radio-8","title":"Stashbox Radio One-Sheet · July 2026 · Addendum","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox%20Radio%20-%20OneSheet-July2026%20--%20add%20.png","date":"2026-08-09","added":"2026-12-22","summary":"An additional July 2026 Stashbox Radio one-sheet expanding the platform story and feature set."},
+    {"id":"stashbox-radio-9","title":"How to Use the Stashbox Custom GPT","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox_Custom_GPT_How_To_Use_One_Sheet.png","date":"2026-08-09","added":"2026-12-22","summary":"A practical one-sheet explaining how to use the Stashbox Custom GPT as an interface to the Stashbox Radio ecosystem."},
+    {"id":"stashbox-radio-10","title":"One Song. Six Professional Profile Image Styles","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/STASHBOX_Six_Profile_Image_Styles_Client_Explainer_page_1.jpg","date":"2026-08-09","added":"2026-12-22","summary":"A client value explainer showing how one song graphic becomes six purpose-built profile image formats for major screens, feeds, players and campaigns."},
+    {"id":"stashbox-radio-11","title":"Stashbox Social Factory: Build & Launch a Campaign","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox_Social_Factory_Campaign_Instructions_One_Sheet_page_1.jpg","date":"2026-08-09","added":"2026-12-22","summary":"A six-step Social Factory guide from building a campaign and creating draft jobs through rendering, review, approval and YouTube publishing or scheduling."},
 
     // Elettro MultiCam
     { id: "multicam-overview", title: "MultiCam Overview", collection: ["multicam"],
       image: "/multicam/sheets/multicam-overview.jpg", pdf: "/multicam/sheets/elettro-multicam-multicam-overview.pdf",
-      date: "2026-11-02", summary: "What Elettro MultiCam is and why every phone in the room becomes a camera." },
+      date: "2026-11-02", added: "2026-12-20", summary: "What Elettro MultiCam is and why every phone in the room becomes a camera." },
     { id: "multicam-how-it-works", title: "How MultiCam Works", collection: ["multicam"],
       image: "/multicam/sheets/how-it-works.jpg", pdf: "/multicam/sheets/elettro-multicam-how-it-works.pdf",
-      date: "2026-11-02", summary: "The capture, sync and edit flow, step by step." },
+      date: "2026-11-02", added: "2026-12-20", summary: "The capture, sync and edit flow, step by step." },
     { id: "multicam-live-shows", title: "MultiCam for Live Shows", collection: ["multicam"],
       image: "/multicam/sheets/live-shows.jpg", pdf: "/multicam/sheets/elettro-multicam-live-shows.pdf",
-      date: "2026-11-02", summary: "Concerts and events filmed from the crowd's own phones." },
+      date: "2026-11-02", added: "2026-12-20", summary: "Concerts and events filmed from the crowd's own phones." },
     { id: "multicam-race-teams", title: "MultiCam for Race Teams and Charity Runs", collection: ["multicam", "niches"],
       image: "/multicam/sheets/race-teams.jpg", pdf: "/multicam/sheets/elettro-multicam-race-teams.pdf",
-      date: "2026-11-02", summary: "100 phones on the course, one team story for marathons and charity runs." },
+      date: "2026-11-02", added: "2026-12-20", summary: "100 phones on the course, one team story for marathons and charity runs." },
     { id: "multicam-live-build", title: "MultiCam Live Build", collection: ["multicam"],
       image: "/multicam/sheets/live-build.jpg", pdf: "/multicam/sheets/elettro-multicam-live-build.pdf",
-      date: "2026-11-02", summary: "What a live MultiCam build looks like on the day." },
+      date: "2026-11-02", added: "2026-12-20", summary: "What a live MultiCam build looks like on the day." },
 
     // Elettro AR
     { id: "ar-competitive-landscape", title: "AR Competitive Landscape", collection: ["ar"],
-      image: "/mall/ar/room/img/ar-01.jpg", date: "2026-10-15",
+      image: "/mall/ar/room/img/ar-01.jpg", date: "2026-10-15", added: "2026-12-20",
       summary: "Where Elettro AR sits against other augmented reality options." },
     { id: "ar-premium-visual-standard", title: "Premium Visual Standard System", collection: ["ar"],
-      image: "/mall/ar/room/img/ar-02.jpg", date: "2026-10-15",
+      image: "/mall/ar/room/img/ar-02.jpg", date: "2026-10-15", added: "2026-12-20",
       summary: "The visual quality bar for every Elettro AR experience." },
 
     // Elettro OS
-    { id: "os-social-publishing-system", title: "Social Publishing System", collection: ["os"], image: "/mall/social/room/img/os-01.jpg", date: "2026-10-01", summary: "The Elettro OS social publishing system at a glance." },
-    { id: "os-2000-post-race", title: "The 2,000 Post Race", collection: ["os"], image: "/mall/social/room/img/os-02.jpg", date: "2026-10-01", summary: "Why publishing volume wins, and how Elettro OS gets there." },
-    { id: "os-social-momentum", title: "Social Media Momentum", collection: ["os"], image: "/mall/social/room/img/os-04.jpg", date: "2026-10-01", summary: "Building momentum with consistent automated posting." },
-    { id: "os-brand-everywhere", title: "Your Brand Everywhere", collection: ["os"], image: "/mall/social/room/img/os-05.jpg", date: "2026-10-01", summary: "One brand, published across every channel." },
-    { id: "os-automated-content", title: "Automated Social Content", collection: ["os"], image: "/mall/social/room/img/os-06.jpg", date: "2026-10-01", summary: "Content produced and scheduled without the busywork." },
-    { id: "os-always-on-growth", title: "Always On Brand Growth", collection: ["os"], image: "/mall/social/room/img/os-07.jpg", date: "2026-10-01", summary: "Growth that keeps running while you run the business." },
-    { id: "os-content-consistency", title: "Content Into Consistency", collection: ["os"], image: "/mall/social/room/img/os-08.jpg", date: "2026-10-01", summary: "Turning raw content into a steady publishing rhythm." },
-    { id: "os-growth-autopilot", title: "Social Media Growth on Autopilot", collection: ["os"], image: "/mall/social/room/img/os-09.jpg", date: "2026-10-01", summary: "Hands-off social growth with Elettro OS." },
-    { id: "os-stashbox-live", title: "Social Publishing: Stashbox Live", collection: ["os"], image: "/mall/social/room/img/os-10.jpg", date: "2026-10-01", summary: "Elettro OS publishing in action for Stashbox Live." },
-    { id: "os-luxury-automation", title: "Luxury Social Media Automation", collection: ["os"], image: "/mall/social/room/img/os-11.jpg", date: "2026-10-01", summary: "Automation tuned for premium and luxury brands." },
-    { id: "os-publishing-recipe", title: "Autonomous Publishing Recipe", collection: ["os"], image: "/mall/social/room/img/os-12.jpg", date: "2026-10-01", summary: "The ingredients of autonomous publishing." },
-    { id: "os-marketing-intelligence", title: "Marketing Intelligence Poster", collection: ["os"], image: "/mall/social/room/img/os-13.jpg", date: "2026-10-01", summary: "The data and intelligence layer behind Elettro OS." },
-    { id: "os-content-system", title: "Content System Infographic", collection: ["os"], image: "/mall/social/room/img/os-14.jpg", date: "2026-10-01", summary: "How the Elettro content system fits together." },
-    { id: "os-smarter-onesheet", title: "Elettro Smarter One-Sheet", collection: ["os"], image: "/mall/social/room/img/os-15.jpg", date: "2026-10-01", summary: "Working smarter with Elettro OS." },
-    { id: "os-hotels", title: "Elettro for Hotels", collection: ["os", "niches"], image: "/mall/social/room/img/os-16.jpg", date: "2026-10-01", summary: "Social publishing and guest marketing for hotels." },
-    { id: "os-restaurants", title: "Elettro for Restaurants", collection: ["os", "niches"], image: "/mall/social/room/img/os-17.jpg", date: "2026-10-01", summary: "Always-on social content for restaurants." },
-    { id: "os-social-engine", title: "Social Engine", collection: ["os"], image: "/mall/social/room/img/os-18.jpg", date: "2026-10-01", summary: "The Elettro OS social engine module." },
-    { id: "os-neon-dashboard", title: "Neon Tropical Social Dashboard", collection: ["os"], image: "/mall/social/room/img/os-19.jpg", date: "2026-10-01", summary: "The social dashboard, neon tropical edition." },
-    { id: "os-stashbox-dashboard", title: "Stashbox Tropical Social Dashboard", collection: ["os"], image: "/mall/social/room/img/os-20.jpg", date: "2026-10-01", summary: "The Stashbox social media dashboard." }
+    { id: "os-social-publishing-system", title: "Social Publishing System", collection: ["os"], image: "/mall/social/room/img/os-01.jpg", date: "2026-10-01", added: "2026-12-20", summary: "The Elettro OS social publishing system at a glance." },
+    { id: "os-2000-post-race", title: "The 2,000 Post Race", collection: ["os"], image: "/mall/social/room/img/os-02.jpg", date: "2026-10-01", added: "2026-12-20", summary: "Why publishing volume wins, and how Elettro OS gets there." },
+    { id: "os-social-momentum", title: "Social Media Momentum", collection: ["os"], image: "/mall/social/room/img/os-04.jpg", date: "2026-10-01", added: "2026-12-20", summary: "Building momentum with consistent automated posting." },
+    { id: "os-brand-everywhere", title: "Your Brand Everywhere", collection: ["os"], image: "/mall/social/room/img/os-05.jpg", date: "2026-10-01", added: "2026-12-20", summary: "One brand, published across every channel." },
+    { id: "os-automated-content", title: "Automated Social Content", collection: ["os"], image: "/mall/social/room/img/os-06.jpg", date: "2026-10-01", added: "2026-12-20", summary: "Content produced and scheduled without the busywork." },
+    { id: "os-always-on-growth", title: "Always On Brand Growth", collection: ["os"], image: "/mall/social/room/img/os-07.jpg", date: "2026-10-01", added: "2026-12-20", summary: "Growth that keeps running while you run the business." },
+    { id: "os-content-consistency", title: "Content Into Consistency", collection: ["os"], image: "/mall/social/room/img/os-08.jpg", date: "2026-10-01", added: "2026-12-20", summary: "Turning raw content into a steady publishing rhythm." },
+    { id: "os-growth-autopilot", title: "Social Media Growth on Autopilot", collection: ["os"], image: "/mall/social/room/img/os-09.jpg", date: "2026-10-01", added: "2026-12-20", summary: "Hands-off social growth with Elettro OS." },
+    { id: "os-stashbox-live", title: "Social Publishing: Stashbox Live", collection: ["os"], image: "/mall/social/room/img/os-10.jpg", date: "2026-10-01", added: "2026-12-20", summary: "Elettro OS publishing in action for Stashbox Live." },
+    { id: "os-luxury-automation", title: "Luxury Social Media Automation", collection: ["os"], image: "/mall/social/room/img/os-11.jpg", date: "2026-10-01", added: "2026-12-20", summary: "Automation tuned for premium and luxury brands." },
+    { id: "os-publishing-recipe", title: "Autonomous Publishing Recipe", collection: ["os"], image: "/mall/social/room/img/os-12.jpg", date: "2026-10-01", added: "2026-12-20", summary: "The ingredients of autonomous publishing." },
+    { id: "os-marketing-intelligence", title: "Marketing Intelligence Poster", collection: ["os"], image: "/mall/social/room/img/os-13.jpg", date: "2026-10-01", added: "2026-12-20", summary: "The data and intelligence layer behind Elettro OS." },
+    { id: "os-content-system", title: "Content System Infographic", collection: ["os"], image: "/mall/social/room/img/os-14.jpg", date: "2026-10-01", added: "2026-12-20", summary: "How the Elettro content system fits together." },
+    { id: "os-smarter-onesheet", title: "Elettro Smarter One-Sheet", collection: ["os"], image: "/mall/social/room/img/os-15.jpg", date: "2026-10-01", added: "2026-12-20", summary: "Working smarter with Elettro OS." },
+    { id: "os-hotels", title: "Elettro for Hotels", collection: ["os", "niches"], image: "/mall/social/room/img/os-16.jpg", date: "2026-10-01", added: "2026-12-20", summary: "Social publishing and guest marketing for hotels." },
+    { id: "os-restaurants", title: "Elettro for Restaurants", collection: ["os", "niches"], image: "/mall/social/room/img/os-17.jpg", date: "2026-10-01", added: "2026-12-20", summary: "Always-on social content for restaurants." },
+    { id: "os-social-engine", title: "Social Engine", collection: ["os"], image: "/mall/social/room/img/os-18.jpg", date: "2026-10-01", added: "2026-12-20", summary: "The Elettro OS social engine module." },
+    { id: "os-neon-dashboard", title: "Neon Tropical Social Dashboard", collection: ["os"], image: "/mall/social/room/img/os-19.jpg", date: "2026-10-01", added: "2026-12-20", summary: "The social dashboard, neon tropical edition." },
+    { id: "os-stashbox-dashboard", title: "Stashbox Tropical Social Dashboard", collection: ["os"], image: "/mall/social/room/img/os-20.jpg", date: "2026-10-01", added: "2026-12-20", summary: "The Stashbox social media dashboard." }
   ]
 };
