@@ -40,7 +40,9 @@
     var c = byId[current];
     document.documentElement.style.setProperty("--accent", c.color);
     var h = document.getElementById("col-link");
-    if (h && c.link) h.innerHTML = '<a class="btn" href="' + esc(c.link.href) + '">' + esc(c.link.label) + " &rarr;</a>";
+    if (h && c.link) h.innerHTML = '<a class="btn" href="' + esc(c.link.href) + '">' + esc(c.link.label) + " &rarr;</a>" + (c.sections || []).map(function (x) {
+      return '<a class="btn" href="#' + x.id + '">' + esc(x.name) + " &darr;</a>";
+    }).join("");
   }
 
   if (current === "qa" && qa) document.documentElement.style.setProperty("--accent", qa.color);
@@ -76,6 +78,19 @@
     });
   }
   render("");
+
+  // Sub-sections of a collection page (e.g. MultiCam > How-To), below its other sheets
+  var subs = (byId[current] || {}).sections || [];
+  if (grid && subs.length) {
+    var all = visible;
+    visible = all.filter(function (s) { return !s.section; });
+    grid.innerHTML = visible.map(function (s, i) { return card(s, i, false); }).join("");
+    grid.parentNode.insertAdjacentHTML("afterend", subs.map(function (x) {
+      return '<section class="sub" aria-labelledby="' + x.id + '"><div class="sec-head"><h2 id="' + x.id + '">' + esc(x.name) + '</h2></div><div class="grid">' +
+        all.filter(function (s) { return s.section === x.id; }).map(function (s) { visible.push(s); return card(s, visible.length - 1, false); }).join("") + "</div></section>";
+    }).join(""));
+    subs.forEach(function (x) { if (location.hash === "#" + x.id) document.getElementById(x.id).scrollIntoView(); });
+  }
 
   // QA page: one stack per project, newest sheet first
   var stacks = document.getElementById("qa-stacks");
@@ -123,7 +138,7 @@
     lb.querySelector("h3").textContent = s.title;
     var img = lb.querySelector("img"); img.src = s.image; img.alt = s.title;
     // Test sheets are very tall: show them at reading width and let the stage scroll.
-    var stage = lb.querySelector(".lb-stage"); lb.classList.toggle("tall", !!s.project); stage.scrollTop = 0;
+    var stage = lb.querySelector(".lb-stage"); lb.classList.toggle("tall", !!(s.project || s.tall)); stage.scrollTop = 0;
     lb.querySelector(".lb-acts").innerHTML = (s.pdf ? '<a class="btn primary" href="' + esc(s.pdf) + '" download>Download PDF</a> ' : "") +
       (s.page ? '<a class="btn" href="' + esc(s.page) + '">Open page</a> ' : "") + '<a class="btn" href="' + esc(s.image) + '" target="_blank" rel="noopener">Full size</a>';
     if (history.replaceState) history.replaceState(null, "", "#" + s.id);
