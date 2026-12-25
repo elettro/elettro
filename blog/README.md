@@ -17,4 +17,13 @@ Home base for every Elettro one-sheet, grouped into collections.
 Add it to `COLLECTIONS` in `assets/sheets.js`, copy any collection folder (e.g. `os/`) to the new id,
 and change the id, name and tagline in its `index.html`.
 
+## Add a QA test sheet
+`/blog/qa/` stacks test checklists by project. They stay out of "Latest" and "All one-sheets",
+and the page is noindex and left out of the sitemap.
+1. Put `name.jpg` (about 1500 px wide), `name-thumb.jpg` (560 x 700, the top of the sheet) and `name.pdf`
+   in `/blog/qa/sheets/<project>/`.
+2. Add an entry to `QA.SHEETS` in `assets/sheets.js`. For a new project, also add it to `QA.PROJECTS`.
+3. This site and repo are public. Skip any sheet that shows a password, a join code, a scannable
+   QR code or private information.
+
 `/blog/01/` is an older Stashbox post and is not part of the library.
