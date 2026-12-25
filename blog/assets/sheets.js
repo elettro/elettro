@@ -11,6 +11,9 @@
     date        YYYY-MM-DD, original sheet date
     added       YYYY-MM-DD, date added to this library; newest additions show first
     summary     one sentence for the card
+    section     optional, a sub-section of the collection page, e.g. "how-to" (listed in that collection's sections)
+    thumb       optional, card picture for a very tall sheet
+    tall        optional, true for a very tall sheet: it opens at reading width and scrolls
 
   QA sheets (test checklists) live in QA below, stacked by project, and only
   show on /blog/qa/ and the QA tile. This site is public: never add a sheet
@@ -26,6 +29,7 @@ window.ELETTRO_LIBRARY = {
       link: { href: "https://os.elettro.com/", label: "Explore Elettro OS" } },
     { id: "multicam", name: "Elettro MultiCam", color: "#81ecff",
       tagline: "Every phone in the room, cut into one multi-cam video.",
+      sections: [{ id: "how-to", name: "How-To" }],
       link: { href: "/multicam/", label: "Explore MultiCam" } },
     { id: "ar", name: "Elettro AR", color: "#a18eff",
       tagline: "Augmented reality that opens in the camera, no app to install.",
@@ -62,6 +66,9 @@ window.ELETTRO_LIBRARY = {
     {"id":"stashbox-radio-11","title":"Stashbox Social Factory: Build & Launch a Campaign","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Stashbox_Social_Factory_Campaign_Instructions_One_Sheet_page_1.jpg","date":"2026-08-09","added":"2026-12-22","summary":"A six-step Social Factory guide from building a campaign and creating draft jobs through rendering, review, approval and YouTube publishing or scheduling."},
 
     // Elettro MultiCam
+    { id: "multicam-connect-cameras", title: "Connect Phones and GoPro Cameras", collection: ["multicam"], section: "how-to", tall: true,
+      image: "/blog/multicam/sheets/connect-phones-and-gopros.jpg", thumb: "/blog/multicam/sheets/connect-phones-and-gopros-thumb.jpg", pdf: "/blog/multicam/sheets/connect-phones-and-gopros.pdf",
+      date: "2026-12-25", added: "2026-12-25", summary: "Connect phones and GoPros, turn them all on and off from one screen, and let the phones upload their clips by themselves." },
     { id: "multicam-overview", title: "MultiCam Overview", collection: ["multicam"],
       image: "/multicam/sheets/multicam-overview.jpg", pdf: "/multicam/sheets/elettro-multicam-multicam-overview.pdf",
       date: "2026-11-02", added: "2026-12-20", summary: "What Elettro MultiCam is and why every phone in the room becomes a camera." },
