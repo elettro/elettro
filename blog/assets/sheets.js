@@ -12,6 +12,10 @@
     added       YYYY-MM-DD, date added to this library; newest additions show first
     summary     one sentence for the card
 
+  QA sheets (test checklists) live in QA below, stacked by project, and only
+  show on /blog/qa/ and the QA tile. This site is public: never add a sheet
+  that shows a password, join code, scannable QR code or private name.
+
   To add a whole new collection, add it to COLLECTIONS and copy any
   folder like /blog/os/ to /blog/<new-id>/, changing the id in its HTML.
 */
@@ -102,5 +106,22 @@ window.ELETTRO_LIBRARY = {
     { id: "os-social-engine", title: "Social Engine", collection: ["os"], image: "/mall/social/room/img/os-18.jpg", date: "2026-10-01", added: "2026-12-20", summary: "The Elettro OS social engine module." },
     { id: "os-neon-dashboard", title: "Neon Tropical Social Dashboard", collection: ["os"], image: "/mall/social/room/img/os-19.jpg", date: "2026-10-01", added: "2026-12-20", summary: "The social dashboard, neon tropical edition." },
     { id: "os-stashbox-dashboard", title: "Stashbox Tropical Social Dashboard", collection: ["os"], image: "/mall/social/room/img/os-20.jpg", date: "2026-10-01", added: "2026-12-20", summary: "The Stashbox social media dashboard." }
-  ]
+  ],
+
+  QA: {
+    id: "qa", name: "QA Test Sheets", color: "#ff9f43",
+    tagline: "Every test checklist, stacked by project. Newest build on top.",
+    PROJECTS: [
+      { id: "multicam", name: "Elettro MultiCam", color: "#81ecff" }
+    ],
+    SHEETS: [
+      { id: "qa-multicam-47-50", title: "Builds 47 to 50", project: "multicam", image: "/blog/qa/sheets/multicam/builds-47-50.jpg", thumb: "/blog/qa/sheets/multicam/builds-47-50-thumb.jpg", pdf: "/blog/qa/sheets/multicam/builds-47-50.pdf", date: "2026-12-25", summary: "24 left to test: Party View, cheers, holiday AR, the Smart Remote and GoPros." },
+      { id: "qa-multicam-41-44", title: "Builds 41 to 44", project: "multicam", image: "/blog/qa/sheets/multicam/builds-41-44.jpg", thumb: "/blog/qa/sheets/multicam/builds-41-44-thumb.jpg", pdf: "/blog/qa/sheets/multicam/builds-41-44.pdf", date: "2026-12-21", summary: "33 checks, luxury edition." },
+      { id: "qa-multicam-38-40", title: "Builds 38 to 40", project: "multicam", image: "/blog/qa/sheets/multicam/builds-38-40.jpg", thumb: "/blog/qa/sheets/multicam/builds-38-40-thumb.jpg", pdf: "/blog/qa/sheets/multicam/builds-38-40.pdf", date: "2026-12-20", summary: "15 checks, reggae edition." },
+      { id: "qa-multicam-37-39", title: "Builds 37 to 39", project: "multicam", image: "/blog/qa/sheets/multicam/builds-37-39.jpg", thumb: "/blog/qa/sheets/multicam/builds-37-39-thumb.jpg", pdf: "/blog/qa/sheets/multicam/builds-37-39.pdf", date: "2026-12-19", summary: "14 checks, Dali edition." },
+      { id: "qa-multicam-37-38", title: "Builds 37 + 38", project: "multicam", image: "/blog/qa/sheets/multicam/builds-37-38.jpg", thumb: "/blog/qa/sheets/multicam/builds-37-38-thumb.jpg", pdf: "/blog/qa/sheets/multicam/builds-37-38.pdf", date: "2026-12-19", summary: "12 checks, neon punk edition." },
+      { id: "qa-multicam-36", title: "Build 36", project: "multicam", image: "/blog/qa/sheets/multicam/build-36.jpg", thumb: "/blog/qa/sheets/multicam/build-36-thumb.jpg", pdf: "/blog/qa/sheets/multicam/build-36.pdf", date: "2026-12-19", summary: "Good Vibrations test trip." },
+      { id: "qa-multicam-32-33", title: "Builds 32 + 33", project: "multicam", image: "/blog/qa/sheets/multicam/builds-32-33.jpg", thumb: "/blog/qa/sheets/multicam/builds-32-33-thumb.jpg", pdf: "/blog/qa/sheets/multicam/builds-32-33.pdf", date: "2026-12-17", summary: "12 checks." }
+    ]
+  }
 };

@@ -3,6 +3,8 @@
   var cols = L.COLLECTIONS, sheets = L.SHEETS.slice().sort(function (a, b) { return (b.added || b.date || "").localeCompare(a.added || a.date || "") || (b.date || "").localeCompare(a.date || ""); });
   var byId = {}; cols.forEach(function (c) { byId[c.id] = c; });
   var current = document.body.getAttribute("data-collection") || "";
+  // QA sheets are their own list, so they never crowd "Latest" or "All one-sheets".
+  var qa = L.QA, qaSheets = qa ? qa.SHEETS.slice().sort(function (a, b) { return b.date.localeCompare(a.date); }) : [];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]; }); }
   function sheetDate(s) {
@@ -18,13 +20,13 @@
   var nav = document.getElementById("col-nav");
   if (nav) nav.innerHTML = '<a href="/blog/"' + (current ? "" : ' aria-current="page"') + '>All</a>' + cols.map(function (c) {
     return '<a href="/blog/' + c.id + '/"' + (c.id === current ? ' aria-current="page"' : "") + ">" + esc(c.name.replace(/^Elettro /, "")) + "</a>";
-  }).join("");
+  }).join("") + (qa ? '<a href="/blog/qa/"' + (current === "qa" ? ' aria-current="page"' : "") + ">QA</a>" : "");
 
   // Hub: collection tiles
   var colEl = document.getElementById("collections");
-  if (colEl) colEl.innerHTML = cols.map(function (c) {
-    var list = sheets.filter(function (s) { return inCol(s, c.id); }), n = list.length;
-    var thumbs = n ? '<div class="thumbs">' + list.slice(0, 4).map(function (s) { return '<img loading="lazy" src="' + esc(s.image) + '" alt="">'; }).join("") + "</div>"
+  if (colEl) colEl.innerHTML = cols.concat(qa || []).map(function (c) {
+    var list = c === qa ? qaSheets : sheets.filter(function (s) { return inCol(s, c.id); }), n = list.length;
+    var thumbs = n ? '<div class="thumbs">' + list.slice(0, 4).map(function (s) { return '<img loading="lazy" src="' + esc(s.thumb || s.image) + '" alt="">'; }).join("") + "</div>"
                    : '<div class="empty">Ready for its first one-sheet</div>';
     return '<article class="col-card" style="--c:' + c.color + '"><a class="col-browse" href="/blog/' + c.id + '/"><span class="count">' + n + " sheet" + (n === 1 ? "" : "s") + "</span><h3>" + esc(c.name) + "</h3><p>" + esc(c.tagline) + "</p>" + thumbs + '</a><div class="col-actions"><a class="btn" href="/blog/' + c.id + '/">Browse sheets</a>' + (c.link ? '<a class="btn col-cta" href="' + esc(c.link.href) + '">' + esc(c.link.label) + ' &rarr;</a>' : '') + '</div></article>';
   }).join("");
@@ -41,16 +43,18 @@
     if (h && c.link) h.innerHTML = '<a class="btn" href="' + esc(c.link.href) + '">' + esc(c.link.label) + " &rarr;</a>";
   }
 
+  if (current === "qa" && qa) document.documentElement.style.setProperty("--accent", qa.color);
+
   // Sheet grid
   var grid = document.getElementById("sheets"), visible = [];
   function card(s, i, isLatest) {
     var openAttr = isLatest ? 'data-open-latest' : 'data-open';
-    var first = byId[current] || byId[[].concat(s.collection)[0]] || {};
+    var first = byId[current] || byId[[].concat(s.collection)[0]] || (qa && qa.PROJECTS.filter(function (p) { return p.id === s.project; })[0]) || {};
     var acts = '<button class="btn primary" ' + openAttr + '="' + i + '">View</button>';
     if (s.pdf) acts += '<a class="btn" href="' + esc(s.pdf) + '" download>PDF</a>';
     if (s.page) acts += '<a class="btn" href="' + esc(s.page) + '">Page</a>';
     return '<article class="sheet" style="--c:' + (first.color || "") + '" id="' + (isLatest ? "latest-" : "") + esc(s.id) + '">' +
-      '<button class="thumb" ' + openAttr + '="' + i + '" aria-label="View ' + esc(s.title) + '"><img loading="lazy" src="' + esc(s.image) + '" alt="' + esc(s.title) + '"></button>' +
+      '<button class="thumb" ' + openAttr + '="' + i + '" aria-label="View ' + esc(s.title) + '"><img loading="lazy" src="' + esc(s.thumb || s.image) + '" alt="' + esc(s.title) + '"></button>' +
       '<div class="body">' + (current ? "" : '<a class="tag" href="/blog/' + first.id + '/">' + esc(first.name) + "</a>") +
       "<h3>" + esc(s.title) + "</h3>" + sheetDate(s) + "<p>" + esc(s.summary) + '</p><div class="actions">' + acts + "</div></div></article>";
   }
@@ -72,6 +76,18 @@
     });
   }
   render("");
+
+  // QA page: one stack per project, newest sheet first
+  var stacks = document.getElementById("qa-stacks");
+  if (stacks && qa) {
+    visible = [];
+    stacks.innerHTML = qa.PROJECTS.map(function (p) {
+      var list = qaSheets.filter(function (s) { return s.project === p.id; });
+      if (!list.length) return "";
+      return '<section class="qa-stack" style="--c:' + p.color + '" aria-labelledby="qa-' + p.id + '"><div class="sec-head"><h2 id="qa-' + p.id + '">' + esc(p.name) + '</h2><span class="qa-count">' + list.length + " test sheet" + (list.length === 1 ? "" : "s") + '</span></div><div class="grid">' +
+        list.map(function (s, n) { visible.push(s); return card(s, visible.length - 1, false).replace('class="sheet"', 'class="sheet' + (n ? "" : " newest") + '"'); }).join("") + "</div></section>";
+    }).join("");
+  }
 
   // Latest carousel uses the same sorted registry and independent lightbox list.
   var latest = sheets.slice(0, 12), track = document.getElementById("latest");
@@ -106,6 +122,8 @@
     idx = (i + activeSheets.length) % activeSheets.length; var s = activeSheets[idx];
     lb.querySelector("h3").textContent = s.title;
     var img = lb.querySelector("img"); img.src = s.image; img.alt = s.title;
+    // Test sheets are very tall: show them at reading width and let the stage scroll.
+    var stage = lb.querySelector(".lb-stage"); lb.classList.toggle("tall", !!s.project); stage.scrollTop = 0;
     lb.querySelector(".lb-acts").innerHTML = (s.pdf ? '<a class="btn primary" href="' + esc(s.pdf) + '" download>Download PDF</a> ' : "") +
       (s.page ? '<a class="btn" href="' + esc(s.page) + '">Open page</a> ' : "") + '<a class="btn" href="' + esc(s.image) + '" target="_blank" rel="noopener">Full size</a>';
     if (history.replaceState) history.replaceState(null, "", "#" + s.id);
