@@ -68,8 +68,8 @@ const MENU = [
   {id:'library', n:'Audio library, 6 songs', img:'duoclose', t:'Ready before the event, so every new clip can have your music right away.', p:2900}]},
  {id:'band', n:'SAND AND BAND', page:'band', t:'He sculpts all day and sings at night. Choose one show.', one:1, items:[
   {id:'duo', n:'Acoustic Duo', img:'duo', t:'Two musicians, up close, next to the sculpture.', p:2200},
-  {id:'fullband', n:'Full Stage Band', img:'band', t:'A real concert with drums, bass, stage and lights.', p:7500},
-  {id:'bothshows', n:'Both shows', img:'switch', t:'The duo at sunset, the full band after dark.', p:8900}]},
+  {id:'fullband', n:'Full Stage Band', img:'band', t:'A real concert with drums, bass, stage and lights.', p:4950},
+  {id:'bothshows', n:'Both shows', img:'switch', t:'The duo at sunset, the full band after dark.', p:7150}]},
  {id:'bandx', n:'Add to the show', page:'band', t:'Extras for the duo or the full band.', items:[
   {id:'sound', n:'Sound and power', img:'close', t:'If your venue has none.', o:[['For the duo',450],['For the full band',2800]]},
   {id:'stage', n:'Stage and lights', img:'band', t:'A stage at the sculpture, with show lights.', p:3500},
@@ -85,9 +85,11 @@ const MENU = [
   {id:'poster', n:'Poster, 18 × 24 in', art:'poster', t:'The finished piece, ready to frame. Shipping $4.99.', p:29.99, q:1, u:'poster', real:1},
   {id:'canvas', n:'Canvas, 16 × 20 in', art:'poster', t:'For the office wall or the lobby. Shipping $7.99.', p:69.99, q:1, u:'canvas', real:1}]},
  {id:'gear', n:'Your brand on the beach', page:'gear', t:'Seen by everyone who walks by, and in every photo. Approve 8 to 14 days before.', items:[
-  {id:'flag', n:'Tall wind flag', art:'flag', t:'Next to the sculpture, printed on both sides.', p:450, q:1, u:'flag'},
-  {id:'artistshirt', n:'Branded shirt for the Sandman', art:'crew', t:'Your logo on the man everyone is filming.', p:95},
-  {id:'crewshirts', n:'Branded shirts for the crew', art:'crew', t:'Same design for everyone who helps.', p:45, q:1, u:'shirt'}]},
+  {id:'flag', n:'Tall wind flag', art:'flag', t:'Next to the sculpture, printed on both sides.', p:750, q:1, u:'flag'},
+  {id:'artistshirt', n:'Branded shirt for the Sandman', art:'crew', t:'Your logo on the man everyone is filming.', p:200},
+  {id:'crewshirts', n:'Branded shirts for the crew', art:'crew', t:'Same design for everyone who helps.', p:45, q:1, u:'shirt'},
+  {id:'qrsign', n:'Custom sign with QR code', art:'sign', t:'Printed for your event. Guests scan it and land where you want them.', p:200, q:1, u:'sign'},
+  {id:'cornhole', n:'Custom branded cornhole set', art:'corn', t:'Made for your brand and set up next to the sand, so people stop, play and stay. After the event we mail it to you.', p:699, q:1, u:'set'}]},
  {id:'ar', n:'Augmented reality', page:'ar', t:'Guests point a phone at the sand, and it comes alive. No app to install.', items:[
   {id:'arfinish', n:'The sculpture comes alive', img:'k-night', t:'Guests scan it, and it moves, glows and tells your story.', o:[['The finished piece',4500],['All day, 3 stages',8500]]},
   {id:'arsee', n:'See it before it is there', img:'k-before', t:'In the morning, the phone shows the finished sculpture on the bare sand.', p:5500},
