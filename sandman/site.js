@@ -2,7 +2,7 @@
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='sandman-event-1', FRESH=()=>({c:{},d:'',pub:true,until:'',after:'portfolio',brand:'',ok:{},shots:['The logo, up close','The reveal at sunset'],hold:{},t:12.3,app:{},win:{n:10,film:'video',how:'first',who:'guest',items:['tee','coffee','poster'],pics:'both'}});
+const KEY='sandman-event-1', FRESH=()=>({c:{},d:'',pub:true,until:'',after:'portfolio',brand:'',ok:{},shots:['The logo, up close','The reveal at sunset'],hold:{},t:12.3,app:{},q:{want:[]},win:{n:10,film:'video',how:'first',who:'guest',items:['tee','coffee','poster'],pics:'both'}});
 let S=FRESH(); try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const pad=n=>String(n).padStart(2,'0'), iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, day=s=>new Date(s+'T12:00'), plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
 const long=s=>day(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}), short=s=>day(s).toLocaleDateString('en-US',{month:'long',day:'numeric'});
@@ -45,8 +45,12 @@ const li=i=>`<div class="li"><div class="p">${thumb(i)}</div><div><b>${i.n}</b><
 
 /* the running list */
 const minBar=t=>{if(!S.d)return'';const h=hol(S.d);if(!h)return'';const left=h[3]-t;return`<div class="nt" style="background:#ece4fa"><b>${h[2]}: events from ${$$$(h[3])}</b><div class="bar" style="background:#cdbdec"><i style="width:${Math.min(100,t/h[3]*100)}%;background:#6a45b8"></i></div>${left>0?`${$$$(left)} to go. Everything on your list counts.`:'✓ Your event qualifies for this date.'}</div>`};
-const sumHTML=()=>{const s=sums();return`<h3>Your event</h3><p class="sm">${S.d?long(S.d):'No date yet.'} <a href="dates.html" style="color:#7fe5ea">${S.d?'Change':'Pick a date'}</a></p>${s.l.length?s.l.map(x=>`<div class="ln"><span>${x.i.q?x.q+' × ':''}${x.i.n}${x.i.o?`<br><span class="sm">${x.i.o[S.c[x.i.id].o||0][0]}</span>`:''}<br><button data-del="${x.i.id}">Remove</button></span><span>${x.free?'Included':$$$(x.t)}</span></div>`).join(''):'<p>Nothing here yet. Start with a sculpture or a painting.</p>'}${s.off?`<div class="ln"><span>15% off products, ordered before the day</span><span>−${$$$(s.off)}</span></div>`:''}<div class="big"><small>Estimate</small><span>${$$$(s.total)}</span></div>${minBar(s.total)}<p class="sm">Temporary estimates. Sandman confirms the final price in your proposal.</p>`};
-const plain=()=>{const s=sums();return['Sandman Beach Art, my event',S.brand&&'Brand: '+S.brand,S.d&&'Date: '+long(S.d),'',...s.l.map(x=>`${x.i.q?x.q+' x ':''}${x.i.n}${x.i.o?' ('+x.i.o[S.c[x.i.id].o||0][0]+')':''}: ${x.free?'included':$$$(x.t)}`),s.off?'15% off products before the day: -'+$$$(s.off):'','Estimate: '+$$$(s.total),S.pub?'Public brand event, co-presented with Sandman Beach Art':`Private until ${short(S.until||plus(EV(),30))}, then ${S.after==='full'?'the full event':'portfolio'}`].filter(x=>x!==false&&x!=='').join('\n')};
+const sumHTML=()=>{const s=sums();return`<h3>Your event</h3><p class="sm">${S.d?long(S.d):'No date yet.'} <a href="dates.html" style="color:#7fe5ea">${S.d?'Change':'Pick a date'}</a></p>${s.l.length?s.l.map(x=>`<div class="ln"><span>${x.i.q?x.q+' × ':''}${x.i.n}${x.i.o?`<br><span class="sm">${x.i.o[S.c[x.i.id].o||0][0]}</span>`:''}<br><button data-del="${x.i.id}">Remove</button></span><span>${x.free?'Included':$$$(x.t)}</span></div>`).join(''):'<p>Nothing here yet. Start with a sculpture or a painting.</p>'}${s.off?`<div class="ln"><span>15% off products, ordered before the day</span><span>−${$$$(s.off)}</span></div>`:''}<div class="big"><small>Estimate</small><span>${$$$(s.total)}</span></div>${minBar(s.total)}<p class="sm">This is an estimate. Your exact quote comes after we talk.</p>`};
+const plain=()=>{const s=sums(),q=S.q,line=(l,v)=>v&&`${l}: ${v}`;return['Hi Sandman, I would like a quote for my event.',
+ line('Event',[q.kind,S.brand].filter(Boolean).join(', ')),line('Where',[q.where,q.place].filter(Boolean).join(', ')),line('When',S.d?long(S.d):q.when),line('Guests',q.guests),line('Matters most',q.want.join(', ')),line('Budget',q.budget),line('Idea',q.more),
+ s.l.length&&'\nMy picks from the website:',...s.l.map(x=>`- ${x.i.q?x.q+' x ':''}${x.i.n}${x.i.o?' ('+x.i.o[S.c[x.i.id].o||0][0]+')':''}: ${x.free?'included':$$$(x.t)}`),s.l.length&&s.off&&'- 15% off products before the day: -'+$$$(s.off),s.l.length&&'Website estimate: '+$$$(s.total),
+ s.l.length&&(S.pub?'Public brand event, co-presented with Sandman Beach Art':`Private until ${short(S.until||plus(EV(),30))}, then ${S.after==='full'?'the full event':'portfolio'}`),
+ (q.name||q.contact||q.reach)&&`\n${[q.reach&&'Please '+q.reach.toLowerCase().replace(' me',' me back'),q.name,q.contact].filter(Boolean).join('\n')}`].filter(Boolean).join('\n')};
 
 /* calendar */
 let ym=(S.d||'2027-05').slice(0,7), sel=S.d||'';
@@ -101,7 +105,9 @@ const go=a=>{const[k,v]=a.split(':'),w=S.win;
 
 /* every page draws only the parts it has */
 const covers=['surf','octo','k-night','f1','lexus']; let cv=0;
+const sendBox=()=>{const t=encodeURIComponent(plain()),mail=`mailto:SandmanBeachArt@gmail.com?subject=${encodeURIComponent('Quote for '+(S.brand.trim()||'my event'))}&body=${t}`;const p=$('#plain');if(p)p.textContent=plain();return`<div class="row"><a class="b" href="${mail}">Email it</a><a class="b o" href="sms:+19547368353?&body=${t}">Text it</a><button class="b o" data-copy>Copy it</button></div>`};
 const V={
+ qsend:()=>sendBox(), qdate:()=>S.d?`<b>${long(S.d)}</b> <a href="dates.html">Change the day</a>`:'Know the day? <a href="dates.html">See if it is open</a>',
  wset:()=>winSetup(), wphone:()=>winPhone(), wscreen:()=>winScreen(),
  sum:()=>sumHTML(), side:()=>daySide(), cal:()=>calendar(), pub:()=>pubBox(), live:()=>liveHTML(), phone:()=>phoneHTML(), prof:()=>profHTML(), now:()=>clock(S.t),
  month:()=>`${MON[+ym.slice(5)-1]} ${ym.slice(0,4)}`,
@@ -146,8 +152,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,summary')
  if(D.phase){phase=D.phase;$$('[data-phase]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw()}
  if('cover' in D){cv=(cv+1)%covers.length;draw()}
  if(D.shotx){S.shots.splice(D.shotx,1);save()}
- if('copy' in D){const t=plain();$('#plain').textContent=t;$('#plain').hidden=false;navigator.clipboard?.writeText(t).then(()=>toast('Your list is copied'),()=>toast('Select the list below to copy it'))}
- if('clear' in D){S=FRESH();sel='';save();toast('Your event is empty again')}
+ if('copy' in D){const t=plain();navigator.clipboard?.writeText(t).then(()=>toast('Copied. Paste it anywhere.'),()=>toast('Select the message below to copy it'))}
+ if('clear' in D){S=FRESH();sel='';save();fillQ();if($('#brand'))$('#brand').value='';toast('Your event is empty again')}
  if('play' in D){if(play){clearInterval(play);play=0;b.textContent='Play the day'}else{b.textContent='Pause';if(S.t>=20)S.t=8;play=setInterval(()=>{const o=S.t;S.t=Math.min(20,S.t+.1);const n=DAY.find(x=>x[0]>o&&x[0]<=S.t);const r=$('#time');if(r)r.value=S.t;if(n)toast('Just in: '+n[2]);if(S.t>=20){clearInterval(play);play=0;b.textContent='Play the day'}save()},130)}}
 });
 let play=0;
@@ -155,11 +161,13 @@ document.addEventListener('toggle',e=>{const id=e.target.id||'';if(id.startsWith
 document.addEventListener('change',e=>{const t=e.target,D=t.dataset;if(D.o){pick[D.o]=+t.value;if(S.c[D.o])S.c[D.o].o=+t.value;save()} if(D.qi)set(D.qi,Math.floor(+t.value)||0);
  if(D.wi){const l=GIFTS.map(g=>g[0]).filter(k=>k===D.wi?t.checked:S.win.items.includes(k));if(l.length){S.win.items=l;G.step=0;winSync()}else{t.checked=true;toast('Keep at least one gift')}}
  if(t.id==='wn'){S.win.n=Math.min(500,Math.max(1,Math.floor(+t.value)||1));winSync()} if(t.name?.startsWith('w-')){S.win[t.name.slice(2)]=t.value;G.step=0;winSync()}
+ if(t.name?.startsWith('q-')){const k=t.name.slice(2);S.q[k]=k==='want'?$$('[name=q-want]:checked').map(x=>x.value):t.value;save()}
  if(t.id==='pub'){S.pub=t.checked;save();toast(t.checked?'Public, together with Sandman':'Private')} if(t.id==='until'&&t.value){S.until=t.value;save()} if(t.name==='after'){S.after=t.value;save()} });
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='time'){S.t=+t.value;save()} if(t.id==='brand'){S.brand=t.value.slice(0,60);save()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='time'){S.t=+t.value;save()} if(t.dataset.q){S.q[t.dataset.q]=t.value;save()} if(t.id==='brand'){S.brand=t.value.slice(0,60);save()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='shot'){const v=f.elements[0].value.trim();if(v){S.shots.push(v.slice(0,120));f.reset();save();toast('Sandman sees your wish')}} if(f.id==='join'){const c=f.elements[0].value.replace(/\D/g,'');if(c.length===6)location.href=MC.site+'/j/?c='+c;else toast('The code has 6 digits')}});
 document.addEventListener('click',e=>{const d=$('nav details[open]');if(d&&!d.contains(e.target))d.open=false});
 $$('[data-mc]').forEach(a=>{a.href=MC.site+a.dataset.mc;a.target='_blank';a.rel='noopener'});
+const fillQ=()=>{$$('[data-q]').forEach(x=>x.value=S.q[x.dataset.q]||'');$$('[name^=q-]').forEach(x=>{const v=S.q[x.name.slice(2)];x.checked=Array.isArray(v)?v.includes(x.value):v===x.value})};fillQ();
 const bi=$('#brand');if(bi)bi.value=S.brand;const ti=$('#time');if(ti)ti.value=S.t;
 if(location.hash.startsWith('#g-')){open.clear();open.add(location.hash.slice(3))}
 draw();
