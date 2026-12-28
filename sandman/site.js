@@ -21,7 +21,7 @@ const hol=d=>HOL.find(h=>d>=h[0]&&d<=h[1]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}draw()};
 const winSync=()=>{if(S.c.snap)S.c.snap.q=S.win.n;G.used=Math.min(G.used,S.win.n);if(G.step<2||G.step>3)G.step=0;save()};
 const set=(id,q,o)=>{if(id==='snap'&&q>0){if(!S.c.snap&&q===1)q=S.win.n;S.win.n=Math.min(q,500);q=S.win.n}const i=IT[id],g=MENU.find(g=>g.id===i.g);if(q<=0)delete S.c[id];else{if(g.one)g.items.forEach(x=>delete S.c[x.id]);S.c[id]={q:Math.min(q,9999),o:o??S.c[id]?.o??pick[id]??0}}save()};
-const pick={};
+const pick={family:1};
 
 /* drawings that carry a real photo */
 let uid=0;
@@ -37,7 +37,7 @@ const thumb=i=>i.art?`<div class="art">${ART[i.art]()}</div>`:i.bk?`<div class="
 
 /* one thing you can add */
 const more=i=>i.link?` <a href="${i.link}">Set it up</a>`:'';
-const price=i=>{const k=inc(i.id),c=S.c[i.id];if(k)return`<span class="pr">Included <small>in ${IT[k].n}</small></span>`;return`<span class="pr">${$$$(unit(i,c?.o??pick[i.id]??0))} <small>${i.real?(i.q?'each':''):'est.'}${i.q&&!i.real?' per '+i.u:''}</small></span>`};
+const price=i=>{const k=inc(i.id),c=S.c[i.id];if(k)return`<span class="pr">Included <small>in ${IT[k].n}</small></span>`;const n=c?.o??pick[i.id]??0;return`<span class="pr">${i.o?.[n]?.[2]?'from ':''}${$$$(unit(i,n))} <small>${i.real?(i.q?'each':''):'est.'}${i.q&&!i.real?' per '+i.u:''}</small></span>`};
 const sizes=i=>i.o?`<select data-o="${i.id}" aria-label="Size of ${esc(i.n)}">${i.o.map((o,n)=>`<option value="${n}" ${n==(S.c[i.id]?.o??pick[i.id]??0)?'selected':''}>${o[0]}</option>`).join('')}</select>`:'';
 const btn=i=>{if(inc(i.id))return'';const c=S.c[i.id];if(i.q&&c)return`<span class="q"><button data-q="${i.id}" data-n="-1" aria-label="One less">−</button><input type="number" min="0" data-qi="${i.id}" value="${c.q}" aria-label="How many"><button data-q="${i.id}" data-n="1" aria-label="One more">+</button></span>`;return`<button class="b s ${c?'on':'o'}" data-add="${i.id}" aria-pressed="${!!c}">${c?'✓ Added':'Add'}</button>`};
 const card=i=>`<div class="it"><div class="p">${thumb(i)}${i.s?`<span class="cap">${i.s}</span>`:''}</div><h3>${i.n}</h3><p>${i.t}${more(i)}</p><div class="f">${sizes(i)}${price(i)}${btn(i)}</div></div>`;
@@ -199,6 +199,7 @@ const fillQ=()=>{$$('[data-q]').forEach(x=>x.value=S.q[x.dataset.q]||'');$$('[na
 $$('[data-ar]').forEach(x=>x.value=S.ar[x.dataset.ar]);
 const bi=$('#brand');if(bi)bi.value=S.brand;const ti=$('#time');if(ti)ti.value=S.t;
 if(location.hash.startsWith('#g-')){open.clear();open.add(location.hash.slice(3))}
+const al=$('#alert');if(al){let x;try{x=sessionStorage.getItem('sandman-alert')}catch(e){}al.hidden=!!x;$('button',al).onclick=()=>{al.hidden=true;try{sessionStorage.setItem('sandman-alert','1')}catch(e){}}}
 draw();
 if(location.hash.startsWith('#g-'))$(location.hash)?.scrollIntoView();
 const rp=$('#realprofile');if(rp&&MC.handle){const s=document.createElement('script');s.src=MC.site+'/embed.js';s.dataset.handle=MC.handle;rp.hidden=false;rp.append(s)}
