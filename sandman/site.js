@@ -2,7 +2,7 @@
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='sandman-event-1', FRESH=()=>({c:{},d:'',pub:true,until:'',after:'portfolio',brand:'',ok:{},shots:['The logo, up close','The reveal at sunset'],hold:{},t:12.3,app:{}});
+const KEY='sandman-event-1', FRESH=()=>({c:{},d:'',pub:true,until:'',after:'portfolio',brand:'',ok:{},shots:['The logo, up close','The reveal at sunset'],hold:{},t:12.3,app:{},win:{n:10,film:'video',how:'first',who:'guest',items:['tee','coffee','poster'],pics:'both'}});
 let S=FRESH(); try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const pad=n=>String(n).padStart(2,'0'), iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, day=s=>new Date(s+'T12:00'), plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
 const long=s=>day(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}), short=s=>day(s).toLocaleDateString('en-US',{month:'long',day:'numeric'});
@@ -13,12 +13,14 @@ let tt; const toast=t=>{const e=$('.toast');e.textContent=t;e.classList.add('on'
 /* prices */
 const coll=()=>['campaign','brand','social'].find(k=>S.c[k]);
 const inc=id=>{const k=coll();return k&&INC[k].includes(id)?k:''};
-const unit=(i,o)=>i.o?i.o[o||0][1]:i.p;
+const winList=()=>GIFTS.filter(g=>S.win.items.includes(g[0])), winPrice=()=>Math.max(...winList().map(g=>g[2]));
+const unit=(i,o)=>i.dyn?winPrice():i.o?i.o[o||0][1]:i.p;
 const lines=()=>MENU.flatMap(g=>g.items).filter(i=>S.c[i.id]).map(i=>{const c=S.c[i.id],q=i.q?c.q:1,free=inc(i.id);return{i,q,free,pre:PROD.includes(i.g),t:free?0:unit(i,c.o)*q}});
 const sums=()=>{const l=lines(),full=l.reduce((a,x)=>a+x.t,0),off=Math.round(l.filter(x=>x.pre).reduce((a,x)=>a+x.t,0)*15)/100;return{l,full,off,total:full-off}};
 const hol=d=>HOL.find(h=>d>=h[0]&&d<=h[1]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}draw()};
-const set=(id,q,o)=>{const i=IT[id],g=MENU.find(g=>g.id===i.g);if(q<=0)delete S.c[id];else{if(g.one)g.items.forEach(x=>delete S.c[x.id]);S.c[id]={q:Math.min(q,9999),o:o??S.c[id]?.o??pick[id]??0}}save()};
+const winSync=()=>{if(S.c.snap)S.c.snap.q=S.win.n;G.used=Math.min(G.used,S.win.n);if(G.step<2||G.step>3)G.step=0;save()};
+const set=(id,q,o)=>{if(id==='snap'&&q>0){if(!S.c.snap&&q===1)q=S.win.n;S.win.n=Math.min(q,500);q=S.win.n}const i=IT[id],g=MENU.find(g=>g.id===i.g);if(q<=0)delete S.c[id];else{if(g.one)g.items.forEach(x=>delete S.c[x.id]);S.c[id]={q:Math.min(q,9999),o:o??S.c[id]?.o??pick[id]??0}}save()};
 const pick={};
 
 /* drawings that carry a real photo */
@@ -34,11 +36,12 @@ const pic=(n,alt='')=>n.includes('|')?`<div class="sp">${n.split('|').map(x=>`<i
 const thumb=i=>i.art?`<div class="art">${ART[i.art]()}</div>`:i.bk?`<div class="art"><div style="width:62%">${book(['','surf','f1','octo'][i.bk])}</div></div>`:pic(i.img,i.n);
 
 /* one thing you can add */
+const more=i=>i.link?` <a href="${i.link}">Set it up</a>`:'';
 const price=i=>{const k=inc(i.id),c=S.c[i.id];if(k)return`<span class="pr">Included <small>in ${IT[k].n}</small></span>`;return`<span class="pr">${$$$(unit(i,c?.o??pick[i.id]??0))} <small>${i.real?(i.q?'each':''):'est.'}${i.q&&!i.real?' per '+i.u:''}</small></span>`};
 const sizes=i=>i.o?`<select data-o="${i.id}" aria-label="Size of ${esc(i.n)}">${i.o.map((o,n)=>`<option value="${n}" ${n==(S.c[i.id]?.o??pick[i.id]??0)?'selected':''}>${o[0]}</option>`).join('')}</select>`:'';
 const btn=i=>{if(inc(i.id))return'';const c=S.c[i.id];if(i.q&&c)return`<span class="q"><button data-q="${i.id}" data-n="-1" aria-label="One less">−</button><input type="number" min="0" data-qi="${i.id}" value="${c.q}" aria-label="How many"><button data-q="${i.id}" data-n="1" aria-label="One more">+</button></span>`;return`<button class="b s ${c?'on':'o'}" data-add="${i.id}" aria-pressed="${!!c}">${c?'✓ Added':'Add'}</button>`};
-const card=i=>`<div class="it"><div class="p">${thumb(i)}${i.s?`<span class="cap">${i.s}</span>`:''}</div><h3>${i.n}</h3><p>${i.t}</p><div class="f">${sizes(i)}${price(i)}${btn(i)}</div></div>`;
-const li=i=>`<div class="li"><div class="p">${thumb(i)}</div><div><b>${i.n}</b><small>${i.t}${i.s?' '+i.s+'.':''}</small>${sizes(i)}</div><div class="f">${price(i)}${btn(i)}</div></div>`;
+const card=i=>`<div class="it"><div class="p">${thumb(i)}${i.s?`<span class="cap">${i.s}</span>`:''}</div><h3>${i.n}</h3><p>${i.t}${more(i)}</p><div class="f">${sizes(i)}${price(i)}${btn(i)}</div></div>`;
+const li=i=>`<div class="li"><div class="p">${thumb(i)}</div><div><b>${i.n}</b><small>${i.t}${more(i)}${i.s?' '+i.s+'.':''}</small>${sizes(i)}</div><div class="f">${price(i)}${btn(i)}</div></div>`;
 
 /* the running list */
 const minBar=t=>{if(!S.d)return'';const h=hol(S.d);if(!h)return'';const left=h[3]-t;return`<div class="nt" style="background:#ece4fa"><b>${h[2]}: events from ${$$$(h[3])}</b><div class="bar" style="background:#cdbdec"><i style="width:${Math.min(100,t/h[3]*100)}%;background:#6a45b8"></i></div>${left>0?`${$$$(left)} to go. Everything on your list counts.`:'✓ Your event qualifies for this date.'}</div>`};
@@ -68,9 +71,38 @@ const profHTML=()=>{const u=S.until||plus(EV(),30),live=phase==='day',late=phase
 const top=full?`<div class="two" style="margin-bottom:26px"><div class="p"><img src="img/k-night.jpg" alt="The finished sculpture at the reveal"><span class="cap">${live?'<b>LIVE</b> now on the sand':'<b>EVENT</b> '+short(EV())}</span></div><div><h2>${esc(brand())} and Sandman Beach Art</h2><p>${live?'Built live today. New photos and videos arrive all day.':'The whole event, from bare sand to the last song.'}</p><p class="sm">Presented together. Every piece here was approved by ${esc(brand())}.</p></div></div>`:`<div class="nt" style="background:var(--foam);padding:20px 24px"><b>${port?'The full event stays private.':'Your event is not shown here.'}</b>${port?`Only the finished piece is in the portfolio below, from ${short(u)}.`:`Visitors see nothing about it until ${short(u)}. This note is only for you.`}</div>`;
 const P=[['f1','Miami race weekend'],['pepsi','Pepsi-Cola'],['lexus','Lexus'],['panthers','Visit Lauderdale'],['avatar','Avatar: The Way of Water'],['vv','vineyard vines'],['bcs','BCS National Championship']];return top+`<h3 style="margin:22px 0 12px">Portfolio</h3><div class="m">${port?`<div><div class="p"><img src="img/k-night.jpg" alt=""><span class="new">NEW</span></div><b>${esc(brand())}</b><span class="sm">The finished piece</span></div>`:''}${P.map(x=>`<div><div class="p">${pic(x[0],x[1])}</div><b>${x[1]}</b><span class="sm">Sandman Beach Art</span></div>`).join('')}</div>`};
 
+/* Snap and Win */
+const HOW={first:['The first ones win','Film early and you win. The counter shows how many are left.'],fifth:['Every 5th one wins','Guest 5, 10, 15 and so on. Keeps going all day.'],pick:['The Sandman picks','He chooses the best ones himself, live, with a shout-out.'],liked:['Most liked at the reveal','Guests vote with hearts. The top ones win at sunset.']};
+const FILM={video:'video',photo:'photo',both:'photo or video'};
+let G={step:0,used:3,who:0,item:'',pic:'',tab:'mine',log:[]};
+const mk=(k,im)=>k==='book'?`<div style="width:78%">${book(im,'Built in a Day','Made by '+GUESTS[G.who])}</div>`:ART[k==='coffee'?'bag':k](im);
+const rad=(name,v,t,x='')=>`<label><input type="radio" name="${name}" value="${v}" ${S.win[name.slice(2)]===v?'checked':''}> <b style="display:inline">${t}</b>${x?`<small>${x}</small>`:''}</label>`;
+const winSetup=()=>{const w=S.win,off=winPrice()*w.n*.85;return`<h3>What should guests do?</h3><div class="opt">${rad('w-film','video','Take a video')}${rad('w-film','photo','Take a photo')}${rad('w-film','both','Either one')}</div>
+<h3>Who wins?</h3><div class="opt">${Object.entries(HOW).map(([k,v])=>rad('w-how',k,...v)).join('')}</div>
+<h3>How many gifts?</h3><div class="row" style="margin:12px 0 20px"><span class="q"><button data-wn="-5" aria-label="5 fewer">−</button><input type="number" id="wn" min="1" max="500" value="${w.n}" aria-label="How many gifts"><button data-wn="5" aria-label="5 more">+</button></span><span class="sm">One per person, always.</span></div>
+<h3>What can they win?</h3><div class="opt">${GIFTS.map(g=>`<label><input type="checkbox" data-wi="${g[0]}" ${w.items.includes(g[0])?'checked':''}> <b style="display:inline">${g[1]}</b><small>${$$$(g[2])} with shipping</small></label>`).join('')}</div>${w.items.length>1?`<div class="opt">${rad('w-who','guest','Winner chooses','Any item you ticked.')}${rad('w-who','you','You choose',`Everyone gets the same: ${winList()[0][1].toLowerCase()}.`)}</div>`:''}
+<h3>Which photos can go on it?</h3><div class="opt">${rad('w-pics','mine','Only their own')}${rad('w-pics','event','Public event photos','Best rated first.')}${rad('w-pics','both','Both')}</div>
+<div class="side" style="position:static"><div class="big" style="margin:0"><small>You pre-pay at most</small><span>${$$$(Math.round(off*100)/100)}</span></div><p class="sm">${w.n} gifts at ${$$$(winPrice())}, the highest price you ticked, with 15% off before the day. If winners pick cheaper gifts or some are not claimed, the rest comes back to you as credit.</p><button class="b ${S.c.snap?'on':''}" data-winadd>${S.c.snap?'✓ In your event':'Add to my event'}</button></div>`};
+const left=()=>Math.max(0,S.win.n-G.used);
+const pay=k=>$$$(GIFTS.find(g=>g[0]===k)[2]);
+const winPhone=()=>{const w=S.win,n=GUESTS[G.who],one=w.who==='you'||w.items.length===1,L=winList(),b=(a,t,c='')=>`<button class="b ${c}" data-gs="${a}">${t}</button>`;
+ if(G.step===0)return`<img class="full" src="img/k-half.jpg" alt=""><div class="gt"><span class="chip">${left()?(w.how==='first'?left()+' free gifts left':w.how==='fifth'?'Every 5th '+FILM[w.film]+' wins':w.how==='pick'?'The Sandman picks the winners':'Most hearts win at the reveal'):'All gifts are gone'}</span></div><div class="gb"><h3>${left()?'Snap it and win':'You can still make yours'}</h3><p>${left()?`Take a ${FILM[w.film]} of the sculpture and you could get a free ${one?L[0][1].toLowerCase():'gift of your choice'}.`:'Put your photo on a shirt, a poster or a coffee bag.'}</p>${left()?b('film',w.film==='photo'?'Take a photo':'Start filming'):b('buy','Make one from '+$$$(35))}</div>`;
+ if(G.step===1)return`<img class="full pan" src="img/k-half.jpg" alt=""><div class="gt"><span class="chip" style="background:var(--go)">● ${w.film==='photo'?'Hold still':'Filming'}</span></div><div class="gb" style="text-align:center">${b('stop',w.film==='photo'?'Snap':'Done')}</div>`;
+ if(G.step===2)return`<div class="gc"><div class="conf" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i%7)*.12}s;background:${['#2fd0d8','#ffb43a','#d3411f','#fff'][i%4]}"></i>`).join('')}</div><h3 style="font-size:46px">${n}, you won!</h3><p>${w.how==='first'?`You are number ${G.used} of ${w.n}.`:w.how==='fifth'?`Your ${FILM[w.film]} was number ${G.used*5}.`:w.how==='pick'?'The Sandman picked yours.':'Yours got the most hearts.'} ${one?`Your ${L[0][1].toLowerCase()} is free.`:'Pick your free gift.'}</p>${one?b('item:'+L[0][0],'Choose the picture'):L.map(g=>`<button class="pk" data-gs="item:${g[0]}"><span class="art">${mk(g[0],'k-half')}</span><b>${g[1]}</b><span>Free</span></button>`).join('')}</div>`;
+ if(G.step===3){const mine=['k-half','k-guests'],tab=w.pics==='both'?G.tab:w.pics,l=tab==='mine'?mine.map(x=>[x]):SHOTS;return`<div class="gc"><div class="art big2">${mk(G.item,G.pic)}</div>${w.pics==='both'?`<div class="seg">${[['mine','My shots'],['event','Best of the event']].map(([k,t])=>`<button class="${tab===k?'on':''}" data-gs="tab:${k}" aria-pressed="${tab===k}">${t}</button>`).join('')}</div>`:''}<div class="gp">${l.map(x=>`<button data-gs="pic:${x[0]}" class="${G.pic===x[0]?'on':''}" aria-label="Use this photo${x[1]?`, ${x[1]} hearts, by ${x[2]}`:''}"><img src="img/${x[0]}.jpg" alt="">${x[1]?`<span>♥ ${x[1]}</span>`:''}</button>`).join('')}</div>${b('claim',G.free?'Get it free':'Order it, '+pay(G.item))}</div>`}
+ return`<div class="gc" style="text-align:center"><div class="art big2">${mk(G.item,G.pic)}</div><h3>${G.free?'It’s yours, '+n:'Nice one, '+n}</h3><p>${G.free?'We print it and ship it free.':'Your order is ready to pay.'} Want one more for a friend?</p>${b('more','Make another, '+pay(G.item),'o')}${b('next','Next guest')}</div>`};
+const winScreen=()=>`<img src="img/k-half.jpg" alt=""><div class="ls"><div><span class="chip">LIVE SCREEN</span><h3>${left()?(S.win.how==='first'?`${left()} of ${S.win.n} gifts left`:HOW[S.win.how][0]):'All gifts are gone'}</h3><p>${left()?`Take a ${FILM[S.win.film]}. Code <b>730 254</b>`:'You can still make your own. Code <b>730 254</b>'}</p></div><ul>${G.log.slice(0,3).map(x=>`<li>${x}</li>`).join('')||'<li>Who will be next?</li>'}</ul></div>`;
+const go=a=>{const[k,v]=a.split(':'),w=S.win;
+ if(k==='film')G.step=1; if(k==='stop'){G.used++;G.free=true;G.step=2;G.pic='k-half';G.log.unshift(`${GUESTS[G.who]} just won`)}
+ if(k==='item'){G.item=v;G.step=3;G.pic=w.pics==='event'?SHOTS[0][0]:'k-half';G.tab='mine'} if(k==='tab')G.tab=v; if(k==='pic')G.pic=v;
+ if(k==='claim'){G.step=4;const t=GIFTS.find(g=>g[0]===G.item)[1].split(',')[0].toLowerCase();G.log.unshift(G.free?`${GUESTS[G.who]} picked a ${t==='coffee'?'coffee bag':t}`:`${GUESTS[G.who]} made a ${t==='coffee'?'coffee bag':t}`)}
+ if(k==='more'){G.free=false;G.step=3} if(k==='buy'){G.free=false;G.item=winList()[0][0];G.pic='k-half';G.step=3}
+ if(k==='next'){G.who=(G.who+1)%GUESTS.length;G.step=0} draw()};
+
 /* every page draws only the parts it has */
 const covers=['surf','octo','k-night','f1','lexus']; let cv=0;
 const V={
+ wset:()=>winSetup(), wphone:()=>winPhone(), wscreen:()=>winScreen(),
  sum:()=>sumHTML(), side:()=>daySide(), cal:()=>calendar(), pub:()=>pubBox(), live:()=>liveHTML(), phone:()=>phoneHTML(), prof:()=>profHTML(), now:()=>clock(S.t),
  month:()=>`${MON[+ym.slice(5)-1]} ${ym.slice(0,4)}`,
  year:()=>MON.map((m,n)=>`<button class="${ym==='2027-'+pad(n+1)?'on':''}" data-ym="2027-${pad(n+1)}">${m.slice(0,3)}<small>${busy(n)}</small></button>`).join(''),
@@ -87,16 +119,20 @@ const V={
 const open=new Set(['sculpture','painting','simple']);
 const put=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}};
 function draw(){
- const f=document.activeElement,k=f&&['data-add','data-q','data-qi','data-o','data-day','data-app','data-ok','id'].map(a=>f.getAttribute?.(a)&&`[${a}="${CSS.escape(f.getAttribute(a))}"]${f.dataset.n?`[data-n="${f.dataset.n}"]`:''}`).find(Boolean);
+ const f=document.activeElement,k=f&&['data-add','data-q','data-qi','data-o','data-day','data-app','data-ok','data-gs','data-wn','data-wi','id'].map(a=>f.getAttribute?.(a)&&`[${a}="${CSS.escape(f.getAttribute(a))}"]${f.dataset.n?`[data-n="${f.dataset.n}"]`:''}`).find(Boolean);
  $$('[data-v]').forEach(e=>put(e,V[e.dataset.v]()));
  $$('[data-g]').forEach(e=>put(e,MENU.find(g=>g.id===e.dataset.g).items.map(card).join('')));
  $$('[data-i]').forEach(e=>put(e,e.dataset.i.split(' ').map(x=>card(IT[x])).join('')));
  $$('[data-art]').forEach(e=>e._h||put(e,ART[e.dataset.art](e.dataset.im)));
  const s=sums();$$('.tot').forEach(e=>e.textContent=s.l.length?`Your event ${$$$(Math.round(s.total))}`:'Build your event');
- if(k&&!document.contains(f))$(k)?.focus();
+ if(f&&!document.contains(f))(k?$(k):f.name?$(`[name="${f.name}"][value="${f.value}"]`):null)?.focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b)return;const D=b.dataset;
  if(b.matches('.mb')){const n=$('nav').classList.toggle('open');b.setAttribute('aria-expanded',n)}
+ if(D.gs)go(D.gs);
+ if(D.wn){S.win.n=Math.min(500,Math.max(1,(S.win.n===1&&+D.wn>0?0:S.win.n)+ +D.wn));winSync()}
+ if('winadd' in D){const on=S.c.snap;set('snap',on?0:S.win.n);toast(on?'Removed from your event':'Snap and Win added')}
+ if('winreset' in D){G={step:0,used:0,who:0,item:'',pic:'',tab:'mine',log:[]};draw()}
  if(D.add){const on=S.c[D.add];set(D.add,on?0:1);toast(on?'Removed from your event':`${IT[D.add].n} added`)}
  if(D.del)set(D.del,0);
  if(D.q)set(D.q,S.c[D.q].q+ +D.n);
@@ -117,6 +153,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,summary')
 let play=0;
 document.addEventListener('toggle',e=>{const id=e.target.id||'';if(id.startsWith('g-'))e.target.open?open.add(id.slice(2)):open.delete(id.slice(2))},true);
 document.addEventListener('change',e=>{const t=e.target,D=t.dataset;if(D.o){pick[D.o]=+t.value;if(S.c[D.o])S.c[D.o].o=+t.value;save()} if(D.qi)set(D.qi,Math.floor(+t.value)||0);
+ if(D.wi){const l=GIFTS.map(g=>g[0]).filter(k=>k===D.wi?t.checked:S.win.items.includes(k));if(l.length){S.win.items=l;G.step=0;winSync()}else{t.checked=true;toast('Keep at least one gift')}}
+ if(t.id==='wn'){S.win.n=Math.min(500,Math.max(1,Math.floor(+t.value)||1));winSync()} if(t.name?.startsWith('w-')){S.win[t.name.slice(2)]=t.value;G.step=0;winSync()}
  if(t.id==='pub'){S.pub=t.checked;save();toast(t.checked?'Public, together with Sandman':'Private')} if(t.id==='until'&&t.value){S.until=t.value;save()} if(t.name==='after'){S.after=t.value;save()} });
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='time'){S.t=+t.value;save()} if(t.id==='brand'){S.brand=t.value.slice(0,60);save()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='shot'){const v=f.elements[0].value.trim();if(v){S.shots.push(v.slice(0,120));f.reset();save();toast('Sandman sees your wish')}} if(f.id==='join'){const c=f.elements[0].value.replace(/\D/g,'');if(c.length===6)location.href=MC.site+'/j/?c='+c;else toast('The code has 6 digits')}});
