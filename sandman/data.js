@@ -88,16 +88,16 @@ const MENU = [
   {id:'artistshirt', n:'Branded shirt for the Sandman', art:'crew', t:'Your logo on the man everyone is filming.', p:95},
   {id:'crewshirts', n:'Branded shirts for the crew', art:'crew', t:'Same design for everyone who helps.', p:45, q:1, u:'shirt'}]},
  {id:'live', n:'Elettro MultiCam services', page:'multicam', t:'What happens on phones and screens, during your event and after.', items:[
-  {id:'dash', n:'Live client dashboard', img:'k-logo', t:'Photos and videos arrive while he is still sculpting. Included with every collection.', p:350},
-  {id:'guestcam', n:'Guests film with you', img:'k-guests', t:'They type a 6-digit code or scan it. You approve what is shown.', p:500},
-  {id:'screen', n:'Live screen at the event', img:'k-half', t:'Guest photos, clips and the build on a big screen.', p:900},
-  {id:'party', n:'Party for your guests', img:'k-night', t:'Shout-outs, games, AR camera and big moments on the Live screen.', p:750},
-  {id:'goodie', n:'Goodie Bag', art:'bag', t:'You pay in advance, and your guests make their own product. For 5 guests.', p:175, q:1, u:'5 guests'},
-  {id:'moderator', n:'Live moderator', img:'k-team', t:'A person who checks every guest post before it is shown. 3 hours.', p:207, q:1, u:'3 hours'},
-  {id:'showdesk', n:'Show desk', img:'duowide', t:'A producer and a moderator run up to 4 screens.', p:1190, q:1, u:'day'},
-  {id:'producer', n:'Producer edit', img:'k-talk', t:'A digital producer works on your videos with you.', p:250, q:1, u:'edit'},
-  {id:'keep', n:'Keep everything for 1 year', img:'octo', t:'All photos and videos stay online for your team.', p:190},
-  {id:'api', n:'In your own app or website', img:'k-team', t:'The live build, videos and products on your pages.', p:2500}]}
+  {id:'dash', n:'Live client dashboard', img:'k-logo', t:'Photos and videos arrive while he is still sculpting. Included with every collection.', p:700},
+  {id:'guestcam', n:'Guests film with you', img:'k-guests', t:'They type a 6-digit code or scan it. You approve what is shown.', p:1000},
+  {id:'screen', n:'Live screen at the event', img:'k-half', t:'Guest photos, clips and the build on a big screen.', p:1800},
+  {id:'party', n:'Party for your guests', img:'k-night', t:'Shout-outs, games, AR camera and big moments on the Live screen.', p:1500},
+  {id:'goodie', n:'Goodie Bag', art:'bag', t:'You pay in advance, and your guests make their own product. For 5 guests.', p:350, q:1, u:'5 guests'},
+  {id:'moderator', n:'Live moderator', img:'k-team', t:'A person who checks every guest post before it is shown. 3 hours.', p:400, q:1, u:'3 hours'},
+  {id:'showdesk', n:'Show desk', img:'duowide', t:'A producer and a moderator run up to 4 screens.', p:2300, q:1, u:'day'},
+  {id:'producer', n:'Producer edit', img:'k-talk', t:'A digital producer works on your videos with you.', p:500, q:1, u:'edit'},
+  {id:'keep', n:'Keep everything for 1 year', img:'octo', t:'All photos and videos stay online for your team.', p:375},
+  {id:'api', n:'In your own app or website', img:'k-team', t:'The live build, videos and products on your pages.', p:5000}]}
 ];
 const IT = {}; MENU.forEach(g=>g.items.forEach(i=>{i.g=g.id; IT[i.id]=i}));
 const PROD = ['books','products']; // 15% off when ordered before the day of the event
