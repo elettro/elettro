@@ -2,7 +2,7 @@
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='sandman-event-1', FRESH=()=>({c:{},d:'',pub:true,until:'',after:'portfolio',brand:'',ok:{},shots:['The logo, up close','The reveal at sunset'],hold:{},t:12.3,app:{},q:{want:[]},win:{n:10,film:'video',how:'first',who:'guest',items:['tee','coffee','poster'],pics:'both'}});
+const KEY='sandman-event-1', FRESH=()=>({c:{},d:'',pub:true,until:'',after:'portfolio',brand:'',ok:{},shots:['The logo, up close','The reveal at sunset'],hold:{},t:12.3,app:{},q:{want:[]},ar:{mode:'scratch',offer:'Free sunset drink',url:''},win:{n:10,film:'video',how:'first',who:'guest',items:['tee','coffee','poster'],pics:'both'}});
 let S=FRESH(); try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const pad=n=>String(n).padStart(2,'0'), iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, day=s=>new Date(s+'T12:00'), plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
 const long=s=>day(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}), short=s=>day(s).toLocaleDateString('en-US',{month:'long',day:'numeric'});
@@ -103,12 +103,36 @@ const go=a=>{const[k,v]=a.split(':'),w=S.win;
  if(k==='more'){G.free=false;G.step=3} if(k==='buy'){G.free=false;G.item=winList()[0][0];G.pic='k-half';G.step=3}
  if(k==='next'){G.who=(G.who+1)%GUESTS.length;G.step=0} draw()};
 
+/* Augmented reality */
+let A={t:'am',on:false,lens:'octohat',logo:true,step:0,left:600,jo:0}, cdown=0;
+const AT={am:['k-before','9 AM','Bare sand'],noon:['k-half','1 PM','Halfway'],pm:['k-tide','5 PM','Finished']};
+const arSee=()=>{const pm=A.t==='pm';return`<div class="seg">${Object.entries(AT).map(([k,v])=>`<button class="${A.t===k?'on':''}" data-at="${k}" aria-pressed="${A.t===k}">${v[1]}<span class="hs">, ${v[2].toLowerCase()}</span></button>`).join('')}</div>
+<div class="vf ${A.on?'on':''}"><img src="img/${pm?'k-night':AT[A.t][0]}.jpg" alt="${AT[A.t][2]}">${A.on?(pm?`<div class="alive"><i class="eye"></i>${[['12%','62%','Meet the artist'],['63%','20%','Watch it grow'],['60%','76%',esc(offer())]].map(x=>`<span class="hot" style="left:${x[0]};top:${x[1]}">${x[2]}</span>`).join('')}<b class="brandup">${esc(brand())}</b>${Array.from({length:16},(_,i)=>`<i class="bub" style="left:${(i*41)%96}%;width:${8+i%5*5}px;animation-delay:${(i%8)*.45}s"></i>`).join('')}</div>`:`<div class="ghost"><img src="img/k-tide.jpg" alt="The finished sculpture, shown on the sand"></div><i class="beam"></i>`):'<i class="cr"></i>'}
+<span class="chip">${A.on?(pm?'It’s alive':'This is how it will look at 5 PM'):'Point your phone here'}</span><button class="b" data-arscan>${A.on?'Put the phone down':'Scan it'}</button></div>`};
+const MODE={scratch:['Scratch for an offer','Everyone who scans gets a scratch card with your offer.'],hour:['A winner every hour','One guest an hour gets 10 minutes to make a product, free. You pre-pay it.'],shop:['Straight to your products','Guests see your products and buy in your own shop.']};
+const site=()=>(S.ar.url.trim().replace(/^https?:\/\//i,'')||'solmararesorts.com/welcome'), offer=()=>S.ar.offer.trim()||'Free sunset drink';
+const arMode=()=>`<div class="opt" style="grid-template-columns:1fr">${Object.entries(MODE).map(([k,v])=>`<label><input type="radio" name="ar-mode" value="${k}" ${S.ar.mode===k?'checked':''}> <b style="display:inline">${v[0]}</b><small>${v[1]}</small></label>`).join('')}</div>`;
+const mmss=n=>`${Math.floor(n/60)}:${pad(n%60)}`;
+const arPhone=()=>{const m=S.ar.mode,b=(a,t,c='')=>`<button class="b ${c}" data-as="${a}">${t}</button>`,go=t=>`<button class="b" data-as="site">${t}</button><p class="to">${esc(site())}</p>`;
+ if(A.step===0)return`<img class="full" src="img/k-half.jpg" alt=""><div class="sign"><b>${esc(brand())}</b><img src="img/qr-offer.svg" alt="QR code for this page"><span>${m==='hour'?'One winner every hour':m==='shop'?'Scan to see more':'Scan and scratch'}</span></div><div class="gb">${b('scan','Scan the code')}</div>`;
+ if(m==='scratch')return`<div class="gc cen"><p>${esc(brand())} has something for you</p><h3>${A.step===2?'You got it':'Scratch the card'}</h3><div class="scard"><div><b>${esc(offer())}</b><small>Show this at the bar today</small></div>${A.step===2?'':'<canvas id="scratch" width="560" height="360" aria-label="Scratch card"></canvas>'}</div>${A.step===2?go('Sign up and claim it'):b('open','Open it without scratching','o')}</div>`;
+ if(m==='hour')return A.step===1?`<div class="gc cen"><h3 style="font-size:44px">You’re the 2&nbsp;PM winner!</h3><div class="big3">${ART.tee('k-night')}</div><p>Make your own shirt in the next 10 minutes, and it’s free.</p>${b('make','Start, 10 minutes')}</div>`:`<div class="gc cen"><p>Your free shirt</p><div class="clk" id="clk">${mmss(A.left)}</div><div class="big3">${ART.tee(A.pic||'k-night')}</div><div class="gp">${['k-night','k-guests','octo','k-drone'].map(p=>`<button data-as="pic:${p}" class="${(A.pic||'k-night')===p?'on':''}" aria-label="Use this photo"><img src="img/${p}.jpg" alt=""></button>`).join('')}</div>${go('Order it free')}</div>`;
+ return`<div class="gc"><h3>From ${esc(brand())}</h3>${[['k-can','Sea Blue, 12 pack','$24'],['ar-boss','Beach shades','$39'],['surf','Weekend by the sea','from $420']].map(p=>`<button class="pk" data-as="site"><span class="art"><img src="img/${p[0]}.jpg" alt=""></span><b>${p[1]}</b><span>${p[2]}</span></button>`).join('')}<p class="to">Every button opens your own shop, ${esc(site())}</p></div>`};
+const arTry=()=>{const l=LENS.find(x=>x[0]===A.lens);return`<div class="try"><div class="shot ${A.logo?'fr':''}"><img src="img/ar-${A.lens}.jpg" alt="A guest on the beach with the ${l[1]} overlay">${A.logo?`<b>${esc(brand())}</b><span>Built in a day</span>`:''}</div><div>${['Made for sand art','Any event','Holidays'].map(g=>`<h3>${g}</h3><div class="chips">${LENS.filter(x=>x[2]===g).map(x=>`<button class="chipb ${x[0]===A.lens?'on':''}" data-lens="${x[0]}" aria-pressed="${x[0]===A.lens}">${x[1]}</button>`).join('')}</div>`).join('')}<label class="fr1"><input type="checkbox" id="arlogo" ${A.logo?'checked':''}> Your name in the frame</label></div></div>`};
+const JO=[['Look into the camera','You are the Sandman, with his logo over your head.'],['Open your mouth','SAND SAND SAND bounces out on both sides.'],['Tilt your head','The logo tips, and sand pours out of it.']];
+const arJosh=()=>`<div class="jo">${JO.map((x,i)=>`<button class="${A.jo===i?'on':''}" data-jo="${i}" aria-pressed="${A.jo===i}"><b>${x[0]}</b>${x[1]}</button>`).join('')}</div>`;
+const arGo=a=>{const[k,v]=a.split(':');if(k==='scan')A.step=1;if(k==='open')A.step=2;if(k==='pic')A.pic=v;if(k==='site')toast('Opens '+site());
+ if(k==='make'){A.step=2;A.left=600;clearInterval(cdown);cdown=setInterval(()=>{A.left=Math.max(0,A.left-1);const e=$('#clk');if(e)e.textContent=mmss(A.left);if(!e||!A.left)clearInterval(cdown)},1000)}draw()};
+const foil=()=>{const c=$('#scratch');if(!c||c._on)return;c._on=1;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,560,360);g.addColorStop(0,'#f1dcae');g.addColorStop(1,'#c99b5c');x.fillStyle=g;x.fillRect(0,0,560,360);for(let i=0;i<2600;i++){x.fillStyle=i%2?'rgba(120,80,35,.3)':'rgba(255,246,220,.6)';x.fillRect(Math.random()*560,Math.random()*360,2.4,2.4)}
+ x.fillStyle='#6b4a22';x.font='64px Anton';x.textAlign='center';x.fillText('SCRATCH',280,200);x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=74;let n=0,p=0;const at=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)*560/b.width,(e.clientY-b.top)*360/b.height]};
+ c.onpointerdown=e=>{p=at(e);c.setPointerCapture(e.pointerId)};c.onpointerup=()=>p=0;c.onpointermove=e=>{if(!p)return;const q=at(e);x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke();p=q;if(++n%8===0){const d=x.getImageData(0,0,560,360).data;let o=0;for(let i=3;i<d.length;i+=160)o+=d[i]<90;if(o>d.length/160*.5){A.step=2;draw()}}}};
+
 /* every page draws only the parts it has */
 const covers=['surf','octo','k-night','f1','lexus']; let cv=0;
 const sendBox=()=>{const t=encodeURIComponent(plain()),mail=`mailto:SandmanBeachArt@gmail.com?subject=${encodeURIComponent('Quote for '+(S.brand.trim()||'my event'))}&body=${t}`;const p=$('#plain');if(p)p.textContent=plain();return`<div class="row"><a class="b" href="${mail}">Email it</a><a class="b o" href="sms:+19547368353?&body=${t}">Text it</a><button class="b o" data-copy>Copy it</button></div>`};
 const V={
  qsend:()=>sendBox(), qdate:()=>S.d?`<b>${long(S.d)}</b> <a href="dates.html">Change the day</a>`:'Know the day? <a href="dates.html">See if it is open</a>',
- wset:()=>winSetup(), wphone:()=>winPhone(), wscreen:()=>winScreen(),
+ arsee:()=>arSee(), armode:()=>arMode(), arphone:()=>arPhone(), artry:()=>arTry(), arjosh:()=>arJosh(), wset:()=>winSetup(), wphone:()=>winPhone(), wscreen:()=>winScreen(),
  sum:()=>sumHTML(), side:()=>daySide(), cal:()=>calendar(), pub:()=>pubBox(), live:()=>liveHTML(), phone:()=>phoneHTML(), prof:()=>profHTML(), now:()=>clock(S.t),
  month:()=>`${MON[+ym.slice(5)-1]} ${ym.slice(0,4)}`,
  year:()=>MON.map((m,n)=>`<button class="${ym==='2027-'+pad(n+1)?'on':''}" data-ym="2027-${pad(n+1)}">${m.slice(0,3)}<small>${busy(n)}</small></button>`).join(''),
@@ -125,17 +149,20 @@ const V={
 const open=new Set(['sculpture','painting','simple']);
 const put=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}};
 function draw(){
- const f=document.activeElement,k=f&&['data-add','data-q','data-qi','data-o','data-day','data-app','data-ok','data-gs','data-wn','data-wi','id'].map(a=>f.getAttribute?.(a)&&`[${a}="${CSS.escape(f.getAttribute(a))}"]${f.dataset.n?`[data-n="${f.dataset.n}"]`:''}`).find(Boolean);
+ const f=document.activeElement,k=f&&['data-add','data-q','data-qi','data-o','data-day','data-app','data-ok','data-gs','data-at','data-as','data-lens','data-jo','data-wn','data-wi','id'].map(a=>f.getAttribute?.(a)&&`[${a}="${CSS.escape(f.getAttribute(a))}"]${f.dataset.n?`[data-n="${f.dataset.n}"]`:''}`).find(Boolean);
  $$('[data-v]').forEach(e=>put(e,V[e.dataset.v]()));
  $$('[data-g]').forEach(e=>put(e,MENU.find(g=>g.id===e.dataset.g).items.map(card).join('')));
  $$('[data-i]').forEach(e=>put(e,e.dataset.i.split(' ').map(x=>card(IT[x])).join('')));
  $$('[data-art]').forEach(e=>e._h||put(e,ART[e.dataset.art](e.dataset.im)));
+ foil();
  const s=sums();$$('.tot').forEach(e=>e.textContent=s.l.length?`Your event ${$$$(Math.round(s.total))}`:'Build your event');
  if(f&&!document.contains(f))(k?$(k):f.name?$(`[name="${f.name}"][value="${f.value}"]`):null)?.focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b)return;const D=b.dataset;
  if(b.matches('.mb')){const n=$('nav').classList.toggle('open');b.setAttribute('aria-expanded',n)}
  if(D.gs)go(D.gs);
+ if(D.at){A.t=D.at;A.on=false;draw()} if('arscan' in D){A.on=!A.on;draw()} if(D.lens){A.lens=D.lens;draw()} if(D.as)arGo(D.as); if('arreset' in D){A.step=0;draw()}
+ if(D.jo){A.jo=+D.jo;$('#josh').src=`img/ar-josh${A.jo+1}.jpg`;draw()}
  if(D.wn){S.win.n=Math.min(500,Math.max(1,(S.win.n===1&&+D.wn>0?0:S.win.n)+ +D.wn));winSync()}
  if('winadd' in D){const on=S.c.snap;set('snap',on?0:S.win.n);toast(on?'Removed from your event':'Snap and Win added')}
  if('winreset' in D){G={step:0,used:0,who:0,item:'',pic:'',tab:'mine',log:[]};draw()}
@@ -161,13 +188,15 @@ document.addEventListener('toggle',e=>{const id=e.target.id||'';if(id.startsWith
 document.addEventListener('change',e=>{const t=e.target,D=t.dataset;if(D.o){pick[D.o]=+t.value;if(S.c[D.o])S.c[D.o].o=+t.value;save()} if(D.qi)set(D.qi,Math.floor(+t.value)||0);
  if(D.wi){const l=GIFTS.map(g=>g[0]).filter(k=>k===D.wi?t.checked:S.win.items.includes(k));if(l.length){S.win.items=l;G.step=0;winSync()}else{t.checked=true;toast('Keep at least one gift')}}
  if(t.id==='wn'){S.win.n=Math.min(500,Math.max(1,Math.floor(+t.value)||1));winSync()} if(t.name?.startsWith('w-')){S.win[t.name.slice(2)]=t.value;G.step=0;winSync()}
+ if(t.name==='ar-mode'){S.ar.mode=t.value;A.step=0;save()} if(t.id==='arlogo'){A.logo=t.checked;draw()}
  if(t.name?.startsWith('q-')){const k=t.name.slice(2);S.q[k]=k==='want'?$$('[name=q-want]:checked').map(x=>x.value):t.value;save()}
  if(t.id==='pub'){S.pub=t.checked;save();toast(t.checked?'Public, together with Sandman':'Private')} if(t.id==='until'&&t.value){S.until=t.value;save()} if(t.name==='after'){S.after=t.value;save()} });
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='time'){S.t=+t.value;save()} if(t.dataset.q){S.q[t.dataset.q]=t.value;save()} if(t.id==='brand'){S.brand=t.value.slice(0,60);save()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='time'){S.t=+t.value;save()} if(t.dataset.ar){S.ar[t.dataset.ar]=t.value;save()} if(t.dataset.q){S.q[t.dataset.q]=t.value;save()} if(t.id==='brand'){S.brand=t.value.slice(0,60);save()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='shot'){const v=f.elements[0].value.trim();if(v){S.shots.push(v.slice(0,120));f.reset();save();toast('Sandman sees your wish')}} if(f.id==='join'){const c=f.elements[0].value.replace(/\D/g,'');if(c.length===6)location.href=MC.site+'/j/?c='+c;else toast('The code has 6 digits')}});
 document.addEventListener('click',e=>{const d=$('nav details[open]');if(d&&!d.contains(e.target))d.open=false});
 $$('[data-mc]').forEach(a=>{a.href=MC.site+a.dataset.mc;a.target='_blank';a.rel='noopener'});
 const fillQ=()=>{$$('[data-q]').forEach(x=>x.value=S.q[x.dataset.q]||'');$$('[name^=q-]').forEach(x=>{const v=S.q[x.name.slice(2)];x.checked=Array.isArray(v)?v.includes(x.value):v===x.value})};fillQ();
+$$('[data-ar]').forEach(x=>x.value=S.ar[x.dataset.ar]);
 const bi=$('#brand');if(bi)bi.value=S.brand;const ti=$('#time');if(ti)ti.value=S.t;
 if(location.hash.startsWith('#g-')){open.clear();open.add(location.hash.slice(3))}
 draw();

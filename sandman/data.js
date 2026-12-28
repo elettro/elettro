@@ -88,6 +88,15 @@ const MENU = [
   {id:'flag', n:'Tall wind flag', art:'flag', t:'Next to the sculpture, printed on both sides.', p:450, q:1, u:'flag'},
   {id:'artistshirt', n:'Branded shirt for the Sandman', art:'crew', t:'Your logo on the man everyone is filming.', p:95},
   {id:'crewshirts', n:'Branded shirts for the crew', art:'crew', t:'Same design for everyone who helps.', p:45, q:1, u:'shirt'}]},
+ {id:'ar', n:'Augmented reality', page:'ar', t:'Guests point a phone at the sand, and it comes alive. No app to install.', items:[
+  {id:'arfinish', n:'The sculpture comes alive', img:'k-night', t:'Guests scan it, and it moves, glows and tells your story.', o:[['The finished piece',4500],['All day, 3 stages',8500]]},
+  {id:'arsee', n:'See it before it is there', img:'k-before', t:'In the morning, the phone shows the finished sculpture on the bare sand.', p:5500},
+  {id:'arqr', n:'Scan and scratch', img:'ar-sign', t:'One code on the beach sign, a scratch card with your offer, then your own sign-up page.', p:3500},
+  {id:'arhour', n:'A winner every hour', img:'k-guests', t:'One guest an hour gets 10 minutes to make a free product. You pre-pay the gifts in Snap and Win.', p:1800},
+  {id:'arshop', n:'Your products in AR', img:'k-can', t:'Guests see your products on the sand, with a button to your own shop.', p:2800},
+  {id:'overlay', n:'Custom AR overlay', img:'ar-octohat', t:'A hat, mask or frame made for your brand.', p:1800, q:1, u:'overlay'},
+  {id:'archar', n:'Custom AR character', img:'ar-josh2', t:'A drawn character with its own moves and sounds.', p:3500, q:1, u:'character'},
+  {id:'argame', n:'AR game with your brand', img:'ar-discohead', t:'Guests catch your product with their face. The score goes to the Live screen.', p:6500}]},
  {id:'live', n:'Elettro MultiCam services', page:'multicam', t:'What happens on phones and screens, during your event and after.', items:[
   {id:'dash', n:'Live client dashboard', img:'k-logo', t:'Photos and videos arrive while he is still sculpting. Included with every collection.', p:700},
   {id:'guestcam', n:'Guests film with you', img:'k-guests', t:'They type a 6-digit code or scan it. You approve what is shown.', p:1000},
@@ -133,3 +142,6 @@ const DAY=[[8.3,'k-before','The teaser','10 s video'],[9.5,'carve','The first cu
 const GIFTS=[['tee','T-shirt',35],['coffee','Coffee, 12 oz bag',39.99],['poster','Poster, 18 × 24 in',34.98],['book','Softcover photo book',45]];
 const SHOTS=[['k-night',48,'Ana'],['octo',41,'Luis'],['k-drone',37,'Chris'],['surf',29,'Priya'],['k-hands',22,'Tom'],['k-guests',18,'Jo'],['duo',15,'Sam'],['k-tide',11,'Kim']];
 const GUESTS=['Maya','Diego','Grace','Omar','Lena','Marcus','Ivy','Noah','Rosa','Eli'];
+
+// AR page: overlays guests can try. [picture, name, group]
+const LENS=[['sandcastle','Sandcastle crown','Made for sand art'],['octohat','Octopus hat','Made for sand art'],['pirate','Pirate','Any event'],['dino','Dino','Any event'],['boss','VIP','Any event'],['masquerade','Masquerade','Any event'],['discohead','Disco head','Any event'],['santa','Santa','Holidays'],['reindeer','Reindeer','Holidays']];
