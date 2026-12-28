@@ -4,10 +4,10 @@ const MENU = [
  {id:'sculpture', n:'Sand sculpture', page:'art', t:'Carved by hand on your beach, at your venue or on a table.', items:[
   {id:'beach', n:'Beach sculpture', img:'surf', t:'Built from the sand on your beach, with your logo or your idea.', o:[['Small, about 4 ft',2500],['Medium, about 6 ft',5000],['Showpiece, 7 ft or more',12000]]},
   {id:'anywhere', n:'Sculpture away from the beach', img:'mville', t:'We bring the sand to your hotel, mall, lobby or trade show.', o:[['Small, 5 tons',6500],['Medium, 10 tons',9500],['Showpiece, 20 tons or more',15000]]},
-  {id:'tabletop', n:'Table top sculpture', img:'tabletop', t:'A sculpture on a stand. Works very well indoors.', o:[['One sided',1500],['Seen from all sides',2500]]},
-  {id:'proposal', n:'Marriage proposal', img:'proposal', t:'The big question, carved in sand and ready at sunset.', o:[['Classic',1500],['With lanterns and seats',2400]]},
-  {id:'wedding', n:'Wedding sculpture', img:'wedding', t:'Your names, your date and your own design.', o:[['Classic',2500],['Large',4500]]},
-  {id:'dining', n:'Dining and seating', img:'dining', t:'Sofas and a table made of sand, set for dinner.', o:[['For 2',2200],['For 8',4500]]},
+  {id:'tabletop', n:'Table top sculpture', img:'tabletop', t:'A sculpture on a stand. Works very well indoors.', o:[['One sided',1500],['Seen from all sides',3000]]},
+  {id:'proposal', n:'Marriage proposal', img:'proposal', t:'The big question, carved in sand and ready at sunset.', o:[['Classic',1500],['Classic Plus, with lanterns and seats',2950]]},
+  {id:'wedding', n:'Wedding sculpture', img:'wedding', t:'Your names, your date and your own design.', o:[['Classic',3000],['Large',7500]]},
+  {id:'dining', n:'Dining and seating', img:'dining', t:'Sofas and a table made of sand, set for dinner.', o:[['For 2',2400],['For 8',4900]]},
   {id:'ground', n:'Ceremonial ground breaking', img:'ground', t:'A sculpted wall with your logo, ready for the shovels.', o:[['Single wall',4500],['Wide wall, 30 ft',8500]]}]},
  {id:'painting', n:'Sand painting and murals', page:'art', t:'Your logo or your picture, painted by hand.', items:[
   {id:'logo', n:'Logo sand painting', img:'pepsi', t:'Your logo in full color on the beach, big enough for a group photo.', o:[['20 ft wide',2500],['40 ft wide',4800],['80 ft wide',9000]]},
@@ -15,18 +15,18 @@ const MENU = [
   {id:'aerial', n:'Aerial sand art', img:'vv', t:'Made to be seen from a drone, a balcony or a plane.', o:[['One lot of beach',4500],['Giant',9500]]},
   {id:'mural', n:'Custom mural', img:'mural', t:'Hand painted on your wall, indoors or outside.', o:[['Up to 80 sq ft',3500],['Up to 200 sq ft',7500],['Whole building side',15000]]}]},
  {id:'lessons', n:'Lessons and team days', page:'art', t:'Everybody gets sand on their hands.', items:[
-  {id:'family', n:'Family sculpting lesson', img:'family', t:'Learn the tricks from the Sandman. Tools included.', o:[['Up to 6 people, 2 hours',600],['Up to 12 people, 2 hours',950]]},
-  {id:'clinic', n:'Team clinic and competition', img:'clinic', t:'Teams learn, build and compete. He is the judge.', o:[['Up to 30 people',2500],['Up to 80 people',4500],['Up to 150 people',7500]]}]},
+  {id:'family', n:'Family sculpting lesson', img:'family', t:'Learn the tricks from the Sandman, tools included. The first 2 hours are $400 an hour, every hour after that is $300. In 3 hours you build a castle, in 5 a family showpiece.', o:[['2 hours',800],['3 hours, save $100',1100],['4 hours, save $200',1400],['5 hours, save $300',1700]]},
+  {id:'clinic', n:'Team clinic and competition', img:'clinic', t:'Teams learn, build and compete. He is the judge.', o:[['Up to 30 people',2500],['Up to 80 people',4500],['Up to 150 people',9750]]}]},
  {id:'bigger', n:'Add to the art', page:'art', t:'Extras for any sculpture or painting.', items:[
   {id:'color', n:'Sculpture with color', img:'vikings', t:'Painted by hand, on top of the carving.', p:750},
   {id:'lights', n:'Lights for the night', img:'lexus', t:'Light lines or spots, so it shines after dark.', p:850},
-  {id:'extraday', n:'Extra sculpting day', img:'carve', t:'More size and more detail.', p:1500, q:1, u:'day'},
-  {id:'second', n:'Second sculptor', img:'united', t:'For tight schedules and very large pieces.', p:1200, q:1, u:'day'},
+  {id:'extraday', n:'Extra sculpting day', img:'carve', t:'More size and more detail.', p:2500, q:1, u:'day'},
+  {id:'second', n:'Second sculptor', img:'united', t:'For tight schedules and very large pieces.', p:1500, q:1, u:'day'},
   {id:'touchup', n:'Touch-up visit', img:'gym', t:'He comes back and makes it look new again.', p:600, q:1, u:'visit'},
-  {id:'travel', n:'Travel outside South Florida', img:'easter', t:'He has worked as far as Grand Cayman.', o:[['Florida',650],['Rest of the US',1900],['Outside the US',3500]]}]},
- {id:'simple', n:'Simple photos and videos', page:'packages', t:'Taken by the Sandman himself. You only say how many.', items:[
-  {id:'sphotos', n:'Photos by the Sandman', img:'espn', t:'While he works, and of the finished piece.', p:75, q:1, u:'5 photos'},
-  {id:'svideos', n:'Short videos by the Sandman', img:'gym', t:'Up to 30 seconds each, ready to post.', p:150, q:1, u:'video'}]},
+  {id:'travel', n:'Travel outside South Florida', img:'easter', t:'He has worked as far as Grand Cayman.', o:[['Florida',650],['Rest of the US, minimum',3500,1],['Outside the US, minimum',5750,1]]}]},
+ {id:'simple', n:'Simple photos and videos', page:'packages', t:'Taken by the Sandman himself while he works. One price for the set.', items:[
+  {id:'sphotos', n:'Photos from the Sandman', img:'espn', t:'About 10 to 15 photos, while he works and of the finished piece.', p:250},
+  {id:'svideos', n:'Video clips from the Sandman', img:'gym', t:'1 to 4 short videos, ready to post.', p:450}]},
  {id:'collections', n:'Content collections', page:'content', t:'A planned set for your brand, filmed with several cameras. Choose one.', one:1, items:[
   {id:'social', n:'Social', img:'k-hands', t:'Weeks of posts from one day.', p:1750},
   {id:'brand', n:'Brand', img:'k-team', t:'Posts, your website and your screens.', p:3500},
@@ -122,7 +122,7 @@ const ROWS=[['Vertical clips for social','6','12','20'],['Watch it grow','Vertic
 
 // Ready-made examples. [item, size, how many]
 const SETS=[
- {n:'Logo on the beach',img:'bcs',t:'A painted logo for the group photo. Simple photos, done.',i:[['logo',0],['sphotos',0,2],['svideos',0,1]]},
+ {n:'Logo on the beach',img:'bcs',t:'A painted logo for the group photo. Simple photos, done.',i:[['logo',0],['sphotos'],['svideos']]},
  {n:'Launch day',img:'lexus',t:'A sculpture with your brand, a month of posts, and gifts for the team.',i:[['beach',1],['lights'],['brand'],['flag',0,2],['crewshirts',0,6],['hc11',0,10]]},
  {n:'The full Sandman experience',img:'switch',t:'Showpiece, campaign, music and a concert at the end.',i:[['beach',2],['campaign'],['library'],['duo'],['filmshow'],['guestcam'],['flag',0,2],['artistshirt'],['hc11',0,25],['tee',0,60],['coffee',0,100]]}
 ];
