@@ -164,6 +164,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,summary')
  if(b.matches('.mb')){const n=$('nav').classList.toggle('open');b.setAttribute('aria-expanded',n)}
  if(D.gs)go(D.gs);
  if(D.at){A.t=D.at;A.on=false;draw()} if('arscan' in D){A.on=!A.on;draw()} if(D.lens){A.lens=D.lens;draw()} if(D.as)arGo(D.as); if('arreset' in D){A.step=0;draw()}
+ if(D.c3){const w=b.closest('.c3');w.dataset.c=D.c3;$$('[data-c3]',w).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})}
  if(D.jo){A.jo=+D.jo;$('#josh').src=`img/ar-josh${A.jo+1}.jpg`;draw()}
  if(D.wn){S.win.n=Math.min(500,Math.max(1,(S.win.n===1&&+D.wn>0?0:S.win.n)+ +D.wn));winSync()}
  if('winadd' in D){const on=S.c.snap;set('snap',on?0:S.win.n);toast(on?'Removed from your event':'Snap and Win added')}
