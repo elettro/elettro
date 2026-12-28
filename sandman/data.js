@@ -78,9 +78,10 @@ const MENU = [
   {id:'hc11', n:'Hardcover, 11.5 × 8.5 in', bk:1, t:'The one most people keep on the table.', p:60, q:1, u:'book', real:1},
   {id:'hc14', n:'Large hardcover, 14 × 10.5 in', bk:2, t:'For the owner, the lobby and the boss.', p:70, q:1, u:'book', real:1},
   {id:'sc11', n:'Softcover, 11.25 × 8.25 in', bk:3, t:'Light, for guests and partners.', p:45, q:1, u:'book', real:1}]},
- {id:'products', n:'Shirts, coffee and prints', page:'gear', t:'With the photos and videos of your day. Free US shipping on shirts, books and coffee.', items:[
+ {id:'products', n:'Shirts, coffee, prints and giveaways', page:'gear', t:'With the photos and videos of your day. Free US shipping on shirts, books and coffee.', items:[
   {id:'tee', n:'T-shirt', art:'tee', t:'Your picture on the front, S to 5XL.', p:35, q:1, u:'shirt', real:1},
   {id:'coffee', n:'Coffee, 12 oz bag', art:'bag', t:'Your own label, front and back.', p:39.99, q:1, u:'bag', real:1},
+  {id:'snap', n:'Snap and Win gifts', img:'k-guests', t:'Pre-paid gifts for the first guests who film your sculpture. You set the number and the items.', q:1, u:'winner', real:1, dyn:1, link:'snap-and-win.html'},
   {id:'poster', n:'Poster, 18 × 24 in', art:'poster', t:'The finished piece, ready to frame. Shipping $4.99.', p:29.99, q:1, u:'poster', real:1},
   {id:'canvas', n:'Canvas, 16 × 20 in', art:'poster', t:'For the office wall or the lobby. Shipping $7.99.', p:69.99, q:1, u:'canvas', real:1}]},
  {id:'gear', n:'Your brand on the beach', page:'gear', t:'Seen by everyone who walks by, and in every photo. Approve 8 to 14 days before.', items:[
@@ -127,3 +128,8 @@ const MON=['January','February','March','April','May','June','July','August','Se
 const MC={site:'https://dev.multicam.elettro.com',handle:''};
 // What lands on the client's dashboard on the day: [time, picture, title, kind]
 const DAY=[[8.3,'k-before','The teaser','10 s video'],[9.5,'carve','The first cuts','5 photos'],[10.9,'k-hands','Sand in slow motion','12 s video'],[11.7,'k-half','Halfway there','15 s video'],[12.2,'k-logo','Your logo appears','20 s video'],[13.1,'k-guests','Guest reactions','20 s video'],[14.5,'k-talk','A word from the artist','45 s video'],[15.4,'k-can','Your product on the sand','15 s video'],[16.6,'k-team','Your team with the piece','6 photos'],[17.8,'k-night','The reveal','30 s video'],[18.5,'switch','From sand to song','45 s video'],[19.7,'duo','Acoustic Duo, first song','1 song']];
+
+// Snap and Win: what a guest can win (price with shipping) and the photos they can use. likes = sample numbers
+const GIFTS=[['tee','T-shirt',35],['coffee','Coffee, 12 oz bag',39.99],['poster','Poster, 18 × 24 in',34.98],['book','Softcover photo book',45]];
+const SHOTS=[['k-night',48,'Ana'],['octo',41,'Luis'],['k-drone',37,'Chris'],['surf',29,'Priya'],['k-hands',22,'Tom'],['k-guests',18,'Jo'],['duo',15,'Sam'],['k-tide',11,'Kim']];
+const GUESTS=['Maya','Diego','Grace','Omar','Lena','Marcus','Ivy','Noah','Rosa','Eli'];
