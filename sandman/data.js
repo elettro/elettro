@@ -62,6 +62,13 @@ const MENU = [
   ['above','From above','vv','5 photos',300],['product','Your product','k-can','8 photos',350],['guests','Your guests','duowide','15 photos',300],['hands','Hands and tools','k-logo','5 photos',150],
   ['paint','Paintings and murals','mural','5 photos',150],['singer','The singer','close','8 photos',250],['wide','The wide view','f1','5 photos',150],['hours','Hour by hour set','k-before|k-half','12 photos',300]
  ].map(a=>({id:'p-'+a[0],n:a[1],img:a[2],t:a[3],p:a[4]}))},
+ {id:'cam', n:'360 Cam', page:'360-cam', t:'A robot camera in the middle of your event. It turns all the way around and follows the action by itself.', items:[
+  {id:'camfollow', n:'Follow the Sandman', img:'cam-follow', t:'The camera turns with him while he digs, carves and talks. You get a making-of film with him always in the picture.', p:750},
+  {id:'camspin', n:'Same spin, every hour', img:'cam-spin', t:'One slow full turn from the same spot, each hour. The empty beach fills up and the art grows, in one video.', p:500},
+  {id:'camsong', n:'From sand to song', img:'switch', t:'He puts down the shovel and walks to the stage, all in one shot. For events with SAND AND BAND.', p:350},
+  {id:'camcorn', n:'Cornhole cam', img:'cam-corn', t:'It turns to whoever is throwing. You get the best throws, with your brand on both boards.', p:500},
+  {id:'camring', n:'The guest circle', img:'cam-ring', t:'Friends stand around the camera and cheer while it turns past every face. A 360 party video for each group.', p:750},
+  {id:'camin', n:'Inside the sand', img:'cam-in', t:'The Sandman builds a ring around the camera, and it looks out all day. The sculpture’s own view.', p:950}]},
  {id:'music', n:'Custom music', page:'music', t:'Songs made for your brand, for your social media videos.', items:[
   {id:'song', n:'A song about your brand', img:'studio', t:'Your brand, product or slogan in the words, in the style you like.', p:600, q:1, u:'song'},
   {id:'instr', n:'Music without words', img:'k-hands', t:'Your own sound for clips, screens and ads.', p:350, q:1, u:'track'},
