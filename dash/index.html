@@ -601,8 +601,8 @@ const STATUS = [
     done: { strategy: 1, account: 1, planner: 1, content: 1, copy: 1, plan: 1, api: 1, oauth: 1 },
     note: "Same Meta Business as Instagram; one Meta app will cover both. 2 Reels/day planned." },
   { name: "TikTok", dest: "tiktok", handle: "@stashboxmusic", code: "TT", color: "#22e6ff",
-    done: { strategy: 1, account: 1, planner: 1, content: 1, copy: 1, plan: 1, api: 1, oauth: 1, test: 1 },
-    note: "APPROVED by TikTok 261028. Test posts done via Elettro OS; token refresh + planner tick every 15 min. Public posts with captions unlocked." },
+    done: { strategy: 1, account: 1, planner: 1, content: 1, copy: 1, plan: 1, api: 1, oauth: 1, test: 1, live: 1 },
+    note: "APPROVED 261230: TikTok approved Elettro OS for direct posting. Every checkpoint cleared." },
   { name: "LinkedIn", dest: "linkedin", handle: "Dean Palermo (via Elettro)", code: "in", color: "#4fb3ff",
     done: { strategy: 1, account: 1, planner: 1, content: 1, copy: 1, plan: 1, api: 1, oauth: 1, test: 1, live: 1 },
     note: STATUS_LI_NOTE },
@@ -821,6 +821,7 @@ async function pull() {
       const r = STATUS.find((x) => x.dest === p.destination);
       if (!r) continue;
       if (r.dest === "linkedin" || r.dest === "bluesky" || r.dest === "mastodon" || r.dest === "x") continue; // pinned at 100%: approved and live
+      if (r.dest === "tiktok" && BRAND === "stashbox") continue; // pinned at 100%: approved 261230 (Dean)
       r.done = (r.dest === "snapchat" || r.dest === "substack") ? Object.fromEntries(Object.keys({ ...r.done, ...p.done }).map((k) => [k, Math.max(r.done[k] || 0, p.done[k] || 0)])) : p.done; // Snapchat and Substack: the confirmed account stays a floor
       if (p.handle) r.handle = p.handle;
       if (p.note) r.note = r.dest === "pinterest" ? STATUS_PIN_NOTE : cleanNote(p.note);
