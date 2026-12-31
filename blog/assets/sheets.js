@@ -19,10 +19,21 @@
   show on /blog/qa/ and the QA tile. This site is public: never add a sheet
   that shows a password, join code, scannable QR code or private name.
 
+  Case studies live in CASE_STUDIES below. They are web pages, not one-sheets:
+  each shows as a wide card at the top of /blog/ and of its collection page
+  (/blog/multicam/), in the order listed, and opens its page.
+
   To add a whole new collection, add it to COLLECTIONS and copy any
   folder like /blog/os/ to /blog/<new-id>/, changing the id in its HTML.
 */
 window.ELETTRO_LIBRARY = {
+  CASE_STUDIES: [
+    { id: "randy-bernsen", title: "Randy Bernsen show: 7 cameras, one phone", collection: ["multicam"],
+      page: "/casestudy/multicam/randybernsen/", image: "/casestudy/multicam/randybernsen/img/hero.jpg",
+      pdf: "/casestudy/multicam/randybernsen/randy-bernsen-case-study-en.pdf",
+      languages: [{ code: "he", name: "עברית", page: "/casestudy/multicam/randybernsen/he/" }, { code: "de", name: "Deutsch", page: "/casestudy/multicam/randybernsen/de/" }],
+      date: "2026-12-30", summary: "How 4 GoPros, 2 iPhones and an iPad filmed one concert, started from a mobile phone, with every clip in one event. With a stage map and a 90 second video." }
+  ],
   COLLECTIONS: [
     { id: "os", name: "Elettro OS", color: "#2efd7c",
       tagline: "Autonomous social publishing and the content engine behind it.",

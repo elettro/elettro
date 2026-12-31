@@ -45,6 +45,22 @@
     }).join("");
   }
 
+  // Case studies: wide cards right under the page title, on the hub and on their collection page
+  var studies = (L.CASE_STUDIES || []).filter(function (s) { return !current || inCol(s, current); });
+  var hero = document.querySelector("main > .hero");
+  if (hero && studies.length) {
+    hero.insertAdjacentHTML("afterend", '<section class="studies" aria-labelledby="case-studies"><div class="sec-head"><h2 id="case-studies">Case Studies</h2></div><div class="study-grid">' + studies.map(function (s) {
+      var c = byId[[].concat(s.collection)[0]] || {};
+      return '<article class="study" style="--c:' + (c.color || "") + '"><div class="study-in"><a class="study-pic" href="' + esc(s.page) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(s.image) + '" alt=""></a>' +
+        '<div class="body">' + (current ? "" : '<a class="tag" href="/blog/' + c.id + '/">' + esc(c.name) + "</a>") +
+        '<h3><a href="' + esc(s.page) + '">' + esc(s.title) + "</a></h3><p>" + esc(s.summary) + '</p><div class="actions"><a class="btn primary" href="' + esc(s.page) + '">Open case study</a>' +
+        (s.pdf ? '<a class="btn" href="' + esc(s.pdf) + '" download>PDF</a>' : "") +
+        (s.languages || []).map(function (l) { return '<a class="btn" lang="' + esc(l.code) + '" hreflang="' + esc(l.code) + '" href="' + esc(l.page) + '">' + esc(l.name) + "</a>"; }).join("") +
+        "</div></div></div></article>";
+    }).join("") + "</div></section>");
+    if (location.hash === "#case-studies") document.getElementById("case-studies").scrollIntoView();
+  }
+
   if (current === "qa" && qa) document.documentElement.style.setProperty("--accent", qa.color);
 
   // Sheet grid
