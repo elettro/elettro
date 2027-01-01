@@ -124,3 +124,7 @@ section{padding:26px 0}
 .study .actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
 @container (min-width:760px){.study-in{display:grid;grid-template-columns:55fr 45fr}.study .body{justify-content:center;padding:26px 32px}}
 @media(prefers-reduced-motion:reduce){.study-pic img{transition:none}}
+/* Phones: keep the top menu on one tidy line, with room to tap */
+.top nav a{white-space:nowrap}
+#col-link{gap:12px}
+@media(max-width:640px){.top nav{align-items:center;scrollbar-width:none;gap:2px}.top nav::-webkit-scrollbar{display:none}.top nav a{padding:11px 12px}.crumbs a,.foot a{display:inline-block;padding:8px 0}.hero .btn,.study .btn,.sheet .btn{min-height:42px;display:inline-flex;align-items:center}.sheet .actions{gap:8px}}
