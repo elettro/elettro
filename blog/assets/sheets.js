@@ -40,7 +40,7 @@ window.ELETTRO_LIBRARY = {
       link: { href: "https://os.elettro.com/", label: "Explore Elettro OS" } },
     { id: "multicam", name: "Elettro MultiCam", color: "#81ecff",
       tagline: "Every phone in the room, cut into one multi-cam video.",
-      sections: [{ id: "how-to", name: "How-To" }],
+      sections: [{ id: "concepts", name: "Concepts" }, { id: "how-to", name: "How-To" }],
       link: { href: "/multicam/", label: "Explore MultiCam" } },
     { id: "ar", name: "Elettro AR", color: "#a18eff",
       tagline: "Augmented reality that opens in the camera, no app to install.",
@@ -63,6 +63,9 @@ window.ELETTRO_LIBRARY = {
   ],
 
   SHEETS: [
+    // MultiCam concepts: ideas with their own page, not for sale yet.
+    {"id":"multicam-coffee-year","title":"A Year of Coffee with Stashbox (Concept)","collection":["multicam"],"section":"concepts","page":"/blog/multicam/concept/coffee/subscription/","image":"/blog/multicam/concept/coffee/subscription/coffee-subscription-page-1.jpg","thumb":"/blog/multicam/concept/coffee/subscription/art/sheet-1.jpg","pdf":"/blog/multicam/concept/coffee/subscription/MultiCam-Coffee-Subscription-Two-Pager-v5.pdf","date":"2027-01-01","added":"2027-01-01","summary":"One event becomes 12 coffee labels, a new bag every month. Try the label builder."},
+    {"id":"multicam-coffee-year-randy-bernsen","title":"Randy Bernsen: A Year of Coffee (Concept)","collection":["multicam"],"section":"concepts","page":"/blog/multicam/concept/coffee/subscription/randybernsen/","image":"/blog/multicam/concept/coffee/subscription/randybernsen/randy-bernsen-coffee-page-1.jpg","thumb":"/blog/multicam/concept/coffee/subscription/randybernsen/art/sheet-1.jpg","pdf":"/blog/multicam/concept/coffee/subscription/randybernsen/Randy-Bernsen-Coffee-Subscription-Two-Pager-v1.pdf","date":"2027-01-01","added":"2027-01-01","summary":"One night at Savor Cinema becomes 12 coffee labels, with Savor Cinema branding on every bag."},
     // Stashbox Radio - existing published one-sheets from stashbox.com/radio/blog/.
     {"id":"stashbox-radio-1","title":"Social Factory YouTube","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Social%20Factory%20YouTube.png","date":"2026-08-09","added":"2026-12-22","summary":"A Stashbox Radio one-sheet focused on the Social Factory workflow for YouTube content creation and publishing."},
     {"id":"stashbox-radio-2","title":"Social Factory Process","collection":["stashbox-radio"],"image":"https://stashbox.com/radio/onesheets/Social%20Factory-process.png","date":"2026-08-09","added":"2026-12-22","summary":"A visual one-sheet explaining the Stashbox Radio Social Factory process from content selection through finished social output."},
