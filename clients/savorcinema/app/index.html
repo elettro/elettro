@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Try the Savor Cinema app · A concept from Elettro OS</title>
+<meta name="description" content="A clickable concept of the Savor Cinema app: tickets, photo coffee, door scan and member videos.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#06343c">
+<meta property="og:title" content="Try the Savor Cinema app">
+<meta property="og:image" content="https://elettro.com/clients/savorcinema/art/bag-signed.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Savor Cinema">
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside class="desk">
+  <img class="logo" src="../art/savor-logo.png" alt="Savor Cinema">
+  <h1>Try the app</h1>
+  <p class="lead">Everything on the phone works. Tap around, or start with one of these.</p>
+  <nav class="tries" aria-label="Places to start">
+    <a href="#/event/poster"><b>Buy a ticket</b><span>Add a bag of photo coffee</span></a>
+    <a href="#/door"><b>Scan at the door</b><span>Watch the seats fill up</span></a>
+    <a href="#/photos"><b>Coffee Preshow</b><span>From photo to signed bag</span></a>
+    <a href="#/videos"><b>Member videos</b><span>What each level opens</span></a>
+    <a href="#/manager"><b>Event manager</b><span>Switch things on and off</span></a>
+  </nav>
+  <div class="open"><img src="qr.svg" alt="QR code for elettro.com/clients/savorcinema/app" width="112" height="112"><p><b>Open it on your phone</b>Point your camera at the code.</p></div>
+  <p class="foot"><a href="../">See the full pitch</a><button type="button" data-act="reset">Start over</button></p>
+</aside>
+<div id="app"><main id="main" tabindex="-1"></main><nav class="tabs" id="tabs" aria-label="App"></nav>
+<div class="face" id="face" hidden><div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 20V6h14M44 6h14v14M58 44v14H44M20 58H6V44M22 24v6M42 24v6M33 24v11h-4M22 43c6 5 14 5 20 0"/></svg><b role="status">Face ID</b></div></div>
+<p class="toast" id="toast" role="status"></p></div>
+<noscript>This app needs JavaScript turned on.</noscript>
+<script src="app.js"></script>
+</body>
+</html>
