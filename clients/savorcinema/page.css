@@ -21,4 +21,5 @@ footer{background:var(--deep);color:#cfe3e2;font-size:15px;padding:34px 0}footer
 @media(max-width:620px){.views,.four{grid-template-columns:1fr}.demo li button{padding:15px 16px 13px}.demo li b{font-size:23px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.mgrow{display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:center;margin-top:64px}.mgrow h3{font-size:34px;line-height:1}.mgrow p{margin-top:14px;max-width:52ch}@media(max-width:900px){.mgrow{grid-template-columns:1fr;gap:26px}}
+.evs{margin-top:96px}.evs .phases{margin-top:38px;gap:24px}.evs .phase{padding:20px 22px 12px}.evs .pt b{font-size:25px}.evs .pw{padding:11px 0 10px}.evs .pw>b{font-size:16.5px}@media(max-width:900px){.evs{margin-top:64px}.evs .phases{grid-template-columns:1fr}}
+.sheets{grid-template-columns:repeat(3,1fr)}@media(max-width:900px){.sheets{grid-template-columns:1fr}}@media(max-width:620px){.lv{table-layout:fixed}.lv thead th:first-child{width:30%}.lv thead th{width:17.5%;font-size:12.5px;letter-spacing:-.02em}.lv small{font-size:11px}.lv th,.lv tbody th,.lv td{padding-left:2px;padding-right:2px}.lv tbody th{font-size:13.5px}.lv td{font-size:12.5px}.ck{width:22px;height:22px;font-size:11px}}
