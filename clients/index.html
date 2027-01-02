@@ -11,10 +11,13 @@
   .pitch-card{border-color:rgba(120,224,207,.42);background:linear-gradient(145deg,#132d39,#143f46)}
   .feature-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:0;border-color:rgba(120,224,207,.42)}.feature-card img{display:block;width:100%;height:100%;min-height:340px;object-fit:cover}.feature-body{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:36px}.feature-card h2{font-size:clamp(1.7rem,3.2vw,3rem)}.feature-card p{margin:0 0 14px;color:var(--muted);line-height:1.6}.feature-card.hidden{display:none}@media(max-width:760px){.feature-card{grid-template-columns:1fr}.feature-card img{height:auto;min-height:0;aspect-ratio:16/10}.feature-body{padding:24px}}
   .header-right{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:24px}.portfolio-nav{display:flex;align-items:center;gap:12px;font-size:.9rem;font-weight:700;white-space:nowrap}.portfolio-nav span{color:var(--muted);font-weight:400}.portfolio-nav a:hover,.brand:hover{color:var(--accent)}.portfolio-nav a:focus-visible,.brand:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:2px}@media(max-width:620px){.header-right{width:100%;justify-content:space-between;gap:12px}.portfolio-nav{font-size:.85rem}}
+  .jon{--jon-pad:28px;margin-bottom:18px;padding:24px 0 22px;border:1px solid rgba(244,166,58,.3);border-radius:22px;background:linear-gradient(100deg,#0e3a3f 0%,#3b2a2c 48%,#7c3420 100%);overflow:hidden}.jon.hidden{display:none}.jon-head{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;padding:0 var(--jon-pad) 18px}.jon h2{margin:0;font-size:1.7rem;line-height:1;letter-spacing:-.03em}.jon p{margin:7px 0 0;color:#e6dccb;font-size:.95rem;line-height:1.45}.jon-nav{display:flex;align-items:center;gap:8px;flex:none}.jon-nav button{width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(0,0,0,.2);color:#fff;font:inherit;font-size:1.1rem;cursor:pointer}.jon-nav button:hover:not(:disabled){border-color:#ffc861}.jon-nav button:disabled{opacity:.35;cursor:default}.jon-open{display:inline-flex;align-items:center;min-height:44px;margin-left:6px;padding:0 20px;border-radius:999px;background:#ffc861;color:#24120a;font-size:.9rem;font-weight:800;white-space:nowrap}.jon-open:hover{background:#ffd88c}
+  .jon-reel{display:flex;gap:14px;margin:0;padding:4px var(--jon-pad) 6px;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--jon-pad);scrollbar-width:none;overscroll-behavior-x:contain}.jon-reel::-webkit-scrollbar{display:none}.jon-reel li{flex:none;scroll-snap-align:start}.jon-reel a{display:block;border-radius:12px}.jon-reel img{display:block;width:auto;height:212px;border-radius:12px;transition:transform .2s ease}.jon-reel a:hover img{transform:translateY(-3px)}.jon-reel b{display:block;margin-top:11px;font-size:.88rem;line-height:1.25}.jon-reel span{display:block;margin-top:2px;color:#e6dccb;font-size:.78rem;line-height:1.35}.jon-reel li a{width:min-content;min-width:100%}.jon a:focus-visible,.jon button:focus-visible,.jon-reel:focus-visible{outline:2px solid #ffc861;outline-offset:3px}.jon-reel:focus-visible{outline-offset:-3px}
+  @media(max-width:760px){.jon{--jon-pad:18px;padding:20px 0 18px}.jon-head{flex-direction:column;align-items:stretch}.jon-nav .jon-open{order:-1;flex:1;justify-content:center;margin:0 4px 0 0}.jon-reel img{height:184px}}@media(prefers-reduced-motion:reduce){.jon-reel img{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap topbar"><a class="brand" href="https://elettro.com/" aria-label="Elettro homepage">ELETTRO <span>/ PITCH DIRECTORY</span></a><div class="header-right"><nav class="portfolio-nav" aria-label="Elettro portfolios"><a href="https://elettro.com/portfolio/">Portfolio</a><span aria-hidden="true">|</span><a href="https://elettro.com/mall/museum/index.html">3D Portfolio</a><span aria-hidden="true">|</span><a href="https://elettro.com/mobile/">Mobile UX</a></nav><div class="count"><strong id="visibleCount">49</strong> project areas</div></div></div></header>
+<header><div class="wrap topbar"><a class="brand" href="https://elettro.com/" aria-label="Elettro homepage">ELETTRO <span>/ PITCH DIRECTORY</span></a><div class="header-right"><nav class="portfolio-nav" aria-label="Elettro portfolios"><a href="https://elettro.com/portfolio/">Portfolio</a><span aria-hidden="true">|</span><a href="https://elettro.com/mall/museum/index.html">3D Portfolio</a><span aria-hidden="true">|</span><a href="https://elettro.com/mobile/">Mobile UX</a></nav><div class="count"><strong id="visibleCount">50</strong> project areas</div></div></div></header>
 <main class="wrap">
   <section class="hero">
     <div><p class="eyebrow">Quick Access</p><h1>Pitch<br>Directory.</h1><p class="intro">Explore Elettro pitches, proposals, digital experiences and project work. Every card opens the corresponding project area.</p></div>
@@ -22,6 +25,28 @@
       <label class="search"><input id="filter" type="search" placeholder="Filter pitches..." autocomplete="off" aria-label="Filter pitches"></label>
       <label class="sort-wrap"><select id="sort" aria-label="Sort pitches"><option value="modified">Last Modified</option><option value="differential">Largest Differential</option><option value="name">Name A–Z</option></select></label>
     </div>
+  </section>
+  <section class="jon" id="jon" aria-labelledby="jon-h" data-name="Jon Slightly Stoopid Stephen Marley Silverback Music">
+    <div class="jon-head">
+      <div><h2 id="jon-h"><a href="/jon/">Jon</a></h2><p>Made for Slightly Stoopid, Stephen Marley and Silverback Music.</p></div>
+      <div class="jon-nav"><button type="button" data-step="-1" aria-label="Previous pieces" aria-controls="jonReel">←</button><button type="button" data-step="1" aria-label="Next pieces" aria-controls="jonReel">→</button><a class="jon-open" href="/jon/">Open the Jon project</a></div>
+    </div>
+    <ul class="jon-reel" id="jonReel" role="list" tabindex="0" aria-label="Everything prepared for Jon">
+      <li><a href="/jon/#jon-film"><img src="./jon-feature/film.webp" width="853" height="480" alt="" draggable="false"><b>Fan video film</b><span>3:06 presentation</span></a></li>
+      <li><a href="/jon/coffee/"><img src="./jon-feature/coffee.webp" width="529" height="480" alt="" draggable="false"><b>Coffee pitch</b><span>12 collectable bags</span></a></li>
+      <li><a href="/mobile/jon/"><img src="./jon-feature/phone-app.webp" width="427" height="480" alt="" draggable="false"><b>Phone app</b><span>Shows, videos and merch</span></a></li>
+      <li><a href="/jon/silverback/"><img src="./jon-feature/silverback-site.webp" width="937" height="480" alt="" draggable="false"><b>Silverback website</b><span>Site concept</span></a></li>
+      <li><a href="/tour/stoopid/"><img src="./jon-feature/stoopid-posts.webp" width="270" height="480" alt="" loading="lazy" draggable="false"><b>Stoopid tour</b><span>20 stills, 4 videos</span></a></li>
+      <li><a href="/jon/#mobile-remote"><img src="./jon-feature/phone-remote.webp" width="1053" height="480" alt="" loading="lazy" draggable="false"><b>Phone remote</b><span>Live demo</span></a></li>
+      <li><a href="/tour/stephen/"><img src="./jon-feature/marley-posts.webp" width="270" height="480" alt="" loading="lazy" draggable="false"><b>Marley tour</b><span>20 stills, 4 videos</span></a></li>
+      <li><a href="/shopify/stoopid/"><img src="./jon-feature/stoopid-merch.webp" width="560" height="480" alt="" loading="lazy" draggable="false"><b>Stoopid merch posts</b><span>5 products, 4 templates</span></a></li>
+      <li><a href="/jon/mobile/"><img src="./jon-feature/app-concept.webp" width="720" height="480" alt="" loading="lazy" draggable="false"><b>Silverback fan app</b><span>12 screen concept</span></a></li>
+      <li><a href="/jon/#multicam"><img src="./jon-feature/screen-plan.webp" width="371" height="480" alt="" loading="lazy" draggable="false"><b>Live screen plan</b><span>MultiCam Fan window</span></a></li>
+      <li><a href="/jon/#mc-sb-vid-h"><img src="./jon-feature/party.webp" width="347" height="480" alt="" loading="lazy" draggable="false"><b>Party walkthrough</b><span>MultiCam video</span></a></li>
+      <li><a href="/shopify/stephen/"><img src="./jon-feature/marley-merch.webp" width="580" height="480" alt="" loading="lazy" draggable="false"><b>Marley merch posts</b><span>5 products, 4 templates</span></a></li>
+      <li><a href="/jon/#ar"><img src="./jon-feature/ar.webp" width="424" height="480" alt="" loading="lazy" draggable="false"><b>Elettro AR</b><span>Try it on your phone</span></a></li>
+      <li><a href="/jon/#mc-h"><img src="./jon-feature/reggae-sheet.webp" width="371" height="480" alt="" loading="lazy" draggable="false"><b>MultiCam one sheet</b><span>For touring bands</span></a></li>
+    </ul>
   </section>
   <section class="grid" id="clientGrid" aria-label="Pitch directory">
     <a class="card feature-card" href="./power-estimator/" data-featured data-name="Neckermann Strom · Power Estimator" data-modified="2026-12-23" data-diff="-1"><img src="./power-estimator/card.jpg" width="1100" height="680" alt="Illustrated house with lit windows, solar panel, heat pump and electric car beside a postcode sign for Berlin"><div class="feature-body"><span class="number">FEATURED</span><div><h2>Neckermann Strom · Power Estimator</h2><p>Tap the house to add people, an electric car or a heat pump, and watch the estimated power price change.</p><div class="url">/clients/power-estimator/</div></div><span class="open">Try the estimator <b>↗</b></span></div></a>
@@ -86,9 +111,26 @@
   const empty=document.getElementById('empty');
   cards.forEach((card,index)=>card.dataset.original=index);
 
+  const jon=document.getElementById('jon');
+  const reel=document.getElementById('jonReel');
+  const steps=[...jon.querySelectorAll('[data-step]')];
+  function syncReel(){
+    steps[0].disabled=reel.scrollLeft<4;
+    steps[1].disabled=reel.scrollLeft>reel.scrollWidth-reel.clientWidth-4;
+  }
+  steps.forEach(button=>button.addEventListener('click',()=>{
+    const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    reel.scrollBy({left:Number(button.dataset.step)*reel.clientWidth*.75,behavior:calm?'auto':'smooth'});
+  }));
+  reel.addEventListener('scroll',syncReel,{passive:true});
+  addEventListener('resize',syncReel);
+  syncReel();
+
   function applyFilter(){
     const q=filter.value.trim().toLowerCase();
-    let visible=0;
+    const jonMatch=!q||jon.dataset.name.toLowerCase().includes(q)||jon.textContent.toLowerCase().includes(q);
+    jon.classList.toggle('hidden',!jonMatch);
+    let visible=jonMatch?1:0;
     cards.forEach(card=>{
       const match=!q||card.dataset.name.toLowerCase().includes(q)||card.textContent.toLowerCase().includes(q);
       card.classList.toggle('hidden',!match);
